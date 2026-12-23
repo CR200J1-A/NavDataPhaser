@@ -197,8 +197,8 @@ export function parseAdsbTrackText(rawText, fileName = '') {
     } else if (isFlightAwareLog) {
       format = 'FlightAware Track Log';
       for (const line of lines) {
-        // Skip header / date divider / ads lines
-        if (/^time\b|^latitude\b|reporting facility|flightaware/i.test(line)) continue;
+        // Skip header / date divider lines (do NOT match "FlightAware ADS-B" at end of data rows!)
+        if (/^(?:time\b|latitude\b|reporting facility\b|date\b)/i.test(line)) continue;
         // Match lat/lon like: "31.1979  121.3363" or "31.1979\t121.3363"
         const m = line.match(/(-?\d{1,2}\.\d{3,7})[\s,\t]+(-?\d{2,3}\.\d{3,7})/);
         if (!m) continue;
