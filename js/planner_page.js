@@ -93,6 +93,7 @@ const airspaceLayer = L.layerGroup().addTo(map);
 const pickAirwaysLayer = L.layerGroup();
 const pickWaypointsLayer = L.layerGroup();
 const routesLayer = L.layerGroup().addTo(map);
+const officialRouteLayer = L.layerGroup().addTo(map);
 const customDraftLayer = L.layerGroup().addTo(map);
 const adsbLayer = L.layerGroup().addTo(map);
 const altLayer = L.layerGroup().addTo(map);
@@ -126,6 +127,9 @@ const state = {
   perfTab: 'DEP',
   showAirspace: true,
   showSectors: false,
+  showOfficialRoutes: true,
+  showCustomRoutes: true,
+  selectedOfficialIdx: 0,
   customRouteMode: false,
   customItems: [],
   customInsertAfterIdx: null,
@@ -2298,6 +2302,88 @@ function initAdsbFitterUi() {
 
 initAdsbFitterUi();
 
+let _wpLookupCache = null;
+function getWpCoordLookup() {
+  if (_wpLookupCache) return _wpLookupCache;
+  const m = new Map();
+  for (const w of data.waypoints || []) {
+    if (Array.isArray(w)) {
+      const id = String(w[0] || '').toUpperCase();
+      if (id && !m.has(id)) m.set(id, { id, lat: Number(w[1]), lon: Number(w[2]) });
+    } else if (w?.id) {
+      const id = String(w.id).toUpperCase();
+      if (!m.has(id)) m.set(id, { id, lat: Number(w.lat), lon: Number(w.lon) });
+    }
+  }
+  const awList = data.airways?.airways || data.airways || [];
+  for (const aw of awList) {
+    for (const p of aw.p || aw.points || []) {
+      const id = String(Array.isArray(p) ? p[0] : (p.id || '')).toUpperCase();
+      const lat = Number(Array.isArray(p) ? p[1] : p.lat);
+      const lon = Number(Array.isArray(p) ? p[2] : p.lon);
+      if (id && Number.isFinite(lat) && Number.isFinite(lon) && !m.has(id)) {
+        m.set(id, { id, lat, lon });
+      }
+    }
+  }
+  _wpLookupCache = m;
+  return m;
+}
+
+function drawOfficialRoutesOnMap(depAp, arrAp, items) {
+  officialRouteLayer.clearLayers();
+  if (!state.showOfficialRoutes || !depAp || !arrAp || !items?.length) return;
+  const wpLookup = getWpCoordLookup();
+
+  items.forEach((item, idx) => {
+    const isSel = idx === state.selectedOfficialIdx;
+    const tokens = String(item.r || '').trim().toUpperCase().split(/\s+/).filter(Boolean);
+    const pts = [{ id: depAp.icao, lat: depAp.lat, lon: depAp.lon }];
+    for (const tok of tokens) {
+      // Skip airway designators (e.g. G330, A593, H132, W286, DCT)
+      if (/^(?:[ABGHJLMNQRTVWXYZ]\d{1,4}[A-Z]?|DCT)$/i.test(tok)) continue;
+      const wp = wpLookup.get(tok);
+      if (wp && Number.isFinite(wp.lat) && Number.isFinite(wp.lon)) {
+        pts.push(wp);
+      }
+    }
+    pts.push({ id: arrAp.icao, lat: arrAp.lat, lon: arrAp.lon });
+    if (pts.length < 2) return;
+
+    const line = L.polyline(
+      pts.map((p) => [p.lat, p.lon]),
+      {
+        color: isSel ? '#10b981' : '#34d399',
+        weight: isSel ? 4.0 : 2.2,
+        opacity: isSel ? 0.92 : 0.45,
+        dashArray: isSel ? '9 6' : '4 6',
+        renderer: canvasRenderer,
+      }
+    );
+    line.bindTooltip(`局方班机航路 ${item.n} (${item.d ? item.d + ' km' : ''})<br/>${item.r}`, { sticky: true });
+    line.on('click', () => {
+      state.selectedOfficialIdx = idx;
+      drawOfficialRoutesOnMap(depAp, arrAp, items);
+      renderOfficialRoutes(depAp.icao, arrAp.icao);
+    });
+    line.addTo(officialRouteLayer);
+
+    if (isSel) {
+      for (const p of pts.slice(1, -1)) {
+        L.circleMarker([p.lat, p.lon], {
+          radius: 3.5,
+          color: '#059669',
+          fillColor: '#d1fae5',
+          fillOpacity: 1,
+          weight: 1.5,
+        })
+          .bindTooltip(`局方点 ${p.id}`, { direction: 'top', offset: [0, -4] })
+          .addTo(officialRouteLayer);
+      }
+    }
+  });
+}
+
 function renderOfficialRoutes(depIcao, arrIcao) {
   const wrap = document.getElementById('officialRoutesWrap');
   const listEl = document.getElementById('officialRoutesList');
@@ -2308,31 +2394,80 @@ function renderOfficialRoutes(depIcao, arrIcao) {
   if (!items.length) {
     wrap.classList.add('hidden');
     listEl.innerHTML = '';
+    officialRouteLayer.clearLayers();
     if (badge) badge.textContent = '0 条';
     return;
   }
+  if (state.selectedOfficialIdx >= items.length) state.selectedOfficialIdx = 0;
   wrap.classList.remove('hidden');
   if (badge) badge.textContent = `${items.length} 条`;
   listEl.innerHTML = '';
-  for (const item of items) {
+  items.forEach((item, idx) => {
+    const isSel = idx === state.selectedOfficialIdx;
     const fullStr = `${depIcao.toUpperCase()} ${item.r} ${arrIcao.toUpperCase()}`;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.style.cssText = 'text-align:left;width:100%;padding:5px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.32);background:rgba(15,23,42,0.65);color:var(--text-primary);cursor:pointer;font-size:11px;line-height:1.35;';
-    btn.innerHTML = `
+    const card = document.createElement('div');
+    card.style.cssText = `padding:5px 8px;border-radius:6px;border:1px solid ${isSel ? '#10b981' : 'rgba(52,211,153,0.28)'};background:${isSel ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.65)'};color:var(--text-primary);cursor:pointer;font-size:11px;line-height:1.35;`;
+    card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-        <strong style="font-family:var(--font-mono);color:#7dd3fc;">${item.n}${item.t ? ` [${item.t}]` : ''}</strong>
-        <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">${item.d ? item.d + 'km' : ''}${item.m ? ' · MSA ' + item.m + 'm' : ''}</span>
+        <strong style="font-family:var(--font-mono);color:#34d399;">${item.n}${item.t ? ` [${item.t}]` : ''}</strong>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">${item.d ? item.d + 'km' : ''}${item.m ? ' · MSA ' + item.m + 'm' : ''}</span>
+          <button type="button" class="btn-use-official" style="padding:1px 6px;border-radius:4px;border:1px solid #10b981;background:#059669;color:#fff;font-size:10px;cursor:pointer;">选用算油</button>
+        </div>
       </div>
       <div style="font-family:var(--font-mono);font-size:10px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${fullStr}">${item.r}</div>
     `;
-    btn.addEventListener('click', () => {
+    card.addEventListener('click', () => {
+      state.selectedOfficialIdx = idx;
+      if (!state.showOfficialRoutes) {
+        state.showOfficialRoutes = true;
+        document.getElementById('btnShowOfficialRoutes')?.classList.add('active');
+      }
+      renderOfficialRoutes(depIcao, arrIcao);
+      showStatus(`已在图上高亮局方班机航路 ${item.n}（绿虚线）`);
+    });
+    card.querySelector('.btn-use-official')?.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      state.selectedOfficialIdx = idx;
       inpRouteString.value = fullStr;
       applyRouteStringInput();
-      showStatus(`已加载官方班机航线 ${item.n}（${item.d || '-'} km）`);
+      showStatus(`已选用局方班机航路 ${item.n} 计算油耗与签派`);
     });
-    listEl.appendChild(btn);
+    listEl.appendChild(card);
+  });
+
+  if (state.depAp && state.arrAp) {
+    drawOfficialRoutesOnMap(state.depAp, state.arrAp, items);
   }
+}
+
+// Toolbar toggles for Official vs Custom/Planned routes
+const btnShowOfficialRoutes = document.getElementById('btnShowOfficialRoutes');
+const btnShowCustomRoutes = document.getElementById('btnShowCustomRoutes');
+if (btnShowOfficialRoutes) {
+  btnShowOfficialRoutes.addEventListener('click', () => {
+    state.showOfficialRoutes = !state.showOfficialRoutes;
+    btnShowOfficialRoutes.classList.toggle('active', state.showOfficialRoutes);
+    if (state.showOfficialRoutes) {
+      if (!map.hasLayer(officialRouteLayer)) officialRouteLayer.addTo(map);
+      if (state.depAp && state.arrAp) renderOfficialRoutes(state.depAp.icao, state.arrAp.icao);
+    } else {
+      map.removeLayer(officialRouteLayer);
+    }
+  });
+}
+if (btnShowCustomRoutes) {
+  btnShowCustomRoutes.addEventListener('click', () => {
+    state.showCustomRoutes = !state.showCustomRoutes;
+    btnShowCustomRoutes.classList.toggle('active', state.showCustomRoutes);
+    if (state.showCustomRoutes) {
+      if (!map.hasLayer(routesLayer)) routesLayer.addTo(map);
+      if (!map.hasLayer(customDraftLayer)) customDraftLayer.addTo(map);
+    } else {
+      map.removeLayer(routesLayer);
+      map.removeLayer(customDraftLayer);
+    }
+  });
 }
 
 // Boot: load all required datasets

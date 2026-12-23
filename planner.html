@@ -724,9 +724,9 @@
       </form>
 
       <!-- Official CAAC NAIP 2026-06 Published Airline Routes -->
-      <div id="officialRoutesWrap" class="hidden" style="padding:6px 12px;border-bottom:1px solid var(--border);background:rgba(14,165,233,0.07);">
+      <div id="officialRoutesWrap" class="hidden" style="padding:6px 12px;border-bottom:1px solid var(--border);background:rgba(16,185,129,0.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-          <span style="font-size:11.5px;font-weight:700;color:#38bdf8;">📋 官方班机航线 (NAIP 2026-06)</span>
+          <span style="font-size:11.5px;font-weight:700;color:#34d399;">📋 局方班机航路 (NAIP 2026-06)</span>
           <span id="officialRouteBadge" class="count-badge">0 条</span>
         </div>
         <div id="officialRoutesList" style="display:flex;flex-direction:column;gap:4px;"></div>
@@ -774,6 +774,8 @@
         <div class="map-toolbar">
           <div class="toolbar-group">
             <button id="btnCustomRouteMode" class="tool-btn" title="开启图上自选模式：点击高空航路点或航段手动画出自定义航路并生成计算机飞行计划"><span>✎ 图上自选航路</span></button>
+            <button id="btnShowOfficialRoutes" class="tool-btn active" style="color:#34d399;" title="显示/隐藏局方班机航路（绿色虚线）"><span>局方班机航路</span></button>
+            <button id="btnShowCustomRoutes" class="tool-btn active" style="color:#38bdf8;" title="显示/隐藏自选/规划班机航路（蓝色实线）"><span>自选班机航路</span></button>
             <button id="btnShowAllAirways" class="tool-btn" title="显示/隐藏全国高空航路网 (1297条)"><span>全国航路</span></button>
             <button id="btnShowAirspace" class="tool-btn active"><span>禁限危区</span></button>
             <button id="btnShowSectors" class="tool-btn"><span>管制扇区</span></button>
@@ -986,7 +988,7 @@
   </div>
 
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./js/planner_page.js?v=20261223f"></script>
+  <script type="module" src="./js/planner_page.js?v=20261223g"></script>
   <script src="./js/mobile_shell.js"></script>
 </body>
 </html>
