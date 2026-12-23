@@ -767,7 +767,7 @@ function renderSelectedProcedures(fitNew = false) {
       }
       if (isMissedSeg) hasEnteredMissed = true;
 
-      if (nextLeg.pathTerm === 'RF' && nextLeg.arcCenter) {
+      if ((nextLeg.pathTerm === 'RF' || nextLeg.pathTerm === 'AF') && nextLeg.arcCenter) {
         const center = wpLookup.get(nextLeg.arcCenter.toUpperCase());
         if (center) {
           const b1 = initialBearing(center.lat, center.lon, p1.lat, p1.lon);
