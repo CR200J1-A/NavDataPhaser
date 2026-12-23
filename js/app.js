@@ -1786,6 +1786,12 @@ async function initAirports() {
         airportSelect.innerHTML = airportsIndex
           .map((a) => `<option value="${a.url}">${a.label}</option>`)
           .join('');
+        const dl = document.getElementById('airportJumpDatalist');
+        if (dl) {
+          dl.innerHTML = airportsIndex
+            .map((a) => `<option value="${a.icao}">${a.label}</option>`)
+            .join('');
+        }
         await loadAirportDataset(airportsIndex[0].url, airportsIndex[0].label);
         return;
       }
@@ -2611,7 +2617,49 @@ function initChartDownloadCenterUi() {
   });
 }
 
+function initAirportQuickJump() {
+  const inp = document.getElementById('airportJumpInput');
+  const btn = document.getElementById('btnAirportJump');
+  if (!inp) return;
+
+  const doJump = () => {
+    const raw = inp.value.trim();
+    if (!raw || !airportsIndex.length) return;
+    const upper = raw.toUpperCase();
+    const m4 = upper.match(/\b(Z[A-Z]{3})\b/);
+    let target =
+      (m4 && airportsIndex.find((a) => a.icao.toUpperCase() === m4[1])) ||
+      airportsIndex.find((a) => a.icao.toUpperCase() === upper) ||
+      airportsIndex.find((a) => a.icao.toUpperCase().startsWith(upper)) ||
+      airportsIndex.find((a) => String(a.label || '').toUpperCase().includes(upper));
+
+    if (!target) {
+      showStatus(`未找到匹配机场：${raw}`, true);
+      return;
+    }
+    airportSelect.value = target.url;
+    loadAirportDataset(target.url, target.label);
+    inp.value = '';
+    inp.blur();
+  };
+
+  if (btn) btn.addEventListener('click', doJump);
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doJump();
+    }
+  });
+  inp.addEventListener('change', () => {
+    const v = inp.value.trim().toUpperCase();
+    if (/^Z[A-Z]{3}$/.test(v) && airportsIndex.some((a) => a.icao.toUpperCase() === v)) {
+      doJump();
+    }
+  });
+}
+
 // Boot
+initAirportQuickJump();
 initChartDownloadCenterUi();
 initAndroidLocalChartsUi();
 initAirports();

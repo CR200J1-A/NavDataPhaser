@@ -38,6 +38,21 @@
         </div>
       </header>
 
+      <!-- Quick ICAO / Name Airport Jump -->
+      <div class="airport-jump-bar">
+        <input
+          id="airportJumpInput"
+          type="text"
+          class="airport-jump-input"
+          list="airportJumpDatalist"
+          placeholder="输入四字码或机场名直达 (如 ZULS / 拉萨)"
+          autocomplete="off"
+          aria-label="输入机场四字码或名称跳转"
+        />
+        <datalist id="airportJumpDatalist"></datalist>
+        <button type="button" id="btnAirportJump" class="btn btn-primary btn-xs">跳转</button>
+      </div>
+
       <!-- PDF Upload / Dropzone -->
       <section class="upload-section">
         <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="上传或拖拽 PDF 航图文件">
