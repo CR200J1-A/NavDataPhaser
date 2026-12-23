@@ -681,6 +681,25 @@
             <button type="button" id="btnClearRouteStr" class="btn btn-ghost btn-xs" style="white-space:nowrap;" title="清空航路串并移除自定义航路">清空</button>
           </div>
         </div>
+
+        <!-- ADS-B Exchange Track Import & NAIP 2606 Route Fitter -->
+        <div class="p-field" style="gap:6px;margin-top:4px;padding:8px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.32);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="color:#34d399;font-weight:700;">📡 ADS-B 轨迹拟合 NAIP 2606 航路</span>
+            <a href="https://globe.adsbexchange.com/" target="_blank" rel="noopener" style="font-size:11px;color:#38bdf8;text-decoration:none;">🌐 ADS-B Exchange 导 KML ↗</a>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <input id="adsbFileInput" type="file" accept=".kml,.csv,.gpx,.geojson,.json,.txt" hidden />
+            <button type="button" id="btnPickAdsbFile" class="btn btn-primary btn-xs" style="flex:1;">📂 导入 ADS-B Exchange KML / CSV / GPX</button>
+            <button type="button" id="btnToggleAdsbPaste" class="btn btn-secondary btn-xs">粘贴文本</button>
+            <button type="button" id="btnClearAdsb" class="btn btn-ghost btn-xs hidden">清除轨迹</button>
+          </div>
+          <div id="adsbPasteBox" class="hidden" style="display:flex;flex-direction:column;gap:5px;">
+            <textarea id="txtAdsbPaste" rows="3" placeholder="直接粘贴 ADS-B Exchange KML 内容或 FlightAware Track Log 经纬度文本..." style="width:100%;font-family:var(--font-mono);font-size:10.5px;padding:6px;border-radius:6px;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border);resize:vertical;"></textarea>
+            <button type="button" id="btnFitAdsbPaste" class="btn btn-primary btn-xs">拟合 NAIP 航路</button>
+          </div>
+          <div id="adsbFitResult" class="hidden" style="font-size:11px;line-height:1.5;color:var(--text-primary);background:rgba(15,23,42,0.55);border:1px solid var(--border);border-radius:6px;padding:7px 9px;"></div>
+        </div>
       </form>
 
       <!-- Feasible Routes Comparison -->
@@ -936,7 +955,7 @@
   </div>
 
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./js/planner_page.js"></script>
+  <script type="module" src="./js/planner_page.js?v=20261223b"></script>
   <script src="./js/mobile_shell.js"></script>
 </body>
 </html>

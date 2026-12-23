@@ -11,6 +11,7 @@ import {
   recommendAllAlternates,
 } from './planner_engine.js';
 import { calcTakeoffPerformance, calcLandingPerformance } from './perf_calc.js';
+import { parseAdsbTrackText, fitAdsbToNaipRoute } from './adsb_fitter.js';
 
 // Map Initialization
 const WhiteGridLayer = L.GridLayer.extend({
@@ -92,6 +93,7 @@ const pickAirwaysLayer = L.layerGroup();
 const pickWaypointsLayer = L.layerGroup();
 const routesLayer = L.layerGroup().addTo(map);
 const customDraftLayer = L.layerGroup().addTo(map);
+const adsbLayer = L.layerGroup().addTo(map);
 const altLayer = L.layerGroup().addTo(map);
 
 // Loaded Datasets
@@ -1842,6 +1844,186 @@ inpRouteString.addEventListener('keydown', (e) => {
     applyRouteStringInput();
   }
 });
+
+// ======================= ADS-B TRACK -> NAIP 2606 ROUTE FITTER =======================
+const adsbAirportCache = new Map();
+async function loadAdsbAirportDetail(icao) {
+  const key = String(icao || '').toUpperCase();
+  if (!key) return null;
+  if (adsbAirportCache.has(key)) return adsbAirportCache.get(key);
+  const resp = await fetch(`./data/airports/${key}.json`);
+  if (!resp.ok) return null;
+  const j = await resp.json();
+  adsbAirportCache.set(key, j);
+  return j;
+}
+
+function initAdsbFitterUi() {
+  const fileInp = document.getElementById('adsbFileInput');
+  const btnPick = document.getElementById('btnPickAdsbFile');
+  const btnTogglePaste = document.getElementById('btnToggleAdsbPaste');
+  const pasteBox = document.getElementById('adsbPasteBox');
+  const txtPaste = document.getElementById('txtAdsbPaste');
+  const btnFitPaste = document.getElementById('btnFitAdsbPaste');
+  const btnClear = document.getElementById('btnClearAdsb');
+  const resultBox = document.getElementById('adsbFitResult');
+  if (!btnPick || !fileInp || !resultBox) return;
+
+  const renderAdsbFitOnMap = (parsed, fit) => {
+    adsbLayer.clearLayers();
+    const rawLatLngs = fit.trackPoints.map((p) => [p.lat, p.lon]);
+    if (rawLatLngs.length >= 2) {
+      L.polyline(rawLatLngs, {
+        color: '#10b981',
+        weight: 3.2,
+        opacity: 0.9,
+        dashArray: '6 5',
+        renderer: canvasRenderer,
+      })
+        .bindTooltip(`真实 ADS-B 轨迹 (${parsed.callsign || parsed.format}, ${fit.stats.rawPointCount} 点)`, { sticky: true })
+        .addTo(adsbLayer);
+    }
+
+    const fitLatLngs = fit.fittedNodes.map((n) => [n.lat, n.lon]);
+    if (fitLatLngs.length >= 2) {
+      L.polyline(fitLatLngs, {
+        color: '#0284c7',
+        weight: 3.5,
+        opacity: 0.92,
+        renderer: canvasRenderer,
+      })
+        .bindTooltip(`拟合 NAIP 2606 航路: ${fit.routeString}`, { sticky: true })
+        .addTo(adsbLayer);
+    }
+
+    for (const n of fit.fittedNodes) {
+      const isTerm = n.key === '__START__' || n.key === '__END__';
+      L.circleMarker([n.lat, n.lon], {
+        radius: isTerm ? 6 : 4.5,
+        color: isTerm ? '#0f766e' : '#0284c7',
+        fillColor: '#ffffff',
+        fillOpacity: 1,
+        weight: 2.2,
+      })
+        .bindTooltip(`${n.id}${n.trackDistNm ? ` (偏航 ${n.trackDistNm.toFixed(1)} NM)` : ''}`, {
+          permanent: !isTerm && fit.fittedNodes.length <= 22,
+          direction: 'top',
+          offset: [0, -6],
+          className: 'wp-label-tooltip',
+        })
+        .addTo(adsbLayer);
+    }
+
+    if (rawLatLngs.length >= 2) {
+      map.fitBounds(L.latLngBounds(rawLatLngs), { padding: [45, 45] });
+    }
+  };
+
+  const runFitFromText = async (text, fileName = '') => {
+    if (!data.airways) {
+      showStatus('航路数据仍在加载，请稍候 1 秒再试', true);
+      return;
+    }
+    resultBox.classList.remove('hidden');
+    resultBox.innerHTML = `<span style="color:#38bdf8;">⏳ 正在解析 ADS-B 轨迹并匹配全国 NAIP 2606 航路网...</span>`;
+    try {
+      const parsed = parseAdsbTrackText(text, fileName);
+      const airwaysList = data.airways.airways || data.airways || [];
+      const fit = await fitAdsbToNaipRoute(parsed.points, {
+        airports: data.airports,
+        airwaysList,
+        loadAirportDetail: loadAdsbAirportDetail,
+      });
+
+      renderAdsbFitOnMap(parsed, fit);
+      if (btnClear) btnClear.classList.remove('hidden');
+
+      const depText = fit.depAp ? `${fit.depAp.icao} ${fit.depAp.name}` : '未知起点';
+      const arrText = fit.arrAp ? `${fit.arrAp.icao} ${fit.arrAp.name}` : '未知终点';
+      const sidText = fit.matchedSid ? `${fit.matchedSid.name} (RWY${fit.matchedSid.runway || '-'})` : '未匹配/直飞';
+      const starText = fit.matchedStar ? `${fit.matchedStar.name} (RWY${fit.matchedStar.runway || '-'})` : '未匹配/直飞';
+
+      resultBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <strong style="color:#34d399;">${parsed.callsign ? parsed.callsign + ' · ' : ''}${depText} → ${arrText}</strong>
+          <span style="font-size:10px;color:var(--text-muted);">${parsed.format}</span>
+        </div>
+        <div style="font-size:10.5px;color:#cbd5e1;margin-bottom:5px;">
+          SID: <strong>${sidText}</strong> · STAR: <strong>${starText}</strong><br/>
+          轨迹 ${fit.stats.totalTrackNm} NM (${fit.stats.rawPointCount}点) · 平均偏航 <strong>${fit.stats.avgErrNm} NM</strong> · 航路覆盖 <strong>${fit.stats.airwayCoveragePct}%</strong>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;padding:5px 7px;border-radius:5px;background:#020617;border:1px solid var(--border);color:#7dd3fc;word-break:break-all;margin-bottom:6px;user-select:all;">
+          ${fit.routeString}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btnAdsbCopyRoute" class="btn btn-secondary btn-xs">📋 复制航路串</button>
+          <button type="button" id="btnAdsbApplyToPlanner" class="btn btn-primary btn-xs">✈ 填入航路规划算油耗</button>
+        </div>
+        <div style="margin-top:5px;font-size:10px;color:var(--text-muted);">
+          <span style="color:#10b981;">--- 绿虚线</span> 真实 ADS-B 轨迹 &nbsp;|&nbsp; <span style="color:#0284c7;">━━ 蓝实线</span> 拟合 NAIP 2606 航路
+        </div>
+      `;
+
+      document.getElementById('btnAdsbCopyRoute')?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(fit.routeString);
+          showStatus('已复制拟合航路串！');
+        } catch {}
+      });
+
+      document.getElementById('btnAdsbApplyToPlanner')?.addEventListener('click', () => {
+        if (fit.depAp) inpDep.value = fit.depAp.icao;
+        if (fit.arrAp) inpArr.value = fit.arrAp.icao;
+        inpRouteString.value = fit.routeString;
+        applyRouteStringInput();
+        showStatus(`已将拟合航路填入签派规划：${fit.routeString}`);
+      });
+
+      showStatus(`ADS-B 拟合完成：${fit.routeString}（平均偏差 ${fit.stats.avgErrNm} NM）`);
+    } catch (err) {
+      resultBox.innerHTML = `<span style="color:#f87171;">❌ 拟合失败：${err.message || err}</span>`;
+      showStatus(`ADS-B 拟合失败: ${err.message || err}`, true);
+    }
+  };
+
+  btnPick.addEventListener('click', () => fileInp.click());
+  fileInp.addEventListener('change', async () => {
+    const f = fileInp.files?.[0];
+    if (!f) return;
+    const text = await f.text();
+    await runFitFromText(text, f.name);
+    fileInp.value = '';
+  });
+
+  if (btnTogglePaste && pasteBox) {
+    btnTogglePaste.addEventListener('click', () => {
+      pasteBox.classList.toggle('hidden');
+    });
+  }
+
+  if (btnFitPaste && txtPaste) {
+    btnFitPaste.addEventListener('click', () => {
+      if (!txtPaste.value.trim()) {
+        showStatus('请先粘贴 KML 或 Track Log 轨迹文本', true);
+        return;
+      }
+      runFitFromText(txtPaste.value, 'pasted.txt');
+    });
+  }
+
+  if (btnClear) {
+    btnClear.addEventListener('click', () => {
+      adsbLayer.clearLayers();
+      resultBox.classList.add('hidden');
+      resultBox.innerHTML = '';
+      btnClear.classList.add('hidden');
+      if (txtPaste) txtPaste.value = '';
+      showStatus('已清除 ADS-B 轨迹与拟合图层');
+    });
+  }
+}
+
+initAdsbFitterUi();
 
 // Boot: load all required datasets
 async function boot() {
