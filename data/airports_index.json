@@ -126,7 +126,7 @@
     "label": "ZULS 拉萨贡嘎",
     "url": "./data/airports/ZULS.json",
     "totalWaypoints": 237,
-    "totalProcedures": 41,
+    "totalProcedures": 58,
     "totalRunways": 2,
     "totalStands": 36,
     "totalCharts": 45
@@ -137,7 +137,7 @@
     "label": "ZBAA 北京/首都",
     "url": "./data/airports/ZBAA.json",
     "totalWaypoints": 240,
-    "totalProcedures": 114,
+    "totalProcedures": 140,
     "totalRunways": 3,
     "totalStands": 354,
     "totalCharts": 112
@@ -148,7 +148,7 @@
     "label": "ZBAD 北京/大兴",
     "url": "./data/airports/ZBAD.json",
     "totalWaypoints": 152,
-    "totalProcedures": 69,
+    "totalProcedures": 115,
     "totalRunways": 4,
     "totalStands": 252,
     "totalCharts": 85
@@ -379,7 +379,7 @@
     "label": "ZBTJ 天津滨海",
     "url": "./data/airports/ZBTJ.json",
     "totalWaypoints": 115,
-    "totalProcedures": 100,
+    "totalProcedures": 152,
     "totalRunways": 2,
     "totalStands": 183,
     "totalCharts": 57
@@ -588,7 +588,7 @@
     "label": "ZGGG 广州/白云",
     "url": "./data/airports/ZGGG.json",
     "totalWaypoints": 309,
-    "totalProcedures": 214,
+    "totalProcedures": 344,
     "totalRunways": 5,
     "totalStands": 500,
     "totalCharts": 166
@@ -676,7 +676,7 @@
     "label": "ZGNN 南宁/吴圩",
     "url": "./data/airports/ZGNN.json",
     "totalWaypoints": 224,
-    "totalProcedures": 149,
+    "totalProcedures": 188,
     "totalRunways": 2,
     "totalStands": 82,
     "totalCharts": 118
@@ -698,7 +698,7 @@
     "label": "ZGSD 珠海/金湾",
     "url": "./data/airports/ZGSD.json",
     "totalWaypoints": 50,
-    "totalProcedures": 18,
+    "totalProcedures": 23,
     "totalRunways": 1,
     "totalStands": 40,
     "totalCharts": 30
@@ -731,7 +731,7 @@
     "label": "ZGSZ 深圳/宝安",
     "url": "./data/airports/ZGSZ.json",
     "totalWaypoints": 156,
-    "totalProcedures": 134,
+    "totalProcedures": 198,
     "totalRunways": 3,
     "totalStands": 359,
     "totalCharts": 87
@@ -808,7 +808,7 @@
     "label": "ZHEC 鄂州/花湖",
     "url": "./data/airports/ZHEC.json",
     "totalWaypoints": 127,
-    "totalProcedures": 83,
+    "totalProcedures": 111,
     "totalRunways": 2,
     "totalStands": 156,
     "totalCharts": 99
@@ -830,7 +830,7 @@
     "label": "ZHHH 武汉/天河",
     "url": "./data/airports/ZHHH.json",
     "totalWaypoints": 204,
-    "totalProcedures": 133,
+    "totalProcedures": 187,
     "totalRunways": 3,
     "totalStands": 164,
     "totalCharts": 93
@@ -940,7 +940,7 @@
     "label": "ZJHK 海口美兰",
     "url": "./data/airports/ZJHK.json",
     "totalWaypoints": 161,
-    "totalProcedures": 174,
+    "totalProcedures": 204,
     "totalRunways": 2,
     "totalStands": 134,
     "totalCharts": 68
@@ -1116,7 +1116,7 @@
     "label": "ZLLL 兰州/中川",
     "url": "./data/airports/ZLLL.json",
     "totalWaypoints": 165,
-    "totalProcedures": 94,
+    "totalProcedures": 97,
     "totalRunways": 2,
     "totalStands": 125,
     "totalCharts": 64
@@ -1171,7 +1171,7 @@
     "label": "ZLXY 西安/咸阳",
     "url": "./data/airports/ZLXY.json",
     "totalWaypoints": 182,
-    "totalProcedures": 222,
+    "totalProcedures": 274,
     "totalRunways": 3,
     "totalStands": 284,
     "totalCharts": 112
@@ -1347,7 +1347,7 @@
     "label": "ZPPP 昆明/长水",
     "url": "./data/airports/ZPPP.json",
     "totalWaypoints": 352,
-    "totalProcedures": 374,
+    "totalProcedures": 447,
     "totalRunways": 3,
     "totalStands": 251,
     "totalCharts": 173
@@ -1490,7 +1490,7 @@
     "label": "ZSFZ 福州/长乐",
     "url": "./data/airports/ZSFZ.json",
     "totalWaypoints": 103,
-    "totalProcedures": 79,
+    "totalProcedures": 85,
     "totalRunways": 2,
     "totalStands": 123,
     "totalCharts": 50
@@ -1523,7 +1523,7 @@
     "label": "ZSHC 杭州/萧山",
     "url": "./data/airports/ZSHC.json",
     "totalWaypoints": 132,
-    "totalProcedures": 106,
+    "totalProcedures": 127,
     "totalRunways": 2,
     "totalStands": 207,
     "totalCharts": 67
@@ -1721,7 +1721,7 @@
     "label": "ZSPD 上海/浦东",
     "url": "./data/airports/ZSPD.json",
     "totalWaypoints": 242,
-    "totalProcedures": 236,
+    "totalProcedures": 385,
     "totalRunways": 4,
     "totalStands": 364,
     "totalCharts": 133
@@ -1732,7 +1732,7 @@
     "label": "ZSQD 青岛胶东",
     "url": "./data/airports/ZSQD.json",
     "totalWaypoints": 113,
-    "totalProcedures": 92,
+    "totalProcedures": 114,
     "totalRunways": 2,
     "totalStands": 173,
     "totalCharts": 47
@@ -1809,7 +1809,7 @@
     "label": "ZSSS 上海/虹桥",
     "url": "./data/airports/ZSSS.json",
     "totalWaypoints": 143,
-    "totalProcedures": 95,
+    "totalProcedures": 136,
     "totalRunways": 2,
     "totalStands": 161,
     "totalCharts": 72
@@ -2029,7 +2029,7 @@
     "label": "ZUCK 重庆/江北",
     "url": "./data/airports/ZUCK.json",
     "totalWaypoints": 310,
-    "totalProcedures": 293,
+    "totalProcedures": 381,
     "totalRunways": 4,
     "totalStands": 348,
     "totalCharts": 130
@@ -2095,7 +2095,7 @@
     "label": "ZUGY 贵阳/龙洞堡",
     "url": "./data/airports/ZUGY.json",
     "totalWaypoints": 129,
-    "totalProcedures": 90,
+    "totalProcedures": 108,
     "totalRunways": 2,
     "totalStands": 124,
     "totalCharts": 58
@@ -2304,7 +2304,7 @@
     "label": "ZUTF 成都/天府",
     "url": "./data/airports/ZUTF.json",
     "totalWaypoints": 203,
-    "totalProcedures": 167,
+    "totalProcedures": 206,
     "totalRunways": 2,
     "totalStands": 268,
     "totalCharts": 106
@@ -2326,7 +2326,7 @@
     "label": "ZUUU 成都/双流",
     "url": "./data/airports/ZUUU.json",
     "totalWaypoints": 175,
-    "totalProcedures": 125,
+    "totalProcedures": 153,
     "totalRunways": 2,
     "totalStands": 231,
     "totalCharts": 83
@@ -2689,7 +2689,7 @@
     "label": "ZWWW 乌鲁木齐/天山",
     "url": "./data/airports/ZWWW.json",
     "totalWaypoints": 130,
-    "totalProcedures": 91,
+    "totalProcedures": 114,
     "totalRunways": 3,
     "totalStands": 206,
     "totalCharts": 72
