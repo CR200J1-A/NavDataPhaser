@@ -2842,10 +2842,11 @@ function initPdfEnhancements() {
     });
   }
 
-  // 3. Pointer Events Drawing (active stylus always draws even in pan mode!)
+  // 3. Pointer Events Drawing (active stylus always draws continuously even in pan mode!)
   if (ac) {
     let drawing = false;
     let activePointerId = null;
+    let activeIsStylus = false;
     let curStroke = null;
     const normPt = (ev) => {
       const r = ac.getBoundingClientRect();
@@ -2854,6 +2855,15 @@ function initPdfEnhancements() {
         Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(1, r.height))),
       ];
     };
+
+    // Block native scroll recognizer on Android WebView while an active stylus stroke is in progress
+    if (pdfCanvasWrap) {
+      pdfCanvasWrap.addEventListener('touchmove', (ev) => {
+        if (drawing && activeIsStylus && ev.touches.length === 1) {
+          ev.preventDefault();
+        }
+      }, { passive: false });
+    }
 
     ac.addEventListener('pointerdown', (ev) => {
       if (!previewPdfDoc) return;
@@ -2866,6 +2876,11 @@ function initPdfEnhancements() {
       ev.stopPropagation();
       drawing = true;
       activePointerId = ev.pointerId;
+      activeIsStylus = isStylus;
+      if (isStylus) {
+        ac.style.touchAction = 'none';
+        if (pdfCanvasWrap) pdfCanvasWrap.style.touchAction = 'none';
+      }
       try { ac.setPointerCapture(ev.pointerId); } catch {}
       const pressure = ev.pressure && ev.pressure > 0 ? ev.pressure : 0.5;
       const pw = Math.max(0.6, Math.min(2.2, 0.5 + pressure * 1.4));
@@ -2882,18 +2897,30 @@ function initPdfEnhancements() {
     ac.addEventListener('pointermove', (ev) => {
       if (!drawing || ev.pointerId !== activePointerId || !curStroke) return;
       ev.preventDefault();
-      const pt = normPt(ev);
-      const last = curStroke.pts[curStroke.pts.length - 1];
-      if (!last || Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 0.0012) {
-        curStroke.pts.push(pt);
-        syncAndRedrawPdfAnnotations();
+      ev.stopPropagation();
+      const events = typeof ev.getCoalescedEvents === 'function' ? ev.getCoalescedEvents() : [ev];
+      const list = events && events.length ? events : [ev];
+      let changed = false;
+      for (const cev of list) {
+        const pt = normPt(cev);
+        const last = curStroke.pts[curStroke.pts.length - 1];
+        if (!last || Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 0.001) {
+          curStroke.pts.push(pt);
+          changed = true;
+        }
       }
+      if (changed) syncAndRedrawPdfAnnotations();
     });
 
     const finishStroke = (ev) => {
       if (!drawing || (ev && ev.pointerId !== activePointerId)) return;
       drawing = false;
       activePointerId = null;
+      if (activeIsStylus) {
+        ac.style.touchAction = '';
+        if (pdfCanvasWrap) pdfCanvasWrap.style.touchAction = '';
+        activeIsStylus = false;
+      }
       curStroke = null;
       savePdfAnnotations();
     };
