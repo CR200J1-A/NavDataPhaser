@@ -18,6 +18,11 @@ import {
   getLocalChartsFolderStatus,
   pickLocalChartsFolder,
   fetchChartPdfBytes,
+  HF_REGIONS,
+  HF_DATASET_TREE_URL,
+  getHfSingleChartUrl,
+  getHfAirportUrl,
+  getHfRegionUrl,
 } from './chart_loader.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.js';
@@ -1223,15 +1228,28 @@ function renderChartDirectory() {
       '进近图 (IAP)': 'IAP',
     }[g] || '其他');
 
+  const curIcao = state.currentAirportIcao || airportSelect?.value || '';
+  const btnHfCur = document.getElementById('btnHfCurrentAirport');
+  if (btnHfCur) {
+    btnHfCur.href = getHfAirportUrl(curIcao);
+    btnHfCur.textContent = curIcao ? `⬇ ${curIcao} 全部航图` : '⬇ 本场航图 (HF)';
+  }
+
   const frag = document.createDocumentFragment();
   for (const c of filtered) {
     const row = document.createElement('div');
     row.className = `dir-row ${state.activePreviewFile === c.fileName ? 'active' : ''}`;
+    const dlUrl = getHfSingleChartUrl(c.icao || curIcao, c.fileName, true);
     row.innerHTML = `
       <span class="dir-page-badge" title="${c.pageNo}">${c.pageNo}</span>
       <span class="dir-name" title="${c.name} (${c.fileName})">${c.name}${c.isModify ? '<span class="dir-mod-tag">修订</span>' : ''}</span>
       <span class="dir-group">${shortGroup(c.group)}</span>
+      <a class="dir-dl-btn" href="${dlUrl}" target="_blank" rel="noopener" title="从 Hugging Face 下载 ${c.fileName}">⬇</a>
     `;
+    const dlBtn = row.querySelector('.dir-dl-btn');
+    if (dlBtn) {
+      dlBtn.addEventListener('click', (ev) => ev.stopPropagation());
+    }
     row.addEventListener('click', () => openPdfPreview(c));
     frag.appendChild(row);
   }
@@ -1292,7 +1310,13 @@ async function openPdfPreview(chartItem) {
   pdfPreviewPageNo.textContent = chartItem.pageNo || 'PDF';
   pdfPreviewTitle.textContent = chartItem.name || chartItem.fileName;
   pdfPreviewFile.textContent = chartItem.fileName;
-  btnOpenPdfNewTab.href = chartItem.url;
+  const curIcao = chartItem.icao || state.currentAirportIcao || airportSelect?.value || '';
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  btnOpenPdfNewTab.href = isLocal ? chartItem.url : getHfSingleChartUrl(curIcao, chartItem.fileName, false);
+  const btnDlHf = document.getElementById('btnDownloadPdfHf');
+  if (btnDlHf) {
+    btnDlHf.href = getHfSingleChartUrl(curIcao, chartItem.fileName, true);
+  }
   pdfPreviewPane.classList.remove('hidden');
   pdfLoadingHint.classList.remove('hidden');
   renderChartDirectory();
@@ -2417,6 +2441,66 @@ async function initAndroidLocalChartsUi() {
   await refreshStatus();
 }
 
+function initChartDownloadCenterUi() {
+  const modal = document.getElementById('chartDownloadModal');
+  const btnToolbar = document.getElementById('btnToolbarDownloadCenter');
+  const btnSidebar = document.getElementById('btnOpenDownloadCenter');
+  const btnClose = document.getElementById('btnCloseDownloadModal');
+  const curLabel = document.getElementById('dlCurrentAirportLabel');
+  const curLink = document.getElementById('dlCurrentAirportLink');
+  const regionsGrid = document.getElementById('dlRegionsGrid');
+  const fullLink = document.getElementById('dlFullDatasetLink');
+  const btnCopyCmd = document.getElementById('btnCopyHfCloneCmd');
+  if (!modal) return;
+
+  if (fullLink) fullLink.href = HF_DATASET_TREE_URL;
+
+  if (regionsGrid) {
+    regionsGrid.innerHTML = HF_REGIONS.map(
+      (r) => `<a class="dl-region-link" href="${getHfRegionUrl(r.code)}" target="_blank" rel="noopener">
+        <span class="dl-region-code">${r.code}</span>
+        <span>${r.name}</span>
+      </a>`
+    ).join('');
+  }
+
+  const openModal = () => {
+    const curIcao = (state.currentAirportIcao || airportSelect?.value || '').trim().toUpperCase();
+    if (curLabel) {
+      curLabel.textContent = curIcao ? `当前机场：${curIcao}` : '当前未选择机场';
+    }
+    if (curLink) {
+      curLink.href = getHfAirportUrl(curIcao);
+      curLink.textContent = curIcao ? `打开 ${curIcao} Hugging Face 目录 ↗` : '打开 Hugging Face 根目录 ↗';
+    }
+    modal.classList.remove('hidden');
+  };
+
+  const closeModal = () => modal.classList.add('hidden');
+
+  if (btnToolbar) btnToolbar.addEventListener('click', openModal);
+  if (btnSidebar) btnSidebar.addEventListener('click', openModal);
+  if (btnClose) btnClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  if (btnCopyCmd) {
+    btnCopyCmd.addEventListener('click', async () => {
+      const cmd = 'git lfs install && git clone https://huggingface.co/datasets/jyi0814/china-naip-charts';
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const orig = btnCopyCmd.textContent;
+        btnCopyCmd.textContent = '✅ 已复制命令！';
+        setTimeout(() => { btnCopyCmd.textContent = orig; }, 2000);
+      } catch {
+        prompt('请手动复制以下命令：', cmd);
+      }
+    });
+  }
+}
+
 // Boot
+initChartDownloadCenterUi();
 initAndroidLocalChartsUi();
 initAirports();

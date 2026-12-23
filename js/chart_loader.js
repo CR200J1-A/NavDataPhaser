@@ -5,9 +5,47 @@
  *  - Static Web Hosting / GitHub Pages (fetches via Hugging Face Dataset with hf-mirror fallback)
  */
 
+const HF_DATASET_REPO = 'jyi0814/china-naip-charts';
+export const HF_DATASET_WEB_BASE = `https://huggingface.co/datasets/${HF_DATASET_REPO}`;
+export const HF_DATASET_TREE_URL = `${HF_DATASET_WEB_BASE}/tree/main`;
+
+export const HF_REGIONS = [
+  { code: 'ZB', name: '华北 (北京/天津/河北/山西/内蒙)' },
+  { code: 'ZG', name: '华南/中南 (广州/深圳/广西/湖南)' },
+  { code: 'ZH', name: '中南 (武汉/郑州/湖北/河南)' },
+  { code: 'ZJ', name: '海南 (海口/三亚)' },
+  { code: 'ZL', name: '西北 (西安/兰州/西宁/银川)' },
+  { code: 'ZP', name: '云南 (昆明/丽江/版纳)' },
+  { code: 'ZS', name: '华东 (上海/杭州/南京/厦门/青岛)' },
+  { code: 'ZU', name: '西南 (成都/重庆/贵阳/拉萨)' },
+  { code: 'ZW', name: '新疆 (乌鲁木齐/喀什/伊宁)' },
+  { code: 'ZY', name: '东北 (沈阳/大连/长春/哈尔滨)' },
+];
+
+export function getHfSingleChartUrl(icao, file, download = true) {
+  const cleanIcao = String(icao || '').trim().toUpperCase();
+  const region = cleanIcao.slice(0, 2);
+  const cleanFile = String(file || '').replace(/^.*[\\/]/, '');
+  if (!cleanIcao || !cleanFile) return HF_DATASET_TREE_URL;
+  return `${HF_DATASET_WEB_BASE}/resolve/main/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}${download ? '?download=true' : ''}`;
+}
+
+export function getHfAirportUrl(icao) {
+  const cleanIcao = String(icao || '').trim().toUpperCase();
+  if (!cleanIcao || cleanIcao.length < 4) return HF_DATASET_TREE_URL;
+  const region = cleanIcao.slice(0, 2);
+  return `${HF_DATASET_WEB_BASE}/tree/main/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}`;
+}
+
+export function getHfRegionUrl(region) {
+  const cleanReg = String(region || '').trim().toUpperCase();
+  if (!cleanReg) return HF_DATASET_TREE_URL;
+  return `${HF_DATASET_WEB_BASE}/tree/main/${encodeURIComponent(cleanReg)}`;
+}
+
 const HF_CHART_REPOS = [
-  'https://huggingface.co/datasets/jyi0814/china-naip-charts/resolve/main',
-  'https://hf-mirror.com/datasets/jyi0814/china-naip-charts/resolve/main',
+  `https://huggingface.co/datasets/${HF_DATASET_REPO}/resolve/main`,
+  `https://hf-mirror.com/datasets/${HF_DATASET_REPO}/resolve/main`,
 ];
 
 function isLocalNodeServer() {
