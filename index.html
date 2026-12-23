@@ -422,14 +422,38 @@
               <button id="btnPdfZoomIn" class="btn btn-ghost btn-xs" title="放大">＋</button>
               <button id="btnPdfRotate" class="btn btn-ghost btn-xs" title="顺时针旋转 90°">↻</button>
             </div>
+            <button type="button" id="btnPdfDarkMode" class="btn btn-secondary btn-xs" title="切换暗色夜间模式 PDF（保护夜航视力）">🌙 暗色</button>
             <button type="button" id="btnDownloadPdfHf" class="btn btn-secondary btn-xs" title="直接下载本张原版高清 PDF">⬇ 下载 PDF</button>
             <a id="btnOpenPdfNewTab" class="btn btn-secondary btn-xs" href="#" target="_blank" rel="noopener">新标签页</a>
             <button id="btnClosePdfPreview" class="btn btn-primary btn-xs">返回画布</button>
           </div>
         </div>
+        <!-- Stylus / Touch Annotation Toolbar -->
+        <div id="pdfAnnotToolbar" class="pdf-annot-toolbar">
+          <div class="pdf-annot-group">
+            <button type="button" class="pdf-tool-btn active" data-pdftool="pan" title="浏览/拖动/双指缩放（手写笔触屏自动书写）">✋ 浏览</button>
+            <button type="button" class="pdf-tool-btn" data-pdftool="pen" title="细笔标注（手指或手写笔均可书写）">✎ 笔</button>
+            <button type="button" class="pdf-tool-btn" data-pdftool="highlight" title="半透明荧光笔高亮">🖍 高亮</button>
+            <button type="button" class="pdf-tool-btn" data-pdftool="eraser" title="橡皮擦除笔迹">⌫ 橡皮</button>
+          </div>
+          <div class="pdf-annot-group pdf-color-group" aria-label="标注颜色">
+            <button type="button" class="pdf-color-dot active" data-pdfcolor="#ef4444" style="background:#ef4444;" title="红色"></button>
+            <button type="button" class="pdf-color-dot" data-pdfcolor="#0ea5e9" style="background:#0ea5e9;" title="蓝色"></button>
+            <button type="button" class="pdf-color-dot" data-pdfcolor="#facc15" style="background:#facc15;" title="黄色"></button>
+            <button type="button" class="pdf-color-dot" data-pdfcolor="#22c55e" style="background:#22c55e;" title="绿色"></button>
+            <button type="button" class="pdf-color-dot" data-pdfcolor="#111827" style="background:#111827;border-color:#64748b;" title="黑色"></button>
+          </div>
+          <div class="pdf-annot-group">
+            <button type="button" id="btnPdfUndo" class="btn btn-ghost btn-xs" title="撤销上一笔">↩ 撤销</button>
+            <button type="button" id="btnPdfClearAnnot" class="btn btn-ghost btn-xs" title="清空本页所有标注">🗑 清空</button>
+          </div>
+        </div>
         <div id="pdfCanvasWrap" class="pdf-canvas-wrap">
           <div id="pdfLoadingHint" class="pdf-loading-hint hidden">正在渲染航图...</div>
-          <canvas id="pdfPreviewCanvas" class="pdf-preview-canvas"></canvas>
+          <div id="pdfStage" class="pdf-stage">
+            <canvas id="pdfPreviewCanvas" class="pdf-preview-canvas"></canvas>
+            <canvas id="pdfAnnotCanvas" class="pdf-annot-canvas"></canvas>
+          </div>
         </div>
       </div>
     </main>

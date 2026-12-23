@@ -1364,6 +1364,7 @@ async function renderPreviewPage() {
   } catch (err) {
     if (err?.name !== 'RenderingCancelledException') console.error('Preview render error:', err);
   }
+  syncAndRedrawPdfAnnotations();
 }
 
 async function openPdfPreview(chartItem) {
@@ -2686,7 +2687,261 @@ function initAirportQuickJump() {
   });
 }
 
+// ======================= PDF DARK MODE, PINCH-TO-ZOOM & STYLUS ANNOTATION =======================
+const PDF_ANNOT_STORAGE_KEY = 'navdataphaser_pdf_annots_v1';
+const PDF_DARK_STORAGE_KEY = 'navdataphaser_pdf_dark';
+
+let pdfAnnotTool = 'pan'; // 'pan' | 'pen' | 'highlight' | 'eraser'
+let pdfAnnotColor = '#ef4444';
+let pdfAnnotAll = {};
+try {
+  pdfAnnotAll = JSON.parse(localStorage.getItem(PDF_ANNOT_STORAGE_KEY) || '{}') || {};
+} catch {
+  pdfAnnotAll = {};
+}
+
+function getCurrentPdfAnnotKey() {
+  const icao = getCurrentAirportIcao() || 'UNKNOWN';
+  const file = state.activePreviewFile || 'none';
+  return `${icao}::${file}::p${previewPageNum || 1}`;
+}
+
+function getCurrentPageStrokes() {
+  const key = getCurrentPdfAnnotKey();
+  if (!Array.isArray(pdfAnnotAll[key])) pdfAnnotAll[key] = [];
+  return pdfAnnotAll[key];
+}
+
+function savePdfAnnotations() {
+  try {
+    localStorage.setItem(PDF_ANNOT_STORAGE_KEY, JSON.stringify(pdfAnnotAll));
+  } catch {}
+}
+
+function syncAndRedrawPdfAnnotations() {
+  const ac = document.getElementById('pdfAnnotCanvas');
+  if (!ac || !pdfPreviewCanvas) return;
+  if (ac.width !== pdfPreviewCanvas.width || ac.height !== pdfPreviewCanvas.height) {
+    ac.width = pdfPreviewCanvas.width;
+    ac.height = pdfPreviewCanvas.height;
+  }
+  ac.style.width = pdfPreviewCanvas.style.width;
+  ac.style.height = pdfPreviewCanvas.style.height;
+
+  const ctx = ac.getContext('2d');
+  ctx.clearRect(0, 0, ac.width, ac.height);
+  const w = ac.width;
+  const h = ac.height;
+  const strokes = getCurrentPageStrokes();
+  if (!strokes.length || w <= 0 || h <= 0) return;
+
+  for (const s of strokes) {
+    if (!s?.pts?.length) continue;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.tool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = Math.max(18, w * 0.022);
+    } else if (s.tool === 'highlight') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.34;
+      ctx.strokeStyle = s.color || '#facc15';
+      ctx.lineWidth = Math.max(14, w * 0.018);
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = s.color || '#ef4444';
+      const baseW = Math.max(2.2, w * 0.0028);
+      ctx.lineWidth = baseW * (s.pw || 1);
+    }
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0][0] * w, s.pts[0][1] * h);
+    for (let i = 1; i < s.pts.length; i++) {
+      ctx.lineTo(s.pts[i][0] * w, s.pts[i][1] * h);
+    }
+    if (s.pts.length === 1) {
+      ctx.lineTo(s.pts[0][0] * w + 0.5, s.pts[0][1] * h + 0.5);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function initPdfEnhancements() {
+  const btnDark = document.getElementById('btnPdfDarkMode');
+  const ac = document.getElementById('pdfAnnotCanvas');
+  const stage = document.getElementById('pdfStage');
+  const btnUndo = document.getElementById('btnPdfUndo');
+  const btnClear = document.getElementById('btnPdfClearAnnot');
+
+  // 1. Dark Mode PDF toggle
+  const applyDark = (on) => {
+    pdfCanvasWrap?.classList.toggle('pdf-dark', on);
+    if (btnDark) {
+      btnDark.classList.toggle('active', on);
+      btnDark.textContent = on ? '☀ 亮色' : '🌙 暗色';
+    }
+  };
+  let isDark = false;
+  try { isDark = localStorage.getItem(PDF_DARK_STORAGE_KEY) === '1'; } catch {}
+  applyDark(isDark);
+  if (btnDark) {
+    btnDark.addEventListener('click', () => {
+      isDark = !isDark;
+      try { localStorage.setItem(PDF_DARK_STORAGE_KEY, isDark ? '1' : '0'); } catch {}
+      applyDark(isDark);
+    });
+  }
+
+  // 2. Stylus / Touch Annotation toolbar
+  const toolBtns = document.querySelectorAll('.pdf-tool-btn');
+  const colorDots = document.querySelectorAll('.pdf-color-dot');
+  const updateCanvasTouchMode = () => {
+    if (!ac) return;
+    ac.classList.toggle('draw-mode', pdfAnnotTool !== 'pan');
+  };
+  toolBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      pdfAnnotTool = b.dataset.pdftool || 'pan';
+      toolBtns.forEach((x) => x.classList.toggle('active', x === b));
+      updateCanvasTouchMode();
+    });
+  });
+  colorDots.forEach((d) => {
+    d.addEventListener('click', () => {
+      pdfAnnotColor = d.dataset.pdfcolor || '#ef4444';
+      colorDots.forEach((x) => x.classList.toggle('active', x === d));
+      // Auto-switch to pen if currently in pan mode so picking a color feels natural
+      if (pdfAnnotTool === 'pan') {
+        pdfAnnotTool = 'pen';
+        toolBtns.forEach((x) => x.classList.toggle('active', x.dataset.pdftool === 'pen'));
+        updateCanvasTouchMode();
+      }
+    });
+  });
+  if (btnUndo) {
+    btnUndo.addEventListener('click', () => {
+      const arr = getCurrentPageStrokes();
+      if (arr.length) {
+        arr.pop();
+        savePdfAnnotations();
+        syncAndRedrawPdfAnnotations();
+      }
+    });
+  }
+  if (btnClear) {
+    btnClear.addEventListener('click', () => {
+      const arr = getCurrentPageStrokes();
+      if (arr.length && confirm('确定清空当前航图页面的所有手写标注？')) {
+        pdfAnnotAll[getCurrentPdfAnnotKey()] = [];
+        savePdfAnnotations();
+        syncAndRedrawPdfAnnotations();
+      }
+    });
+  }
+
+  // 3. Pointer Events Drawing (active stylus always draws even in pan mode!)
+  if (ac) {
+    let drawing = false;
+    let activePointerId = null;
+    let curStroke = null;
+    const normPt = (ev) => {
+      const r = ac.getBoundingClientRect();
+      return [
+        Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width))),
+        Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(1, r.height))),
+      ];
+    };
+
+    ac.addEventListener('pointerdown', (ev) => {
+      if (!previewPdfDoc) return;
+      const isStylus = ev.pointerType === 'pen';
+      const effectiveTool = isStylus && pdfAnnotTool === 'pan' ? 'pen' : pdfAnnotTool;
+      if (effectiveTool === 'pan') return;
+      if (ev.button && ev.button !== 0) return;
+
+      ev.preventDefault();
+      ev.stopPropagation();
+      drawing = true;
+      activePointerId = ev.pointerId;
+      try { ac.setPointerCapture(ev.pointerId); } catch {}
+      const pressure = ev.pressure && ev.pressure > 0 ? ev.pressure : 0.5;
+      const pw = Math.max(0.6, Math.min(2.2, 0.5 + pressure * 1.4));
+      curStroke = {
+        tool: effectiveTool,
+        color: pdfAnnotColor,
+        pw: Number(pw.toFixed(2)),
+        pts: [normPt(ev)],
+      };
+      getCurrentPageStrokes().push(curStroke);
+      syncAndRedrawPdfAnnotations();
+    });
+
+    ac.addEventListener('pointermove', (ev) => {
+      if (!drawing || ev.pointerId !== activePointerId || !curStroke) return;
+      ev.preventDefault();
+      const pt = normPt(ev);
+      const last = curStroke.pts[curStroke.pts.length - 1];
+      if (!last || Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 0.0012) {
+        curStroke.pts.push(pt);
+        syncAndRedrawPdfAnnotations();
+      }
+    });
+
+    const finishStroke = (ev) => {
+      if (!drawing || (ev && ev.pointerId !== activePointerId)) return;
+      drawing = false;
+      activePointerId = null;
+      curStroke = null;
+      savePdfAnnotations();
+    };
+    ac.addEventListener('pointerup', finishStroke);
+    ac.addEventListener('pointercancel', finishStroke);
+  }
+
+  // 4. Smooth Two-Finger Pinch-to-Zoom on PDF viewer
+  if (pdfCanvasWrap && stage) {
+    let pinching = false;
+    let pinchStartDist = 0;
+    let pinchRatio = 1;
+    const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    pdfCanvasWrap.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 2 && previewPdfDoc) {
+        pinching = true;
+        pinchStartDist = Math.max(10, touchDist(ev.touches[0], ev.touches[1]));
+        pinchRatio = 1;
+      }
+    }, { passive: true });
+
+    pdfCanvasWrap.addEventListener('touchmove', (ev) => {
+      if (pinching && ev.touches.length === 2) {
+        ev.preventDefault();
+        const d = touchDist(ev.touches[0], ev.touches[1]);
+        pinchRatio = Math.max(0.4, Math.min(3.5, d / pinchStartDist));
+        stage.style.transform = `scale(${pinchRatio.toFixed(3)})`;
+      }
+    }, { passive: false });
+
+    const endPinch = () => {
+      if (!pinching) return;
+      pinching = false;
+      const finalRatio = pinchRatio;
+      stage.style.transform = '';
+      if (Math.abs(finalRatio - 1) > 0.05 && previewPdfDoc) {
+        previewScale = Math.max(0.4, Math.min(4.0, Number((previewScale * finalRatio).toFixed(2))));
+        renderPreviewPage();
+      }
+    };
+    pdfCanvasWrap.addEventListener('touchend', endPinch, { passive: true });
+    pdfCanvasWrap.addEventListener('touchcancel', endPinch, { passive: true });
+  }
+}
+
 // Boot
+initPdfEnhancements();
 initAirportQuickJump();
 initChartDownloadCenterUi();
 initAndroidLocalChartsUi();
