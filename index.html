@@ -272,7 +272,7 @@
               <span id="androidChartDirStatus" style="font-size:11.5px;color:#e0f2fe;">未关联手机本地航图目录</span>
               <button type="button" id="btnPickAndroidChartDir" class="btn btn-primary btn-xs">📂 关联航图目录</button>
             </div>
-            <div style="font-size:10.5px;color:var(--text-muted);line-height:1.4;">把电脑的「航行资料」文件夹复制到手机存储后点此选择一次，即可离线预览全套 8,955 张 PDF 航图并叠加 2A/2P 机场底图。</div>
+            <div style="font-size:10.5px;color:var(--text-muted);line-height:1.4;">✨ <strong>已支持云端直读</strong>：无需导入即可直接点开预览全部 8,955 张原版高清 NAIP 航图（自动走国内镜像）。如需离线使用，点上方「📦 区域 / 完整下载」下载解压后点此关联本地文件夹即可。</div>
           </div>
         </section>
 
@@ -451,6 +451,13 @@
         <button id="btnCloseDownloadModal" class="modal-close" aria-label="关闭">×</button>
       </div>
       <div class="modal-body dl-modal-body">
+        <div class="dl-section" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;">
+          <span style="font-size:11.5px;color:var(--text-secondary);">🌐 下载/预览线路：</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btnHfModeMirror" class="btn btn-primary btn-xs">国内镜像 (hf-mirror 免翻墙)</button>
+            <button type="button" id="btnHfModeOfficial" class="btn btn-secondary btn-xs">Hugging Face 官方</button>
+          </div>
+        </div>
         <div class="dl-section">
           <div class="dl-section-title">1. 当前机场全部航图（单击直接打包下载 ZIP）</div>
           <div class="dl-airport-row">
@@ -522,7 +529,7 @@
   </div>
 
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./js/app.js?v=20261223c"></script>
+  <script type="module" src="./js/app.js?v=20261223f"></script>
   <script src="./js/mobile_shell.js"></script>
 </body>
 </html>

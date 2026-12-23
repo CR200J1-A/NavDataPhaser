@@ -6,6 +6,30 @@
  */
 
 const HF_DATASET_REPO = 'jyi0814/china-naip-charts';
+const HF_MIRROR_STORAGE_KEY = 'navdataphaser_hf_mirror';
+
+export function getHfMirrorMode() {
+  try {
+    return localStorage.getItem(HF_MIRROR_STORAGE_KEY) || 'mirror';
+  } catch {
+    return 'mirror';
+  }
+}
+
+export function setHfMirrorMode(mode) {
+  const m = mode === 'official' ? 'official' : 'mirror';
+  try {
+    localStorage.setItem(HF_MIRROR_STORAGE_KEY, m);
+  } catch {}
+  return m;
+}
+
+export function getHfBaseUrl(mode = getHfMirrorMode()) {
+  return mode === 'official'
+    ? `https://huggingface.co/datasets/${HF_DATASET_REPO}`
+    : `https://hf-mirror.com/datasets/${HF_DATASET_REPO}`;
+}
+
 export const HF_DATASET_WEB_BASE = `https://huggingface.co/datasets/${HF_DATASET_REPO}`;
 export const HF_DATASET_TREE_URL = `${HF_DATASET_WEB_BASE}/tree/main`;
 
@@ -37,10 +61,14 @@ export function getHfAirportUrl(icao) {
   return `${HF_DATASET_WEB_BASE}/tree/main/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}`;
 }
 
-export function getHfRegionUrl(region) {
+export function getHfRegionUrl(region, mode = getHfMirrorMode()) {
   const cleanReg = String(region || '').trim().toUpperCase();
   if (!cleanReg) return HF_DATASET_TREE_URL;
-  return `${HF_DATASET_WEB_BASE}/resolve/main/packages/${encodeURIComponent(cleanReg)}.zip?download=true`;
+  return `${getHfBaseUrl(mode)}/resolve/main/packages/${encodeURIComponent(cleanReg)}.zip?download=true`;
+}
+
+export function getHfFullZipUrl(mode = getHfMirrorMode()) {
+  return `${getHfBaseUrl(mode)}/resolve/main/packages/CHINA_NAIP_ALL.zip?download=true`;
 }
 
 export const HF_FULL_ZIP_URL = `${HF_DATASET_WEB_BASE}/resolve/main/packages/CHINA_NAIP_ALL.zip?download=true`;
@@ -193,6 +221,7 @@ const HF_CHART_REPOS = [
 ];
 
 function isLocalNodeServer() {
+  if (isAndroidNativeApp()) return false;
   const h = window.location.hostname;
   return h === 'localhost' || h === '127.0.0.1' || h === '::1';
 }
@@ -267,7 +296,7 @@ export async function fetchChartPdfBytes(urlOrMeta) {
     url = urlOrMeta.url || `/api/chart?icao=${encodeURIComponent(icao)}&file=${encodeURIComponent(file)}`;
   }
 
-  // 1. On Android Capacitor App, read directly from user's local storage folder via LocalChartPlugin
+  // 1. On Android Capacitor App, try user's local storage folder first; if not configured or missing, fall back to Hugging Face cloud!
   const plugin = getAndroidPlugin();
   if (plugin && file) {
     try {
@@ -275,15 +304,8 @@ export async function fetchChartPdfBytes(urlOrMeta) {
       if (res?.base64) {
         return base64ToUint8Array(res.base64);
       }
-    } catch (err) {
-      const msg = String(err?.message || err || '');
-      if (msg.includes('NOT_CONFIGURED')) {
-        throw new Error('请先点击「关联本地航图目录」选择手机中的航行资料文件夹');
-      }
-      if (msg.includes('FILE_NOT_FOUND')) {
-        throw new Error(`手机本地目录中未找到航图文件：${file}`);
-      }
-      throw err;
+    } catch {
+      // Not configured or file not in local folder -> seamlessly fall back to Hugging Face / hf-mirror below
     }
   }
 
@@ -295,13 +317,23 @@ export async function fetchChartPdfBytes(urlOrMeta) {
     }
   }
 
-  // 3. On Static Web Hosting (GitHub Pages) or local fallback, fetch from Hugging Face Dataset
+  // 3. Cloud fetch from Hugging Face Dataset (respects mirror preference: hf-mirror <-> huggingface.co)
   if (icao && file) {
     const cleanIcao = icao.trim().toUpperCase();
     const region = cleanIcao.slice(0, 2);
     const cleanFile = file.replace(/^.*[\\/]/, '');
+    const pref = getHfMirrorMode();
+    const orderedBases = pref === 'official'
+      ? [
+          `https://huggingface.co/datasets/${HF_DATASET_REPO}/resolve/main`,
+          `https://hf-mirror.com/datasets/${HF_DATASET_REPO}/resolve/main`,
+        ]
+      : [
+          `https://hf-mirror.com/datasets/${HF_DATASET_REPO}/resolve/main`,
+          `https://huggingface.co/datasets/${HF_DATASET_REPO}/resolve/main`,
+        ];
     let lastStatus = 0;
-    for (const base of HF_CHART_REPOS) {
+    for (const base of orderedBases) {
       const remoteUrl = `${base}/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}`;
       try {
         const resp = await fetch(remoteUrl, { mode: 'cors' });

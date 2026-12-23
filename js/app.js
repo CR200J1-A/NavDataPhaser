@@ -20,6 +20,9 @@ import {
   fetchChartPdfBytes,
   HF_REGIONS,
   HF_FULL_ZIP_URL,
+  getHfMirrorMode,
+  setHfMirrorMode,
+  getHfFullZipUrl,
   getHfSingleChartUrl,
   getHfRegionUrl,
   downloadSingleChartDirect,
@@ -2530,18 +2533,43 @@ function initChartDownloadCenterUi() {
   const progressEl = document.getElementById('dlAirportProgress');
   const regionsGrid = document.getElementById('dlRegionsGrid');
   const fullLink = document.getElementById('dlFullDatasetLink');
+  const btnMirror = document.getElementById('btnHfModeMirror');
+  const btnOfficial = document.getElementById('btnHfModeOfficial');
   if (!modal) return;
 
-  if (fullLink) fullLink.href = HF_FULL_ZIP_URL;
-
-  if (regionsGrid) {
-    regionsGrid.innerHTML = HF_REGIONS.map(
-      (r) => `<a class="dl-region-link" href="${getHfRegionUrl(r.code)}" download="${r.code}_NAIP_Charts.zip">
-        <span class="dl-region-code">${r.code}</span>
-        <span>${r.name}</span>
-      </a>`
-    ).join('');
+  const refreshDownloadUrls = () => {
+    const mode = getHfMirrorMode();
+    if (btnMirror) {
+      btnMirror.className = mode === 'mirror' ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    }
+    if (btnOfficial) {
+      btnOfficial.className = mode === 'official' ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    }
+    if (fullLink) fullLink.href = getHfFullZipUrl(mode);
+    if (regionsGrid) {
+      regionsGrid.innerHTML = HF_REGIONS.map(
+        (r) => `<a class="dl-region-link" href="${getHfRegionUrl(r.code, mode)}" download="${r.code}_NAIP_Charts.zip">
+          <span class="dl-region-code">${r.code}</span>
+          <span>${r.name}</span>
+        </a>`
+      ).join('');
+    }
+  };
+  if (btnMirror) {
+    btnMirror.addEventListener('click', () => {
+      setHfMirrorMode('mirror');
+      refreshDownloadUrls();
+      showStatus('已切换为国内镜像 (hf-mirror.com，免翻墙直下)');
+    });
   }
+  if (btnOfficial) {
+    btnOfficial.addEventListener('click', () => {
+      setHfMirrorMode('official');
+      refreshDownloadUrls();
+      showStatus('已切换为 Hugging Face 官方源');
+    });
+  }
+  refreshDownloadUrls();
 
   let airportDownloading = false;
   const runAirportZipDownload = async (triggerBtn) => {
