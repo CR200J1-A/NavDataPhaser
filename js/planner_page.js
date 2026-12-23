@@ -51,12 +51,12 @@ const BASEMAPS = {
   whiteGrid: new WhiteGridLayer(),
   whitePlain: new WhitePlainLayer(),
   esriTopo: L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-    { attribution: 'Tiles &copy; Esri', maxZoom: 18 }
+    'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
+    { subdomains: ['0', '1', '2', '3'], attribution: '&copy; Google Terrain', maxZoom: 18 }
   ),
   satellite: L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    { attribution: 'Tiles &copy; Esri', maxZoom: 18 }
+    'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+    { subdomains: ['0', '1', '2', '3'], attribution: '&copy; Google Satellite', maxZoom: 20 }
   ),
 };
 
