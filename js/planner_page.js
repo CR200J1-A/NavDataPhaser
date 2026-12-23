@@ -105,6 +105,7 @@ const data = {
   airspace: [],
   sectors: [],
   c919Fcom: null,
+  officialAirlines: null,
 };
 
 const state = {
@@ -649,6 +650,7 @@ async function runPlanning() {
   const prevArrIcao = state.arrAp?.icao;
   state.depAp = depAp;
   state.arrAp = arrAp;
+  renderOfficialRoutes(depAp.icao, arrAp.icao);
 
   // Fetch parsed SID/STAR procedures & runways for DEP and ARR
   const [depDetail, arrDetail] = await Promise.all([
@@ -2299,16 +2301,54 @@ function initAdsbFitterUi() {
 
 initAdsbFitterUi();
 
+function renderOfficialRoutes(depIcao, arrIcao) {
+  const wrap = document.getElementById('officialRoutesWrap');
+  const listEl = document.getElementById('officialRoutesList');
+  const badge = document.getElementById('officialRouteBadge');
+  if (!wrap || !listEl) return;
+  const key = `${String(depIcao || '').toUpperCase()}-${String(arrIcao || '').toUpperCase()}`;
+  const items = data.officialAirlines?.byPair?.[key] || [];
+  if (!items.length) {
+    wrap.classList.add('hidden');
+    listEl.innerHTML = '';
+    if (badge) badge.textContent = '0 条';
+    return;
+  }
+  wrap.classList.remove('hidden');
+  if (badge) badge.textContent = `${items.length} 条`;
+  listEl.innerHTML = '';
+  for (const item of items) {
+    const fullStr = `${depIcao.toUpperCase()} ${item.r} ${arrIcao.toUpperCase()}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.style.cssText = 'text-align:left;width:100%;padding:5px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.32);background:rgba(15,23,42,0.65);color:var(--text-primary);cursor:pointer;font-size:11px;line-height:1.35;';
+    btn.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-family:var(--font-mono);color:#7dd3fc;">${item.n}${item.t ? ` [${item.t}]` : ''}</strong>
+        <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">${item.d ? item.d + 'km' : ''}${item.m ? ' · MSA ' + item.m + 'm' : ''}</span>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${fullStr}">${item.r}</div>
+    `;
+    btn.addEventListener('click', () => {
+      inpRouteString.value = fullStr;
+      applyRouteStringInput();
+      showStatus(`已加载官方班机航线 ${item.n}（${item.d || '-'} km）`);
+    });
+    listEl.appendChild(btn);
+  }
+}
+
 // Boot: load all required datasets
 async function boot() {
   try {
-    const [apRes, awRes, wpRes, asRes, secRes, fcomRes] = await Promise.all([
+    const [apRes, awRes, wpRes, asRes, secRes, fcomRes, faRes] = await Promise.all([
       fetch('./data/china_airports.json').then((r) => r.json()),
       fetch('./data/china_airways.json').then((r) => r.json()),
       fetch('./data/china_waypoints.json').then((r) => r.json()),
       fetch('./data/china_airspace.json').then((r) => r.json()),
       fetch('./data/china_sectors.json').then((r) => r.json()),
       fetch('./data/c919_fcom_perf.json').then((r) => r.json()),
+      fetch('./data/china_flight_airlines.json').then((r) => r.ok ? r.json() : null).catch(() => null),
     ]);
     data.airports = apRes.airports || [];
     data.airways = awRes;
@@ -2316,6 +2356,7 @@ async function boot() {
     data.airspace = asRes.zones || [];
     data.sectors = secRes.sectors || [];
     data.c919Fcom = fcomRes;
+    data.officialAirlines = faRes;
 
     airportOptions.innerHTML = data.airports
       .map((a) => `<option value="${a.icao}">${a.icao} ${a.name}</option>`)
