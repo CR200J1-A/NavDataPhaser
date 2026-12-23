@@ -671,7 +671,7 @@ function showProcLegDrawer(proc) {
       (l, i) => `
       <tr>
         <td>${i + 1}</td>
-        <td>${l.pathTerm}${l.arcCenter ? `[${l.arcCenter},${l.arcRadiusNm}]` : ''}</td>
+        <td>${l.pathTerm}${l.arcCenter ? `[${l.arcCenter},${l.arcRadiusNm}]` : ''}${l.missed ? ' <span style="color:#94a3b8;font-size:10px;">[复飞]</span>' : ''}</td>
         <td><strong>${l.fix || '-'}</strong>${l.flyover ? ' ◉' : ''}</td>
         <td>${l.course || '-'}</td>
         <td>${l.turn || '-'}</td>
@@ -742,14 +742,30 @@ function renderSelectedProcedures(fitNew = false) {
 
     if (pts.length < 2) continue;
 
-    // Build smooth path geometry: straight segments for TF/DF/CF, true geodesic curved arcs for RNP AR RF legs!
-    const pathLatLngs = [[pts[0].lat, pts[0].lon]];
-    const arrowPairs = [];
+    // Build smooth path geometry: split normal vs missed approach legs so missed approach draws in gray!
+    const MISSED_COLOR = '#94a3b8';
+    const normalPathLatLngs = [];
+    const missedPathLatLngs = [];
+    const arrowItems = []; // { from, to, color }
+    let hasEnteredMissed = false;
 
     for (let i = 0; i < pts.length - 1; i++) {
       const p1 = pts[i];
       const p2 = pts[i + 1];
       const nextLeg = p2.leg;
+      const isMissedSeg = Boolean(nextLeg.missed || p1.leg.missed);
+      const segColor = isMissedSeg ? MISSED_COLOR : color;
+      const targetPath = isMissedSeg ? missedPathLatLngs : normalPathLatLngs;
+
+      if (!targetPath.length) {
+        targetPath.push([p1.lat, p1.lon]);
+      } else {
+        const last = targetPath[targetPath.length - 1];
+        if (last[0] !== p1.lat || last[1] !== p1.lon) {
+          targetPath.push([p1.lat, p1.lon]);
+        }
+      }
+      if (isMissedSeg) hasEnteredMissed = true;
 
       if (nextLeg.pathTerm === 'RF' && nextLeg.arcCenter) {
         const center = wpLookup.get(nextLeg.arcCenter.toUpperCase());
@@ -758,7 +774,6 @@ function renderSelectedProcedures(fitNew = false) {
           const b2 = initialBearing(center.lat, center.lon, p2.lat, p2.lon);
           const d1 = calcDistanceAndBearing(center.lat, center.lon, p1.lat, p1.lon).km * 1000;
           const d2 = calcDistanceAndBearing(center.lat, center.lon, p2.lat, p2.lon).km * 1000;
-          const radiusM = (d1 + d2) / 2;
 
           // Sweep delta in the specified turn direction (R = clockwise +, L = counter-clockwise -)
           let delta = ((b2 - b1 + 540) % 360) - 180;
@@ -773,42 +788,57 @@ function renderSelectedProcedures(fitNew = false) {
             const rInterp = d1 + (d2 - d1) * frac;
             const ap = s === steps ? { lat: p2.lat, lon: p2.lon } : destinationPoint(center.lat, center.lon, brg, rInterp);
             arcPts.push([ap.lat, ap.lon]);
-            pathLatLngs.push([ap.lat, ap.lon]);
+            targetPath.push([ap.lat, ap.lon]);
           }
           const midIdx = Math.floor(arcPts.length / 2);
           const aFrom = midIdx > 0 ? arcPts[midIdx - 1] : [p1.lat, p1.lon];
           const aTo = arcPts[midIdx];
-          arrowPairs.push([aFrom[0], aFrom[1], aTo[0], aTo[1]]);
+          arrowItems.push({ from: aFrom, to: aTo, color: segColor });
           continue;
         }
       }
 
-      pathLatLngs.push([p2.lat, p2.lon]);
-      arrowPairs.push([p1.lat, p1.lon, p2.lat, p2.lon]);
+      targetPath.push([p2.lat, p2.lon]);
+      arrowItems.push({ from: [p1.lat, p1.lon], to: [p2.lat, p2.lon], color: segColor });
     }
 
-    allBounds.push(...pathLatLngs);
+    if (normalPathLatLngs.length >= 2) {
+      allBounds.push(...normalPathLatLngs);
+      const line = L.polyline(normalPathLatLngs, {
+        color,
+        weight: 3.2,
+        opacity: 0.9,
+        dashArray: proc.type === 'IAP' ? '8 5' : null,
+      });
+      line.bindTooltip(`${proc.title} (${proc.chartNo})`, { sticky: true });
+      line.on('click', () => showProcLegDrawer(proc));
+      line.addTo(proceduresLayer);
+    }
 
-    const line = L.polyline(pathLatLngs, {
-      color,
-      weight: 3.2,
-      opacity: 0.9,
-      dashArray: proc.type === 'IAP' ? '8 5' : null,
-    });
-    line.bindTooltip(`${proc.title} (${proc.chartNo})`, { sticky: true });
-    line.on('click', () => showProcLegDrawer(proc));
-    line.addTo(proceduresLayer);
+    if (missedPathLatLngs.length >= 2) {
+      allBounds.push(...missedPathLatLngs);
+      const missedLine = L.polyline(missedPathLatLngs, {
+        color: MISSED_COLOR,
+        weight: 2.5,
+        opacity: 0.85,
+        dashArray: '6 5',
+      });
+      missedLine.bindTooltip(`${proc.title} · 复飞段 (Missed Approach)`, { sticky: true });
+      missedLine.on('click', () => showProcLegDrawer(proc));
+      missedLine.addTo(proceduresLayer);
+    }
 
     // Direction arrows on each segment / RF arc midpoint
-    for (const [la1, lo1, la2, lo2] of arrowPairs) {
-      createArrowMarker(la1, lo1, la2, lo2, color).addTo(proceduresLayer);
+    for (const item of arrowItems) {
+      createArrowMarker(item.from[0], item.from[1], item.to[0], item.to[1], item.color).addTo(proceduresLayer);
     }
 
     // Highlight fixes & altitude/speed constraints along the procedure
     for (const pt of pts) {
+      const ptColor = pt.leg.missed ? MISSED_COLOR : color;
       L.circleMarker([pt.lat, pt.lon], {
         radius: pt.leg.flyover ? 6.5 : 4.5,
-        color,
+        color: ptColor,
         fillColor: '#ffffff',
         fillOpacity: 1,
         weight: 2.2,
