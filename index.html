@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261223" />
+  <link rel="stylesheet" href="./css/styles.css" />
   <link rel="stylesheet" href="./css/mobile.css" />
 </head>
 <body>
@@ -528,8 +528,47 @@
     </div>
   </div>
 
+  <script>
+    // Polyfill Promise.withResolvers for Android WebViews < Chrome 119 (needed by pdf.js v5)
+    if (typeof Promise.withResolvers !== 'function') {
+      Promise.withResolvers = function() {
+        var resolve, reject;
+        var promise = new Promise(function(res, rej) { resolve = res; reject = rej; });
+        return { promise: promise, resolve: resolve, reject: reject };
+      };
+    }
+    window.__ndpErrBanner = function(msg) {
+      var el = document.getElementById('__ndpErrBox');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = '__ndpErrBox';
+        el.style.cssText = 'position:fixed;bottom:56px;left:8px;right:8px;z-index:9999;background:rgba(127,29,29,0.95);color:#fecaca;border:1px solid #ef4444;border-radius:8px;padding:8px 10px;font:11px/1.4 monospace;max-height:120px;overflow:auto;word-break:break-all;';
+        document.body.appendChild(el);
+      }
+      el.textContent += (el.textContent ? '\n' : '') + msg;
+    };
+    window.addEventListener('error', function(e) {
+      if (e && e.message) window.__ndpErrBanner('ERR: ' + e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : ''));
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      window.__ndpErrBanner('PROMISE: ' + (e && e.reason ? (e.reason.message || e.reason) : e));
+    });
+    // Ensure download modal button always responds immediately
+    document.addEventListener('click', function(ev) {
+      var t = ev.target && ev.target.closest && ev.target.closest('#btnToolbarDownloadCenter, #btnOpenDownloadCenter');
+      if (t) {
+        var m = document.getElementById('chartDownloadModal');
+        if (m) m.classList.remove('hidden');
+      }
+      var c = ev.target && ev.target.closest && ev.target.closest('#btnCloseDownloadModal');
+      if (c) {
+        var m2 = document.getElementById('chartDownloadModal');
+        if (m2) m2.classList.add('hidden');
+      }
+    });
+  </script>
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./js/app.js?v=20261223f"></script>
+  <script type="module" src="./js/app.js"></script>
   <script src="./js/mobile_shell.js"></script>
 </body>
 </html>
