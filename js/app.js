@@ -1186,6 +1186,21 @@ function zoomToAirportArea() {
 }
 
 // ======================= CHART DIRECTORY & PDF PREVIEW =======================
+function getCurrentAirportIcao(chartItem = null) {
+  if (chartItem?.icao && /^[A-Z]{4}$/i.test(chartItem.icao)) return chartItem.icao.toUpperCase();
+  if (chartItem?.url) {
+    const m = String(chartItem.url).match(/icao=([A-Z]{4})/i);
+    if (m) return m[1].toUpperCase();
+  }
+  const firstUrl = state.chartDirectory?.[0]?.url || '';
+  const m1 = firstUrl.match(/icao=([A-Z]{4})/i);
+  if (m1) return m1[1].toUpperCase();
+  const selVal = airportSelect?.value || '';
+  const m2 = selVal.match(/([A-Z]{4})(?:\.json)?$/i);
+  if (m2) return m2[1].toUpperCase();
+  return '';
+}
+
 function renderChartDirectory() {
   tabBadgeDirectory.textContent = state.chartDirectory.length;
 
@@ -1229,7 +1244,7 @@ function renderChartDirectory() {
       '进近图 (IAP)': 'IAP',
     }[g] || '其他');
 
-  const curIcao = state.currentAirportIcao || airportSelect?.value || '';
+  const curIcao = getCurrentAirportIcao();
   const btnHfCur = document.getElementById('btnHfCurrentAirport');
   if (btnHfCur && !btnHfCur.disabled) {
     btnHfCur.textContent = curIcao ? `⬇ 下载 ${curIcao} ZIP` : '⬇ 下载本场 ZIP';
@@ -1253,7 +1268,7 @@ function renderChartDirectory() {
         dlBtn.disabled = true;
         dlBtn.textContent = '…';
         try {
-          await downloadSingleChartDirect(c.icao || curIcao, c.fileName);
+          await downloadSingleChartDirect(getCurrentAirportIcao(c), c.fileName);
           dlBtn.textContent = '✓';
           setTimeout(() => { dlBtn.textContent = '⬇'; dlBtn.disabled = false; }, 1500);
         } catch (err) {
@@ -1323,7 +1338,7 @@ async function openPdfPreview(chartItem) {
   pdfPreviewPageNo.textContent = chartItem.pageNo || 'PDF';
   pdfPreviewTitle.textContent = chartItem.name || chartItem.fileName;
   pdfPreviewFile.textContent = chartItem.fileName;
-  const curIcao = chartItem.icao || state.currentAirportIcao || airportSelect?.value || '';
+  const curIcao = getCurrentAirportIcao(chartItem);
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   btnOpenPdfNewTab.href = isLocal ? chartItem.url : getHfSingleChartUrl(curIcao, chartItem.fileName, false);
   const btnDlHf = document.getElementById('btnDownloadPdfHf');
@@ -2495,7 +2510,7 @@ function initChartDownloadCenterUi() {
   let airportDownloading = false;
   const runAirportZipDownload = async (triggerBtn) => {
     if (airportDownloading) return;
-    const curIcao = (state.currentAirportIcao || airportSelect?.value || '').trim().toUpperCase();
+    const curIcao = getCurrentAirportIcao();
     const files = (state.chartDirectory || []).map((c) => c.fileName).filter(Boolean);
     if (!curIcao || !files.length) {
       showStatus('当前机场暂无可下载的航图', true);
@@ -2544,7 +2559,7 @@ function initChartDownloadCenterUi() {
   }
 
   const openModal = () => {
-    const curIcao = (state.currentAirportIcao || airportSelect?.value || '').trim().toUpperCase();
+    const curIcao = getCurrentAirportIcao();
     const count = (state.chartDirectory || []).length;
     if (curLabel) {
       curLabel.textContent = curIcao ? `当前机场：${curIcao}（共 ${count} 张原版 PDF）` : '当前未选择机场';
