@@ -81,7 +81,7 @@ function crc32(bytes) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-function buildZipBlob(entries) {
+export function buildZipBlob(entries) {
   const enc = new TextEncoder();
   const localParts = [];
   const centralParts = [];
