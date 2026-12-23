@@ -47,6 +47,21 @@ const WhitePlainLayer = L.GridLayer.extend({
   },
 });
 
+const BingSatelliteLayer = L.TileLayer.extend({
+  getTileUrl(coords) {
+    let q = '';
+    for (let i = coords.z; i > 0; i--) {
+      let d = 0;
+      const mask = 1 << (i - 1);
+      if ((coords.x & mask) !== 0) d += 1;
+      if ((coords.y & mask) !== 0) d += 2;
+      q += d;
+    }
+    const s = (coords.x + coords.y) & 3;
+    return `https://ecn.t${s}.tiles.virtualearth.net/tiles/a${q}.jpeg?g=1`;
+  },
+});
+
 const BASEMAPS = {
   whiteGrid: new WhiteGridLayer(),
   whitePlain: new WhitePlainLayer(),
@@ -54,10 +69,10 @@ const BASEMAPS = {
     'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
     { subdomains: ['0', '1', '2', '3'], attribution: '&copy; Google Terrain', maxZoom: 18 }
   ),
-  satellite: L.tileLayer(
-    'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
-    { subdomains: ['0', '1', '2', '3'], attribution: '&copy; Google Satellite', maxZoom: 20 }
-  ),
+  satellite: new BingSatelliteLayer('', {
+    attribution: '&copy; Microsoft Bing',
+    maxZoom: 19,
+  }),
 };
 
 const map = L.map('map', {
