@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全国航路点总览 · NavDataPhaser</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/mobile.css" />
+  <style>
+    .wp-page-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .viewport-stat {
+      padding: 6px 16px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 17, 32, 0.45);
+    }
+    .viewport-stat strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>全国高空航路点</h1>
+            <p class="subtitle">NAIP ENR 4.4 航路点 + ENR 4.1 航路导航台</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="./planner.html" class="btn btn-primary btn-xs wp-page-link">✈ 飞行计划</a>
+          <a href="./index.html" class="btn btn-secondary btn-xs wp-page-link">← 机场详图</a>
+        </div>
+      </header>
+
+      <!-- Search & Category Filters -->
+      <section class="filter-section">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="text" placeholder="搜索航路点、导航台、频率或航路 (如 ESBAG, UGAGO, KLX, A1)..." />
+          <button id="btnClearSearch" class="clear-search hidden" title="清除搜索">×</button>
+        </div>
+
+        <div id="categoryFilters" class="filter-pills">
+          <button class="pill active" data-cat="all">全部 <span class="pill-count" data-count="all">0</span></button>
+          <button class="pill" data-cat="enroute"><span class="dot dot-enroute"></span>5字母航路点 <span class="pill-count" data-count="enroute">0</span></button>
+          <button class="pill" data-cat="navaid"><span class="dot dot-navaid"></span>航路导航台 <span class="pill-count" data-count="navaid">0</span></button>
+          <button class="pill" data-cat="p_fix"><span class="dot dot-terminal"></span>P代号点 <span class="pill-count" data-count="p_fix">0</span></button>
+        </div>
+
+        <div class="upload-options" style="margin-top:2px;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkInViewOnly" />
+            <span>仅列表显示当前视野内航路点</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="viewport-stat">
+        <span>匹配航路点：<strong id="matchCount">0</strong></span>
+        <span id="zoomHint">放大至 Z8+ 自动显示标签</span>
+      </div>
+
+      <!-- Waypoint List -->
+      <section class="list-section">
+        <div class="list-header">
+          <span>编号</span>
+          <span>WGS-84 坐标 / 关联</span>
+          <span>类型</span>
+        </div>
+        <div id="waypointList" class="waypoint-list"></div>
+      </section>
+
+      <!-- Export Footer -->
+      <footer class="sidebar-footer">
+        <button id="btnExportJson" class="btn btn-secondary btn-sm">导出 JSON</button>
+        <button id="btnExportCsv" class="btn btn-secondary btn-sm">导出 CSV</button>
+        <button id="btnExportGeoJson" class="btn btn-secondary btn-sm">导出 GeoJSON</button>
+      </footer>
+    </aside>
+
+    <!-- Main Canvas Map -->
+    <main class="map-container">
+      <div id="map"></div>
+
+      <!-- Floating Top Toolbar -->
+      <div class="map-toolbar">
+        <div class="toolbar-group">
+          <button id="btnToggleAirways" class="tool-btn active" title="显示/隐藏全国高空航路网（点击任意航段查看长度与高度限制）">
+            <span>高空航路</span>
+          </button>
+          <button id="btnToggleSectors" class="tool-btn active" title="显示/隐藏全国区域管制扇区边界与管制频率 (307个)">
+            <span>管制扇区</span>
+          </button>
+          <button id="btnToggleAirspace" class="tool-btn active" title="显示/隐藏全国禁区、限制区、危险区 (53个)">
+            <span>禁限危区</span>
+          </button>
+          <button id="btnToggleAirports" class="tool-btn" title="叠加全国 254 座民航机场">
+            <span>全国机场</span>
+          </button>
+          <button id="btnToggleLabels" class="tool-btn active" title="缩放至 Z8+ 或筛选结果较少时显示编号标签">
+            <span>智能标签</span>
+          </button>
+          <button id="btnZoomChina" class="tool-btn" title="缩放至中国全境">
+            <span>全国视野</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group basemap-group">
+          <select id="basemapSelect" class="basemap-select" aria-label="选择背景">
+            <option value="whiteGrid" selected>纯白背景 (带网格)</option>
+            <option value="whitePlain">纯白背景 (无网格)</option>
+            <option value="esriTopo">地形底图 (Esri)</option>
+            <option value="osm">OpenStreetMap</option>
+            <option value="satellite">卫星影像 (Esri)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bottom Legend & Cursor Coordinates -->
+      <div class="map-statusbar">
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-enroute"></span>5字母航路点</span>
+          <span class="legend-item"><span class="dot dot-navaid"></span>航路导航台</span>
+          <span class="legend-item"><span class="dot dot-terminal"></span>P代号点</span>
+          <span class="legend-item"><span class="line-swatch" style="background:#0f766e"></span>管制扇区</span>
+          <span class="legend-item"><span class="dot" style="background:#dc2626"></span>禁区(P)</span>
+          <span class="legend-item"><span class="dot" style="background:#ea580c"></span>限制区(R)</span>
+          <span class="legend-item"><span class="dot" style="background:#9333ea"></span>危险区(D)</span>
+        </div>
+        <div id="cursorCoords" class="cursor-coords">WGS-84: --</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./js/waypoints_page.js"></script>
+  <script src="./js/mobile_shell.js"></script>
+</body>
+</html>
