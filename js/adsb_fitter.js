@@ -166,11 +166,14 @@ export function parseAdsbTrackText(rawText, fileName = '') {
     }
   }
 
-  // 5. FR24 CSV / Generic CSV / FlightAware Track Log pasted text
+  // 5. FlightAware Track Log / FR24 CSV / Generic CSV
   if (!points.length) {
     const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     const header = lines[0]?.toLowerCase() || '';
     const isFr24Csv = header.includes('position') && header.includes('altitude');
+    const isFlightAwareLog =
+      /latitude/i.test(text) && /longitude/i.test(text) && (/course/i.test(text) || /feet/i.test(text) || /facility/i.test(text) || /\b(?:cst|utc|est|edt|pst|pdt)\b/i.test(text));
+
     if (isFr24Csv) {
       format = 'Flightradar24 CSV';
       const cols = lines[0].split(',').map((s) => s.trim().replace(/^"|"$/g, '').toLowerCase());
@@ -191,6 +194,34 @@ export function parseAdsbTrackText(rawText, fileName = '') {
           }
         }
       }
+    } else if (isFlightAwareLog) {
+      format = 'FlightAware Track Log';
+      for (const line of lines) {
+        // Skip header / date divider / ads lines
+        if (/^time\b|^latitude\b|reporting facility|flightaware/i.test(line)) continue;
+        // Match lat/lon like: "31.1979  121.3363" or "31.1979\t121.3363"
+        const m = line.match(/(-?\d{1,2}\.\d{3,7})[\s,\t]+(-?\d{2,3}\.\d{3,7})/);
+        if (!m) continue;
+        const lat = parseFloat(m[1]);
+        const lon = parseFloat(m[2]);
+        if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || (Math.abs(lat) <= 1 && Math.abs(lon) <= 1)) continue;
+
+        // Extract optional timestamp at start of line (e.g. "Thu 08:15:30 PM" or "08:15AM")
+        const tm = line.slice(0, m.index).match(/(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?/i);
+        // Extract altitude in feet (FlightAware often uses commas like "34,100" after course° kts mph)
+        const rest = line.slice(m.index + m[0].length);
+        // Remove degree symbol token and extract numbers including comma-formatted integers
+        const numTokens = [...rest.matchAll(/(\d{1,2},\d{3}|\d{3,5})(?!°)/g)].map((x) => Number(x[1].replace(/,/g, '')));
+        // Usually [kts, mph, feet, ...] -> pick feet if >= 3 numbers, else last reasonable altitude
+        let altFt = null;
+        if (numTokens.length >= 3 && numTokens[2] <= 55000) altFt = numTokens[2];
+        else if (numTokens.length >= 1) {
+          const cand = numTokens.find((v) => v >= 1000 && v <= 55000);
+          if (cand != null) altFt = cand;
+        }
+        points.push({ lat, lon, altFt, time: tm ? tm[0].trim() : '' });
+      }
+      // If FlightAware pasted in reverse chronological order (optional check: keep as-is unless user wants)
     } else {
       format = lowerName.endsWith('.csv') ? 'CSV Track' : 'Track Log 文本';
       for (const line of lines) {
@@ -200,8 +231,8 @@ export function parseAdsbTrackText(rawText, fileName = '') {
           const lat = parseFloat(m[1]);
           const lon = parseFloat(m[2]);
           if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (Math.abs(lat) > 1 || Math.abs(lon) > 1)) {
-            const altM = line.slice(m.index + m[0].length).match(/\b(\d{3,5})\b/);
-            points.push({ lat, lon, altFt: altM ? Number(altM[1]) : null, time: '' });
+            const altM = line.slice(m.index + m[0].length).match(/\b(\d{1,2},\d{3}|\d{3,5})\b/);
+            points.push({ lat, lon, altFt: altM ? Number(altM[1].replace(/,/g, '')) : null, time: '' });
           }
         }
       }

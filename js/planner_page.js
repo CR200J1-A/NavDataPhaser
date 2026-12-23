@@ -1858,7 +1858,30 @@ async function loadAdsbAirportDetail(icao) {
   return j;
 }
 
+const CN_IATA_TO_ICAO = {
+  MU: 'CES', CA: 'CCA', CZ: 'CSN', HU: 'CHH', MF: 'CXA', '3U': 'CSC',
+  ZH: 'CSZ', FM: 'CSH', SC: 'CDG', HO: 'DKH', '9C': 'CQH', GS: 'GCR',
+  JD: 'CBJ', KN: 'CUA', BK: 'OKA', EU: 'UEA', GJ: 'CDC', PN: 'CHB',
+  TV: 'TBA', '8L': 'LKE', KY: 'KNA', QW: 'QDA', UQ: 'CUH', Y8: 'YZR',
+  NS: 'HBH', JR: 'JOY', G5: 'HXA', O3: 'CSS', CF: 'CYZ', DZ: 'EPA',
+  GT: 'CGH', DR: 'DRK', FU: 'FZA', GY: 'CGZ', A6: 'HTU', '9H': 'CGN',
+  RY: 'CJX', AQ: 'JYH',
+};
+
+function toFlightAwareIdent(raw) {
+  const s = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!s) return '';
+  // Match 2-char IATA prefix + 1-4 digits (e.g. MU5101, 3U8881, 9C8888)
+  const m = s.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/);
+  if (m && CN_IATA_TO_ICAO[m[1]]) {
+    return CN_IATA_TO_ICAO[m[1]] + m[2];
+  }
+  return s;
+}
+
 function initAdsbFitterUi() {
+  const inpFa = document.getElementById('inpFaFlight');
+  const btnOpenFa = document.getElementById('btnOpenFlightAware');
   const fileInp = document.getElementById('adsbFileInput');
   const btnPick = document.getElementById('btnPickAdsbFile');
   const btnTogglePaste = document.getElementById('btnToggleAdsbPaste');
@@ -1868,6 +1891,26 @@ function initAdsbFitterUi() {
   const btnClear = document.getElementById('btnClearAdsb');
   const resultBox = document.getElementById('adsbFitResult');
   if (!btnPick || !fileInp || !resultBox) return;
+
+  const openFlightAwarePage = () => {
+    const raw = inpFa?.value.trim() || '';
+    const ident = toFlightAwareIdent(raw);
+    const url = ident
+      ? `https://www.flightaware.com/live/flight/${encodeURIComponent(ident)}`
+      : 'https://www.flightaware.com/live/';
+    window.open(url, '_blank', 'noopener');
+    if (pasteBox) pasteBox.classList.remove('hidden');
+    if (ident) showStatus(`已打开 FlightAware (${ident})，进入 View Track Log 全选复制航迹表后粘到下方即可拟合！`);
+  };
+  if (btnOpenFa) btnOpenFa.addEventListener('click', openFlightAwarePage);
+  if (inpFa) {
+    inpFa.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        openFlightAwarePage();
+      }
+    });
+  }
 
   const renderAdsbFitOnMap = (parsed, fit) => {
     adsbLayer.clearLayers();
