@@ -40,7 +40,151 @@ export function getHfAirportUrl(icao) {
 export function getHfRegionUrl(region) {
   const cleanReg = String(region || '').trim().toUpperCase();
   if (!cleanReg) return HF_DATASET_TREE_URL;
-  return `${HF_DATASET_WEB_BASE}/tree/main/${encodeURIComponent(cleanReg)}`;
+  return `${HF_DATASET_WEB_BASE}/resolve/main/packages/${encodeURIComponent(cleanReg)}.zip?download=true`;
+}
+
+export const HF_FULL_ZIP_URL = `${HF_DATASET_WEB_BASE}/resolve/main/packages/CHINA_NAIP_ALL.zip?download=true`;
+
+export function triggerBlobDownload(blob, filename) {
+  const objUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = objUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+}
+
+export async function downloadSingleChartDirect(icao, file) {
+  const bytes = await fetchChartPdfBytes({ icao, file });
+  const cleanFile = String(file || 'chart.pdf').replace(/^.*[\\/]/, '');
+  triggerBlobDownload(new Blob([bytes], { type: 'application/pdf' }), cleanFile);
+}
+
+// Lightweight standard ZIP builder (STORE mode, UTF-8 filenames, CRC-32)
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const { name, bytes } of entries) {
+    const nameBytes = enc.encode(name);
+    const crc = crc32(bytes);
+    const size = bytes.length;
+
+    const lh = new ArrayBuffer(30 + nameBytes.length);
+    const lhv = new DataView(lh);
+    lhv.setUint32(0, 0x04034b50, true);
+    lhv.setUint16(4, 20, true);
+    lhv.setUint16(6, 0x0800, true); // UTF-8 flag
+    lhv.setUint16(8, 0, true); // STORE
+    lhv.setUint16(10, 0, true);
+    lhv.setUint16(12, 0x5421, true);
+    lhv.setUint32(14, crc, true);
+    lhv.setUint32(18, size, true);
+    lhv.setUint32(22, size, true);
+    lhv.setUint16(26, nameBytes.length, true);
+    lhv.setUint16(28, 0, true);
+    new Uint8Array(lh, 30).set(nameBytes);
+    localParts.push(new Uint8Array(lh), bytes);
+
+    const ch = new ArrayBuffer(46 + nameBytes.length);
+    const chv = new DataView(ch);
+    chv.setUint32(0, 0x02014b50, true);
+    chv.setUint16(4, 20, true);
+    chv.setUint16(6, 20, true);
+    chv.setUint16(8, 0x0800, true);
+    chv.setUint16(10, 0, true);
+    chv.setUint16(12, 0, true);
+    chv.setUint16(14, 0x5421, true);
+    chv.setUint32(16, crc, true);
+    chv.setUint32(20, size, true);
+    chv.setUint32(24, size, true);
+    chv.setUint16(28, nameBytes.length, true);
+    chv.setUint16(30, 0, true);
+    chv.setUint16(32, 0, true);
+    chv.setUint16(34, 0, true);
+    chv.setUint16(36, 0, true);
+    chv.setUint32(38, 0, true);
+    chv.setUint32(42, offset, true);
+    new Uint8Array(ch, 46).set(nameBytes);
+    centralParts.push(new Uint8Array(ch));
+
+    offset += 30 + nameBytes.length + size;
+  }
+
+  let centralSize = 0;
+  for (const p of centralParts) centralSize += p.length;
+
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: 'application/zip' });
+}
+
+export async function downloadAirportZipDirect(icao, fileNames, onProgress) {
+  const cleanIcao = String(icao || '').trim().toUpperCase();
+  const uniqueFiles = [...new Set(fileNames.filter(Boolean))];
+  if (!cleanIcao || !uniqueFiles.length) {
+    throw new Error('当前机场暂无可下载的航图');
+  }
+  const results = [];
+  let done = 0;
+  let failed = 0;
+  const concurrency = 6;
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < uniqueFiles.length) {
+      const idx = cursor++;
+      const file = uniqueFiles[idx];
+      try {
+        const bytes = await fetchChartPdfBytes({ icao: cleanIcao, file });
+        results.push({ name: `${cleanIcao}/${file}`, bytes });
+      } catch {
+        failed++;
+      } finally {
+        done++;
+        if (onProgress) onProgress(done, uniqueFiles.length, failed);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, uniqueFiles.length) }, worker));
+  if (!results.length) {
+    throw new Error('航图下载失败，请稍后重试');
+  }
+  const blob = buildZipBlob(results);
+  triggerBlobDownload(blob, `${cleanIcao}_NAIP_Charts.zip`);
+  return { total: uniqueFiles.length, ok: results.length, failed };
 }
 
 const HF_CHART_REPOS = [

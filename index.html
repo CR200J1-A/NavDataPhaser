@@ -249,8 +249,8 @@
             <button class="pill" data-group="进近图 (IAP)">进近 <span class="pill-count" data-dcount="进近图 (IAP)">0</span></button>
           </div>
           <div id="hfDirDownloadBar" class="hf-dir-dl-bar">
-            <a id="btnHfCurrentAirport" class="btn btn-secondary btn-xs" href="https://huggingface.co/datasets/jyi0814/china-naip-charts/tree/main" target="_blank" rel="noopener">⬇ 本场航图 (HF)</a>
-            <button type="button" id="btnOpenDownloadCenter" class="btn btn-primary btn-xs">📦 区域 / 完整航图下载</button>
+            <button type="button" id="btnHfCurrentAirport" class="btn btn-secondary btn-xs">⬇ 下载本场 ZIP</button>
+            <button type="button" id="btnOpenDownloadCenter" class="btn btn-primary btn-xs">📦 区域 / 完整下载</button>
           </div>
           <div id="androidChartDirBox" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.35);display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -407,7 +407,7 @@
               <button id="btnPdfZoomIn" class="btn btn-ghost btn-xs" title="放大">＋</button>
               <button id="btnPdfRotate" class="btn btn-ghost btn-xs" title="顺时针旋转 90°">↻</button>
             </div>
-            <a id="btnDownloadPdfHf" class="btn btn-secondary btn-xs" href="#" target="_blank" rel="noopener" title="从 Hugging Face 下载本张原版高清 PDF">⬇ 下载 PDF</a>
+            <button type="button" id="btnDownloadPdfHf" class="btn btn-secondary btn-xs" title="直接下载本张原版高清 PDF">⬇ 下载 PDF</button>
             <a id="btnOpenPdfNewTab" class="btn btn-secondary btn-xs" href="#" target="_blank" rel="noopener">新标签页</a>
             <button id="btnClosePdfPreview" class="btn btn-primary btn-xs">返回画布</button>
           </div>
@@ -428,35 +428,33 @@
     </div>
   </div>
 
-  <!-- Hugging Face Chart Download Center Modal -->
+  <!-- Direct Chart Download Center Modal -->
   <div id="chartDownloadModal" class="modal-backdrop hidden">
     <div class="modal-card dl-modal-card">
       <div class="modal-header">
-        <h2>⬇ NAIP 原版高清航图下载中心 (Hugging Face)</h2>
+        <h2>⬇ NAIP 原版高清航图一键下载</h2>
         <button id="btnCloseDownloadModal" class="modal-close" aria-label="关闭">×</button>
       </div>
       <div class="modal-body dl-modal-body">
         <div class="dl-section">
-          <div class="dl-section-title">1. 当前机场全部航图</div>
+          <div class="dl-section-title">1. 当前机场全部航图（单击直接打包下载 ZIP）</div>
           <div class="dl-airport-row">
             <span id="dlCurrentAirportLabel" class="dl-airport-label">当前机场：ZLXY</span>
-            <a id="dlCurrentAirportLink" class="btn btn-primary btn-xs" href="https://huggingface.co/datasets/jyi0814/china-naip-charts/tree/main" target="_blank" rel="noopener">打开本场 Hugging Face 目录 ↗</a>
+            <button type="button" id="dlCurrentAirportBtn" class="btn btn-primary btn-xs">⬇ 一键下载本场 ZIP</button>
           </div>
-          <div class="dl-hint">💡 如需下载单张航图，直接在左侧「航图目录」点击每行右侧的 <strong>⬇</strong> 按钮，或在航图预览顶栏点击「⬇ 下载 PDF」。</div>
+          <div id="dlAirportProgress" class="dl-hint">💡 单张航图直接在左侧「航图目录」点每行右侧的 <strong>⬇</strong> 即可直接保存 PDF。</div>
         </div>
 
         <div class="dl-section">
-          <div class="dl-section-title">2. 按民航管制区域下载（10 大区）</div>
+          <div class="dl-section-title">2. 按民航管制区域下载（单击直接下载对应大区 ZIP）</div>
           <div id="dlRegionsGrid" class="dl-regions-grid"></div>
         </div>
 
         <div class="dl-section">
           <div class="dl-section-title">3. 完整全国航图包（275 座机场 / 8,955 张原版 PDF / 约 3.14 GB）</div>
           <div class="dl-full-actions">
-            <a id="dlFullDatasetLink" class="btn btn-primary btn-sm" href="https://huggingface.co/datasets/jyi0814/china-naip-charts/tree/main" target="_blank" rel="noopener">🌐 前往 Hugging Face 完整仓库 ↗</a>
-            <button type="button" id="btnCopyHfCloneCmd" class="btn btn-secondary btn-sm">📋 复制一键整库下载命令 (Git LFS)</button>
+            <a id="dlFullDatasetLink" class="btn btn-primary btn-sm" href="https://huggingface.co/datasets/jyi0814/china-naip-charts/resolve/main/packages/CHINA_NAIP_ALL.zip?download=true" download="CHINA_NAIP_ALL.zip">⬇ 一键下载完整全国航图 (CHINA_NAIP_ALL.zip)</a>
           </div>
-          <code class="dl-cmd-box">git lfs install &amp;&amp; git clone https://huggingface.co/datasets/jyi0814/china-naip-charts</code>
         </div>
       </div>
     </div>
