@@ -724,6 +724,11 @@
       </form>
 
       <!-- Official CAAC NAIP 2026-06 Published Airline Routes -->
+      <div id="routeSourceSwitchBar" style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--border);background:rgba(15,23,42,0.55);">
+        <span style="font-size:11px;color:var(--text-secondary);white-space:nowrap;">显示航路：</span>
+        <button type="button" id="btnModeOfficial" class="btn btn-primary btn-xs" style="flex:1;background:#059669;border-color:#10b981;">📋 局方班机航路</button>
+        <button type="button" id="btnModeCustom" class="btn btn-secondary btn-xs" style="flex:1;">✎ 自定义航路</button>
+      </div>
       <div id="officialRoutesWrap" class="hidden" style="padding:6px 12px;border-bottom:1px solid var(--border);background:rgba(16,185,129,0.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
           <span style="font-size:11.5px;font-weight:700;color:#34d399;">📋 局方班机航路 (NAIP 2026-06)</span>
