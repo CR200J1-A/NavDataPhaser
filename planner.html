@@ -723,13 +723,18 @@
         </div>
       </form>
 
-      <!-- Official CAAC NAIP 2026-06 Published Airline Routes -->
-      <div id="routeSourceSwitchBar" style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--border);background:rgba(15,23,42,0.55);">
-        <span style="font-size:11px;color:var(--text-secondary);white-space:nowrap;">显示航路：</span>
-        <button type="button" id="btnModeOfficial" class="btn btn-primary btn-xs" style="flex:1;background:#059669;border-color:#10b981;">📋 局方班机航路</button>
-        <button type="button" id="btnModeCustom" class="btn btn-secondary btn-xs" style="flex:1;">✎ 自定义航路</button>
+      <!-- Unified 3-Mode Route Planning Switcher -->
+      <div id="routeSourceSwitchBar" style="padding:8px 12px;border-bottom:1px solid var(--border);background:rgba(15,23,42,0.68);">
+        <div style="font-size:11px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">选择航路规划方式（选中任意航路即可查看各点航向/距离/油量/用时）</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+          <button type="button" id="btnModeOfficial" class="btn btn-primary btn-xs" style="background:#059669;border-color:#10b981;padding:6px 4px;white-space:nowrap;">📋 局方班机</button>
+          <button type="button" id="btnModeAuto" class="btn btn-secondary btn-xs" style="padding:6px 4px;white-space:nowrap;">🧭 自动规划</button>
+          <button type="button" id="btnModeCustom" class="btn btn-secondary btn-xs" style="padding:6px 4px;white-space:nowrap;">✎ 图上自选</button>
+        </div>
       </div>
-      <div id="officialRoutesWrap" class="hidden" style="padding:6px 12px;border-bottom:1px solid var(--border);background:rgba(16,185,129,0.08);">
+
+      <!-- Panel 1: Official CAAC NAIP 2026-06 Published Airline Routes -->
+      <div id="officialRoutesWrap" class="hidden" style="padding:7px 12px;border-bottom:1px solid var(--border);background:rgba(16,185,129,0.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
           <span style="font-size:11.5px;font-weight:700;color:#34d399;">📋 局方班机航路 (NAIP 2026-06)</span>
           <span id="officialRouteBadge" class="count-badge">0 条</span>
@@ -737,12 +742,19 @@
         <div id="officialRoutesList" style="display:flex;flex-direction:column;gap:4px;"></div>
       </div>
 
-      <!-- Feasible Routes Comparison -->
-      <div class="section-title" style="padding:8px 14px 2px;">
-        <span>可行航路方案对比</span>
-        <span id="routeCountBadge" class="count-badge">0 条</span>
+      <!-- Panel 3: Map Interactive Picking Guide -->
+      <div id="customPickGuide" class="hidden" style="padding:7px 12px;border-bottom:1px solid var(--border);background:rgba(14,165,233,0.1);font-size:11px;line-height:1.45;color:#bae6fd;">
+        <strong>✎ 图上选点模式已开启：</strong>直接在右侧地图依次点击<strong>高空航路点</strong>或<strong>航段</strong>即可串联航路并实时生成各点航向/距离/油耗；也可在上方输入框直接粘贴 ATC 航路串。
       </div>
-      <div id="routeCards" class="route-cards"></div>
+
+      <!-- Panel 2: Feasible Auto-Computed Routes Comparison -->
+      <div id="autoRoutesSection">
+        <div class="section-title" style="padding:8px 14px 2px;">
+          <span>🧭 自动规划航路对比（按风场 / 距离 / 限制区）</span>
+          <span id="routeCountBadge" class="count-badge">0 条</span>
+        </div>
+        <div id="routeCards" class="route-cards"></div>
+      </div>
 
       <!-- Three-Stage Alternate Airports (Takeoff / Enroute / Destination + Custom Input) -->
       <section class="alt-section">

@@ -416,7 +416,9 @@ function renderMapAndOfp() {
 
   const modeTag = state.routeSourceMode === 'official'
     ? `<span style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:rgba(16,185,129,0.22);border:1px solid #10b981;color:#34d399;font-size:10px;font-weight:700;">局方班机航路</span>`
-    : `<span style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:rgba(56,189,248,0.22);border:1px solid #38bdf8;color:#7dd3fc;font-size:10px;font-weight:700;">自定义航路</span>`;
+    : state.routeSourceMode === 'auto'
+      ? `<span style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:rgba(245,158,11,0.22);border:1px solid #f59e0b;color:#fcd34d;font-size:10px;font-weight:700;">自动规划航路</span>`
+      : `<span style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:rgba(56,189,248,0.22);border:1px solid #38bdf8;color:#7dd3fc;font-size:10px;font-weight:700;">图上自选航路</span>`;
   ofpRouteStr.innerHTML = `<span>${modeTag}${activePlan.atcRoute}</span><span style="color:var(--text-secondary);white-space:nowrap;">滑行 ${activePlan.taxiFuelKg} + 航程 ${activePlan.tripFuelKg} + 不可预期 ${activePlan.contFuelKg} + 备降 ${activePlan.altFuelKg} + 最后储备 ${activePlan.finalReserveKg} = ${activePlan.blockFuelKg} kg</span>`;
   ofpRouteStr.classList.remove('hidden');
   btnCopyRoute.classList.remove('hidden');
@@ -725,11 +727,13 @@ async function runPlanning() {
     const chosen = officialItems[idx];
     inpRouteString.value = `${depAp.icao} ${chosen.r} ${arrAp.icao}`;
     applyRouteStringInput();
-    showStatus(`${depAp.icao} → ${arrAp.icao}：默认已选用局方班机航路 ${chosen.n}（${chosen.d || '-'} km），可点击「✎ 自定义航路」切换`);
+    syncRouteSourceButtons();
+    showStatus(`${depAp.icao} → ${arrAp.icao}：已加载局方班机航路 ${chosen.n}（${chosen.d || '-'} km），下方已显示各点航向与距离`);
   } else {
+    syncRouteSourceButtons();
     const rwyInfo = `${depRwy !== 'AUTO' ? 'RWY ' + depRwy : '自动跑道'} → ${arrRwy !== 'AUTO' ? 'RWY ' + arrRwy : '自动跑道'}`;
     showStatus(
-      `${depAp.icao} → ${arrAp.icao} (${rwyInfo})：已按跑道匹配 SID/STAR，计算 ${state.plans.length} 条可行航路（${AIRCRAFT_PROFILES[aircraftId].name}）`
+      `${depAp.icao} → ${arrAp.icao} (${rwyInfo})：已按风场/距离/限制区计算 ${state.plans.length} 条可行航路（${AIRCRAFT_PROFILES[aircraftId].name}）`
     );
   }
 }
@@ -2413,7 +2417,7 @@ function renderOfficialRoutes(depIcao, arrIcao) {
     return;
   }
   if (state.selectedOfficialIdx >= items.length) state.selectedOfficialIdx = 0;
-  wrap.classList.remove('hidden');
+  wrap.classList.toggle('hidden', state.routeSourceMode !== 'official');
   if (badge) badge.textContent = `${items.length} 条`;
   listEl.innerHTML = '';
   items.forEach((item, idx) => {
@@ -2458,23 +2462,40 @@ function renderOfficialRoutes(depIcao, arrIcao) {
 }
 
 const btnModeOfficial = document.getElementById('btnModeOfficial');
+const btnModeAuto = document.getElementById('btnModeAuto');
 const btnModeCustom = document.getElementById('btnModeCustom');
+const autoRoutesSection = document.getElementById('autoRoutesSection');
+const customPickGuide = document.getElementById('customPickGuide');
+const officialRoutesWrapEl = document.getElementById('officialRoutesWrap');
+
 function syncRouteSourceButtons() {
-  const isOff = state.routeSourceMode === 'official';
-  if (btnModeOfficial) {
-    btnModeOfficial.className = isOff ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
-    btnModeOfficial.style.background = isOff ? '#059669' : '';
-    btnModeOfficial.style.borderColor = isOff ? '#10b981' : '';
-  }
-  if (btnModeCustom) {
-    btnModeCustom.className = !isOff ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
-    btnModeCustom.style.background = !isOff ? '#0284c7' : '';
-    btnModeCustom.style.borderColor = !isOff ? '#38bdf8' : '';
+  const mode = state.routeSourceMode; // 'official' | 'auto' | 'custom'
+  const setStyle = (btn, active, bg, border) => {
+    if (!btn) return;
+    btn.className = active ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    btn.style.background = active ? bg : '';
+    btn.style.borderColor = active ? border : '';
+    btn.style.padding = '6px 4px';
+    btn.style.whiteSpace = 'nowrap';
+  };
+  setStyle(btnModeOfficial, mode === 'official', '#059669', '#10b981');
+  setStyle(btnModeAuto, mode === 'auto', '#d97706', '#f59e0b');
+  setStyle(btnModeCustom, mode === 'custom', '#0284c7', '#38bdf8');
+
+  if (autoRoutesSection) autoRoutesSection.classList.toggle('hidden', mode !== 'auto');
+  if (customPickGuide) customPickGuide.classList.toggle('hidden', mode !== 'custom');
+  if (officialRoutesWrapEl) {
+    const dep = state.depAp?.icao;
+    const arr = state.arrAp?.icao;
+    const hasOff = dep && arr && (data.officialAirlines?.byPair?.[`${dep}-${arr}`] || []).length > 0;
+    officialRoutesWrapEl.classList.toggle('hidden', mode !== 'official' || !hasOff);
   }
 }
+
 if (btnModeOfficial) {
   btnModeOfficial.addEventListener('click', () => {
     state.routeSourceMode = 'official';
+    if (state.customRouteMode) setCustomRouteMode(false);
     syncRouteSourceButtons();
     const dep = state.depAp?.icao;
     const arr = state.arrAp?.icao;
@@ -2483,20 +2504,31 @@ if (btnModeOfficial) {
       const idx = Math.min(state.selectedOfficialIdx || 0, items.length - 1);
       inpRouteString.value = `${dep} ${items[idx].r} ${arr}`;
       applyRouteStringInput();
-      showStatus(`已切换为局方班机航路：${items[idx].n}`);
+      showStatus(`已切换为局方班机航路：${items[idx].n}（选中下方任意一条即可查看各点航向与距离）`);
     } else {
-      showStatus('当前起降机场暂无局方公布班机航路，已保留当前规划航路', true);
+      showStatus('当前起降机场暂无局方公布班机航路，可切到「🧭 自动规划」或「✎ 图上自选」', true);
     }
   });
 }
+
+if (btnModeAuto) {
+  btnModeAuto.addEventListener('click', () => {
+    state.routeSourceMode = 'auto';
+    if (state.customRouteMode) setCustomRouteMode(false);
+    syncRouteSourceButtons();
+    if (state.depAp && state.arrAp) {
+      recomputePlansWithSelectedAlt(false);
+      showStatus('已切换为自动规划模式（按高空风、距离、CI 与限制区自动生成多条方案，点击任意方案查看各点航向/距离）');
+    }
+  });
+}
+
 if (btnModeCustom) {
   btnModeCustom.addEventListener('click', () => {
     state.routeSourceMode = 'custom';
     syncRouteSourceButtons();
-    if (state.depAp && state.arrAp) {
-      recomputePlansWithSelectedAlt(false);
-      showStatus('已切换为自定义航路模式：可选择下方候选方案、输入航路串或在图上点选航路');
-    }
+    setCustomRouteMode(true);
+    showStatus('已开启图上选点自选航路模式：请在右侧地图依次点击航路点或航段');
   });
 }
 syncRouteSourceButtons();
