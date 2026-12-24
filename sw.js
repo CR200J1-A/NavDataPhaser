@@ -1,4 +1,4 @@
-const CACHE_NAME = 'navdataphaser-v23';
+const CACHE_NAME = 'navdataphaser-v24';
 const CORE_ASSETS = [
   './planner.html',
   './index.html',

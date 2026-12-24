@@ -62,6 +62,111 @@
       text-overflow: ellipsis;
     }
     .p-field input:focus,
+    /* Clean EFB Collapsible Sections & Crisp OFP Table */
+    .efb-details {
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.35);
+    }
+    .efb-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .efb-details > summary::-webkit-details-marker { display: none; }
+    .efb-details > summary:hover {
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-primary);
+    }
+    .efb-details > summary::after {
+      content: '▸';
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+    .efb-details[open] > summary::after {
+      transform: rotate(90deg);
+    }
+    .efb-details-body {
+      padding: 4px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ofp-table th,
+    .ofp-table td {
+      white-space: nowrap;
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+    .ofp-table th {
+      background: #0f172a;
+      color: #94a3b8;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .ofp-table tbody tr:nth-child(even) {
+      background: rgba(30, 41, 59, 0.28);
+    }
+    .ofp-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .ofp-table th:nth-child(n+3):nth-child(-n+11),
+    .ofp-table td:nth-child(n+3):nth-child(-n+11) {
+      text-align: right;
+    }
+    .ofp-panel {
+      height: 245px;
+      background: #0b1120;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      z-index: 620;
+    }
+    .ofp-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+      font-size: 11.5px;
+    }
+    .ofp-route-str {
+      padding: 5px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ofp-handovers {
+      padding: 4px 14px;
+      background: rgba(15, 23, 42, 0.52);
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+    }
+    .map-toolbar {
+      backdrop-filter: blur(8px);
+    }
     .p-field select:focus {
       border-color: var(--accent);
     }
@@ -688,39 +793,39 @@
         </div>
         <div id="plannerStatus" class="parse-status hidden"></div>
 
-        <!-- Direct ATC Route String Input & Plotter -->
-        <div class="p-field" style="gap:4px;">
-          <span>直接输入 / 粘贴 ATC 航路串绘图</span>
-          <div style="display:flex;gap:5px;">
-            <input id="inpRouteString" type="text" placeholder="如：ZLXY SHX B215 VMB A593 DALIM W157 AVBOX ZBAA" style="flex:1;font-family:var(--font-mono);font-size:11px;" />
-            <button type="button" id="btnParseRouteStr" class="btn btn-secondary btn-xs" style="white-space:nowrap;">解析绘图</button>
-            <button type="button" id="btnClearRouteStr" class="btn btn-ghost btn-xs" style="white-space:nowrap;" title="清空航路串并移除自定义航路">清空</button>
+        <!-- Collapsible: Direct ATC Route String Input & Plotter -->
+        <details class="efb-details" style="margin:2px -12px 0;border-radius:0;">
+          <summary><span>⌨ 直接输入 / 粘贴 ATC 航路串</span></summary>
+          <div class="efb-details-body">
+            <div style="display:flex;gap:5px;">
+              <input id="inpRouteString" type="text" placeholder="如：ZLXY SHX B215 VMB A593 DALIM W157 AVBOX ZBAA" style="flex:1;font-family:var(--font-mono);font-size:11px;" />
+              <button type="button" id="btnParseRouteStr" class="btn btn-secondary btn-xs" style="white-space:nowrap;">解析绘图</button>
+              <button type="button" id="btnClearRouteStr" class="btn btn-ghost btn-xs" style="white-space:nowrap;" title="清空航路串并移除自定义航路">清空</button>
+            </div>
           </div>
-        </div>
+        </details>
 
-        <!-- FlightAware / ADS-B Exchange Track Import & NAIP 2606 Route Fitter -->
-        <div class="p-field" style="gap:6px;margin-top:4px;padding:8px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.32);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="color:#34d399;font-weight:700;">📡 FlightAware / ADS-B 轨迹拟合航路</span>
-            <a href="https://globe.adsbexchange.com/" target="_blank" rel="noopener" style="font-size:10.5px;color:#94a3b8;text-decoration:none;">ADS-B Exchange ↗</a>
+        <!-- Collapsible: FlightAware / ADS-B Exchange Track Import & NAIP 2606 Route Fitter -->
+        <details class="efb-details" style="margin:0 -12px -8px;border-radius:0;">
+          <summary><span style="color:#34d399;">📡 FlightAware / ADS-B 轨迹拟合</span></summary>
+          <div class="efb-details-body" style="background:rgba(16,185,129,0.06);">
+            <div style="display:flex;gap:5px;">
+              <input id="inpFaFlight" type="text" placeholder="航班号 (如 MU5101 / CES5101 / CA1501)" style="flex:1;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;" />
+              <button type="button" id="btnOpenFlightAware" class="btn btn-secondary btn-xs" style="white-space:nowrap;color:#38bdf8;">🌐 查 FlightAware ↗</button>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <input id="adsbFileInput" type="file" accept=".kml,.csv,.gpx,.geojson,.json,.txt" hidden />
+              <button type="button" id="btnPickAdsbFile" class="btn btn-primary btn-xs" style="flex:1;">📂 导入 KML / CSV / GPX</button>
+              <button type="button" id="btnToggleAdsbPaste" class="btn btn-secondary btn-xs">粘贴航迹</button>
+              <button type="button" id="btnClearAdsb" class="btn btn-ghost btn-xs hidden">清除</button>
+            </div>
+            <div id="adsbPasteBox" class="hidden" style="flex-direction:column;gap:5px;">
+              <textarea id="txtAdsbPaste" rows="2" placeholder="在 FlightAware 点 View Track Log 后，全选复制表格粘贴到这里（也支持 KML / 经纬度文本）..." style="width:100%;font-family:var(--font-mono);font-size:10.5px;padding:5px 6px;border-radius:6px;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border);resize:vertical;"></textarea>
+              <button type="button" id="btnFitAdsbPaste" class="btn btn-primary btn-xs">⚡ 拟合 NAIP 2606 航路</button>
+            </div>
+            <div id="adsbFitResult" class="hidden" style="font-size:11px;line-height:1.5;color:var(--text-primary);background:rgba(15,23,42,0.55);border:1px solid var(--border);border-radius:6px;padding:7px 9px;"></div>
           </div>
-          <!-- Quick FlightAware flight lookup -->
-          <div style="display:flex;gap:5px;">
-            <input id="inpFaFlight" type="text" placeholder="航班号 (如 MU5101 / CES5101 / CA1501)" style="flex:1;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;" />
-            <button type="button" id="btnOpenFlightAware" class="btn btn-secondary btn-xs" style="white-space:nowrap;color:#38bdf8;">🌐 查 FlightAware ↗</button>
-          </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <input id="adsbFileInput" type="file" accept=".kml,.csv,.gpx,.geojson,.json,.txt" hidden />
-            <button type="button" id="btnPickAdsbFile" class="btn btn-primary btn-xs" style="flex:1;">📂 导入 KML / CSV / GPX</button>
-            <button type="button" id="btnToggleAdsbPaste" class="btn btn-secondary btn-xs">粘贴 FlightAware 航迹</button>
-            <button type="button" id="btnClearAdsb" class="btn btn-ghost btn-xs hidden">清除轨迹</button>
-          </div>
-          <div id="adsbPasteBox" class="hidden" style="flex-direction:column;gap:5px;">
-            <textarea id="txtAdsbPaste" rows="2" placeholder="在 FlightAware 点 View Track Log 后，全选复制表格粘贴到这里（也支持直接粘贴 KML / 经纬度文本）..." style="width:100%;font-family:var(--font-mono);font-size:10.5px;padding:5px 6px;border-radius:6px;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border);resize:vertical;"></textarea>
-            <button type="button" id="btnFitAdsbPaste" class="btn btn-primary btn-xs">⚡ 拟合 NAIP 2606 航路</button>
-          </div>
-          <div id="adsbFitResult" class="hidden" style="font-size:11px;line-height:1.5;color:var(--text-primary);background:rgba(15,23,42,0.55);border:1px solid var(--border);border-radius:6px;padding:7px 9px;"></div>
-        </div>
+        </details>
       </form>
 
       <!-- Unified 3-Mode Route Planning Switcher -->
@@ -756,8 +861,10 @@
         <div id="routeCards" class="route-cards"></div>
       </div>
 
-      <!-- Three-Stage Alternate Airports (Takeoff / Enroute / Destination + Custom Input) -->
-      <section class="alt-section">
+      <!-- Collapsible Three-Stage Alternate Airports (Takeoff / Enroute / Destination + Custom Input) -->
+      <details class="efb-details">
+        <summary><span>🛬 备降场设置（起飞 / 中途 / 落地）</span></summary>
+        <section class="alt-section" style="border-top:none;padding-top:4px;">
         <div class="alt-group">
           <div class="alt-group-head">
             <span><span class="dot" style="background:#0d9488;margin-right:4px;"></span>起飞备降场 <span id="warnToAlt" class="alt-warn-tag"></span></span>
@@ -782,6 +889,7 @@
           <div id="destAltPills" class="alt-pills"></div>
         </div>
       </section>
+      </details>
     </aside>
 
     <!-- Right Map + OFP Dispatch Log -->
@@ -801,8 +909,8 @@
             <select id="basemapSelect" class="basemap-select" aria-label="选择背景">
               <option value="whiteGrid" selected>纯白背景 (带网格)</option>
               <option value="whitePlain">纯白背景 (无网格)</option>
-              <option value="esriTopo">地形底图 (Esri)</option>
-              <option value="satellite">卫星影像 (Esri)</option>
+              <option value="esriTopo">地形底图 (Google)</option>
+              <option value="satellite">卫星影像 (Bing 国内直连)</option>
             </select>
           </div>
         </div>
