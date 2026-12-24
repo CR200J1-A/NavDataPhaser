@@ -176,6 +176,94 @@ const ofpHandovers = document.getElementById('ofpHandovers');
 const ofpTableBody = document.getElementById('ofpTableBody');
 const btnCopyRoute = document.getElementById('btnCopyRoute');
 const btnExportBriefing = document.getElementById('btnExportBriefing');
+const selActiveOfpRoute = document.getElementById('selActiveOfpRoute');
+
+function populateOfpRouteDropdown() {
+  if (!selActiveOfpRoute) return;
+  const dep = state.depAp?.icao || '';
+  const arr = state.arrAp?.icao || '';
+  const offItems = dep && arr ? (data.officialAirlines?.byPair?.[`${dep}-${arr}`] || []) : [];
+  const autoPlans = state.plans || [];
+
+  const groups = [];
+  if (offItems.length) {
+    const opts = offItems
+      .map((item, idx) => `<option value="official:${idx}">[局方] ${item.n}${item.d ? ' · ' + item.d + 'km' : ''}</option>`)
+      .join('');
+    groups.push(`<optgroup label="📋 局方班机航路 (${offItems.length}条)">${opts}</optgroup>`);
+  }
+  const autoOnly = autoPlans
+    .map((p, idx) => ({ p, idx }))
+    .filter(({ p }) => !p.isCustom && !/^局方/.test(p.label || ''));
+  if (autoOnly.length) {
+    const opts = autoOnly
+      .map(({ p, idx }) => `<option value="auto:${idx}">[自动] ${p.label || ('方案 ' + (idx + 1))} · ${Math.round((p.totalDistNm || 0) * 1.852)}km</option>`)
+      .join('');
+    groups.push(`<optgroup label="🧭 自动规划航路 (${autoOnly.length}条)">${opts}</optgroup>`);
+  }
+  const customIdx = autoPlans.findIndex((p) => p.isCustom);
+  if (customIdx >= 0 && state.routeSourceMode === 'custom') {
+    groups.push(`<optgroup label="✎ 自选航路"><option value="custom:${customIdx}">[自选] 当前自定义航路</option></optgroup>`);
+  }
+
+  if (!groups.length) {
+    selActiveOfpRoute.innerHTML = `<option value="">等待规划航路...</option>`;
+    return;
+  }
+  selActiveOfpRoute.innerHTML = groups.join('');
+
+  if (state.routeSourceMode === 'official' && offItems.length) {
+    const idx = Math.min(state.selectedOfficialIdx || 0, offItems.length - 1);
+    selActiveOfpRoute.value = `official:${idx}`;
+  } else if (state.routeSourceMode === 'custom' && customIdx >= 0) {
+    selActiveOfpRoute.value = `custom:${customIdx}`;
+  } else if (autoOnly.length) {
+    const match = autoOnly.find(({ idx }) => idx === state.selectedPlanIdx) || autoOnly[0];
+    selActiveOfpRoute.value = `auto:${match.idx}`;
+  }
+}
+
+if (selActiveOfpRoute) {
+  selActiveOfpRoute.addEventListener('change', () => {
+    const val = selActiveOfpRoute.value || '';
+    const [kind, rawIdx] = val.split(':');
+    const idx = Number(rawIdx) || 0;
+    const dep = state.depAp?.icao;
+    const arr = state.arrAp?.icao;
+    if (kind === 'official') {
+      const items = dep && arr ? (data.officialAirlines?.byPair?.[`${dep}-${arr}`] || []) : [];
+      const item = items[idx];
+      if (!item) return;
+      state.routeSourceMode = 'official';
+      state.selectedOfficialIdx = idx;
+      if (state.customRouteMode) setCustomRouteMode(false);
+      syncRouteSourceButtons();
+      inpRouteString.value = `${dep} ${item.r} ${arr}`;
+      applyRouteStringInput();
+      showStatus(`已切换 OFP 查看：局方班机航路 ${item.n}`);
+    } else if (kind === 'auto') {
+      state.routeSourceMode = 'auto';
+      state.selectedPlanIdx = idx;
+      if (state.customRouteMode) setCustomRouteMode(false);
+      syncRouteSourceButtons();
+      renderRouteCards();
+      renderRoutesOnMap();
+      renderOfpPanel();
+      populateOfpRouteDropdown();
+      const chosen = state.plans[idx];
+      showStatus(`已切换 OFP 查看：自动规划航路 ${chosen?.label || ''}`);
+    } else if (kind === 'custom') {
+      state.routeSourceMode = 'custom';
+      state.selectedPlanIdx = idx;
+      syncRouteSourceButtons();
+      renderRouteCards();
+      renderRoutesOnMap();
+      renderOfpPanel();
+      populateOfpRouteDropdown();
+      showStatus('已切换 OFP 查看：当前图上自选航路');
+    }
+  });
+}
 const btnShowAirspace = document.getElementById('btnShowAirspace');
 const btnShowSectors = document.getElementById('btnShowSectors');
 const basemapSelect = document.getElementById('basemapSelect');
@@ -423,6 +511,7 @@ function renderMapAndOfp() {
   ofpRouteStr.classList.remove('hidden');
   btnCopyRoute.classList.remove('hidden');
   if (btnExportBriefing) btnExportBriefing.classList.remove('hidden');
+  populateOfpRouteDropdown();
 
   // Render ACC <-> APP Handover Summary Strip
   const hoParts = [];

@@ -825,6 +825,12 @@
       <!-- OFP Dispatch Sheet -->
       <section class="ofp-panel">
         <div class="ofp-summary-bar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+            <label for="selActiveOfpRoute" style="font-size:11px;color:#94a3b8;white-space:nowrap;">查看航路:</label>
+            <select id="selActiveOfpRoute" style="max-width:260px;padding:4px 8px;border-radius:6px;border:1px solid #38bdf8;background:#0f172a;color:#e0f2fe;font-size:11.5px;font-weight:600;outline:none;" title="直接切换查看局方班机航路、自动规划航路或自选航路">
+              <option value="">等待规划航路...</option>
+            </select>
+          </div>
           <div id="ofpKpis" class="ofp-kpis">
             <span style="color:var(--text-muted);">点击「计算航路与签派」生成完整 OFP 签派单</span>
           </div>
