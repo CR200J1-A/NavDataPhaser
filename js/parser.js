@@ -11,6 +11,7 @@ export function normalizeCoordString(str) {
   return str
     .replace(/¡ã|º|˚|◦/g, '°')
     .replace(/[′’‘]/g, "'")
+    .replace(/''/g, '"')
     .replace(/[″”“,]/g, '"')
     .replace(/\s+/g, '')
     .trim();

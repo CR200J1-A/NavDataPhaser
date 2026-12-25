@@ -67,7 +67,7 @@
     "totalWaypoints": 1,
     "totalProcedures": 0,
     "totalRunways": 0,
-    "totalStands": 0,
+    "totalStands": 3,
     "totalCharts": 6,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -91,7 +91,7 @@
     "totalWaypoints": 1,
     "totalProcedures": 0,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 2,
     "totalCharts": 7,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -379,7 +379,7 @@
     "totalWaypoints": 24,
     "totalProcedures": 15,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 9,
     "totalCharts": 21,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -427,7 +427,7 @@
     "totalWaypoints": 41,
     "totalProcedures": 29,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 11,
     "totalCharts": 26,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -583,7 +583,7 @@
     "totalWaypoints": 27,
     "totalProcedures": 23,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 2,
     "totalCharts": 25,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -715,7 +715,7 @@
     "totalWaypoints": 31,
     "totalProcedures": 26,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 5,
     "totalCharts": 23,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -787,7 +787,7 @@
     "totalWaypoints": 22,
     "totalProcedures": 20,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 4,
     "totalCharts": 20,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -859,7 +859,7 @@
     "totalWaypoints": 30,
     "totalProcedures": 20,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 7,
     "totalCharts": 30,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -895,7 +895,7 @@
     "totalWaypoints": 42,
     "totalProcedures": 30,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 7,
     "totalCharts": 26,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1003,7 +1003,7 @@
     "totalWaypoints": 29,
     "totalProcedures": 30,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 5,
     "totalCharts": 20,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1339,7 +1339,7 @@
     "totalWaypoints": 42,
     "totalProcedures": 25,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 2,
     "totalCharts": 20,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1459,7 +1459,7 @@
     "totalWaypoints": 29,
     "totalProcedures": 22,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 4,
     "totalCharts": 21,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1639,7 +1639,7 @@
     "totalWaypoints": 32,
     "totalProcedures": 35,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 9,
     "totalCharts": 24,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1771,7 +1771,7 @@
     "totalWaypoints": 31,
     "totalProcedures": 25,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 16,
     "totalCharts": 25,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -1951,7 +1951,7 @@
     "totalWaypoints": 42,
     "totalProcedures": 36,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 15,
     "totalCharts": 22,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2011,7 +2011,7 @@
     "totalWaypoints": 33,
     "totalProcedures": 25,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 6,
     "totalCharts": 22,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2047,7 +2047,7 @@
     "totalWaypoints": 109,
     "totalProcedures": 72,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 8,
     "totalCharts": 35,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2179,7 +2179,7 @@
     "totalWaypoints": 134,
     "totalProcedures": 11,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 4,
     "totalCharts": 27,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2275,7 +2275,7 @@
     "totalWaypoints": 37,
     "totalProcedures": 26,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 2,
     "totalCharts": 21,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2563,7 +2563,7 @@
     "totalWaypoints": 32,
     "totalProcedures": 36,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 5,
     "totalCharts": 25,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2611,7 +2611,7 @@
     "totalWaypoints": 31,
     "totalProcedures": 25,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 8,
     "totalCharts": 20,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -2875,7 +2875,7 @@
     "totalWaypoints": 26,
     "totalProcedures": 19,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 10,
     "totalCharts": 24,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -3187,7 +3187,7 @@
     "totalWaypoints": 29,
     "totalProcedures": 24,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 4,
     "totalCharts": 28,
     "naipCalibrated": "NAIP 2026-06.V1"
   },
@@ -3259,7 +3259,7 @@
     "totalWaypoints": 31,
     "totalProcedures": 26,
     "totalRunways": 1,
-    "totalStands": 0,
+    "totalStands": 4,
     "totalCharts": 22,
     "naipCalibrated": "NAIP 2026-06.V1"
   },

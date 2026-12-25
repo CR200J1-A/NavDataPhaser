@@ -110,10 +110,13 @@ export async function parseStandsFromPdfDoc(pdfDoc, fileName = '0P.pdf') {
         }
       }
       for (const cl of clusters) {
-        const lineStr = cl.items.map((i) => i.str).join('').trim();
-        const inlineMatch = lineStr.match(/^(\d{1,3}[A-Z]?)\.([NS].+)$/i);
+        const lineStr = cl.items.map((i) => i.str).join(' ').trim();
+        const inlineMatch = lineStr.match(/^([A-Z]?\d{1,3}[A-Z]?)[.\s]+([NS]\s*\d.*)$/i)
+          || lineStr.match(/^([A-Z]?\d{1,3}[A-Z]?)\.([NS]\d.*)$/i);
         if (inlineMatch) {
-          let cleanedCoord = inlineMatch[2].replace(/\.\s*$/, '.0"');
+          let cleanedCoord = inlineMatch[2]
+            .replace(/''/g, '"')
+            .replace(/\.\s*$/, '.0"');
           if (!cleanedCoord.endsWith('"') && /\d$/.test(cleanedCoord)) cleanedCoord += '"';
           const parsed = parseCoordPair(cleanedCoord);
           if (parsed) {
@@ -128,6 +131,47 @@ export async function parseStandsFromPdfDoc(pdfDoc, fileName = '0P.pdf') {
             });
           }
         }
+      }
+    }
+
+    // Detect two-line wrapped stand coordinates (e.g. ZYTN-2 / ZYMD-2 / ZSWF-2:
+    //   line 1: "3.N42¡ã03'09.7\"" at (x, y)
+    //   line 2: "E125¡ã44'29.4"    at (~x, y-9)
+    // )
+    const standIdPrefixItems = items.filter((i) => /^[A-Z]?\d{1,3}[A-Z]?\.?$/i.test(i.str) && !/^\d{4}$/.test(i.str));
+    for (let idx = 0; idx < items.length; idx++) {
+      const it = items[idx];
+      const latInline = it.str.match(/^(?:([A-Z]?\d{1,3}[A-Z]?)[.\s]*)?([NS]\d{1,2}(?:¡ã|°)\d{1,2}'\d{1,2}(?:\.\d+)?(?:"|''|')?)$/i);
+      if (!latInline) continue;
+      const lonIt = items.find((o) =>
+        o !== it &&
+        Math.abs(o.x - it.x) < 35 &&
+        it.y - o.y >= 4 && it.y - o.y <= 18 &&
+        /^[EW]\d{2,3}(?:¡ã|°)\d{1,2}'\d{1,2}(?:\.\d+)?(?:"|''|'|\.)?$/i.test(o.str)
+      );
+      if (!lonIt) continue;
+      let sid = (latInline[1] || '').toUpperCase();
+      if (!sid) {
+        const leftId = standIdPrefixItems
+          .filter((o) => Math.abs(o.y - it.y) <= 5 && it.x - o.x > 0 && it.x - o.x < 55)
+          .sort((a, b) => (it.x - a.x) - (it.x - b.x))[0];
+        if (leftId) sid = leftId.str.replace(/\.$/, '').toUpperCase();
+      }
+      if (!sid) continue;
+      const latPart = latInline[2].replace(/''$/, '"').replace(/'$/, '"');
+      let lonPart = lonIt.str.replace(/''/g, '"').replace(/'$/, '"').replace(/\.\s*$/, '.0"');
+      if (!lonPart.endsWith('"') && /\d$/.test(lonPart)) lonPart += '"';
+      const parsed = parseCoordPair(`${latPart}${lonPart}`);
+      if (parsed) {
+        stands.push({
+          id: sid,
+          lat: parsed.lat,
+          lon: parsed.lon,
+          coordCompact: parsed.coordCompact,
+          sourceFile: fileName,
+          chartNo: chartNo || '2',
+          airport: icao,
+        });
       }
     }
 
