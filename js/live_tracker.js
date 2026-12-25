@@ -12,6 +12,8 @@
  */
 
 const LS_KEY = 'ndp_live_tracker_cfg_v1';
+const LS_TRACK_KEY = 'ndp_live_recorded_track_v1';
+const MAX_RECORD_POINTS = 20000;
 
 // Standard WGS-84 <-> GCJ-02 transform (for mainland China Bing / Google Terrain alignment)
 const PI = Math.PI;
@@ -172,9 +174,16 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
     </div>
     <label class="ndp-lt-chk"><input type="checkbox" id="ndpLtFollow" /> 自动跟随本机位置（Moving Map）</label>
     <label class="ndp-lt-chk"><input type="checkbox" id="ndpLtGcj" /> WGS-84 → GCJ-02 偏移纠偏（国内 Bing/Google 地形图）</label>
-    <div class="ndp-lt-row" style="margin-top:6px;margin-bottom:0;">
-      <button type="button" class="ndp-lt-btn" id="ndpLtClear">清除航迹</button>
+    <div class="ndp-lt-row" style="margin-top:6px;">
+      <button type="button" class="ndp-lt-btn" id="ndpLtRec">⏺ 开始记录轨迹</button>
+      <button type="button" class="ndp-lt-btn" id="ndpLtClear" style="flex:none;padding:6px 10px;">清除</button>
     </div>
+    <div class="ndp-lt-row" style="margin-bottom:0;">
+      <button type="button" class="ndp-lt-btn" id="ndpLtExpGpx" title="导出 GPX 轨迹文件">导出 GPX</button>
+      <button type="button" class="ndp-lt-btn" id="ndpLtExpKml" title="导出 KML 轨迹文件（Google Earth / 航路拟合）">导出 KML</button>
+      <button type="button" class="ndp-lt-btn" id="ndpLtExpGeo" title="导出 GeoJSON 轨迹文件">GeoJSON</button>
+    </div>
+    <div id="ndpLtRecInfo" style="font-size:10.5px;color:#94a3b8;margin-top:5px;">已保存轨迹：0 点</div>
     <div id="ndpLtStatus" class="ndp-lt-status">未启动。手机可直接点「本机 GPS」；华为平板无内置 GPS，可用手机桥接 URL 或 ADS-B 数据源。</div>
   `;
   document.body.appendChild(panel);
@@ -193,6 +202,11 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
   const elStop = panel.querySelector('#ndpLtStop');
   const elFollow = panel.querySelector('#ndpLtFollow');
   const elGcj = panel.querySelector('#ndpLtGcj');
+  const elRec = panel.querySelector('#ndpLtRec');
+  const elExpGpx = panel.querySelector('#ndpLtExpGpx');
+  const elExpKml = panel.querySelector('#ndpLtExpKml');
+  const elExpGeo = panel.querySelector('#ndpLtExpGeo');
+  const elRecInfo = panel.querySelector('#ndpLtRecInfo');
   const elClear = panel.querySelector('#ndpLtClear');
   const elStatus = panel.querySelector('#ndpLtStatus');
 
@@ -210,8 +224,107 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
   let ownAccCircle = null;
   let ownTrailLine = null;
   let ownTrail = []; // raw WGS-84 [lat, lon]
+  let recordedTrack = []; // [{ t, lat, lon, altM, gsKt, hdg, accM }]
+  let isRecording = false;
+  let lastSavedTs = 0;
+  let wakeLock = null;
   let lastOwnPos = null;
   let trafficMap = new Map(); // hex -> { marker, trail, pts }
+
+  // Restore saved track on load
+  try {
+    const savedTrack = JSON.parse(localStorage.getItem(LS_TRACK_KEY) || '[]');
+    if (Array.isArray(savedTrack) && savedTrack.length) {
+      recordedTrack = savedTrack.slice(-MAX_RECORD_POINTS);
+      ownTrail = recordedTrack.map((p) => [p.lat, p.lon]);
+    }
+  } catch {}
+
+  const persistTrack = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastSavedTs < 2500) return;
+    lastSavedTs = now;
+    try {
+      localStorage.setItem(LS_TRACK_KEY, JSON.stringify(recordedTrack));
+    } catch {
+      // storage full fallback: trim oldest 20%
+      if (recordedTrack.length > 500) {
+        recordedTrack = recordedTrack.slice(Math.floor(recordedTrack.length * 0.2));
+        try { localStorage.setItem(LS_TRACK_KEY, JSON.stringify(recordedTrack)); } catch {}
+      }
+    }
+  };
+
+  const updateRecInfo = () => {
+    if (!recordedTrack.length) {
+      elRecInfo.textContent = '已保存轨迹：0 点';
+      return;
+    }
+    const t0 = recordedTrack[0].t;
+    const t1 = recordedTrack[recordedTrack.length - 1].t;
+    const mins = Math.max(0, Math.round((t1 - t0) / 60000));
+    elRecInfo.textContent = `${isRecording ? '🔴 正在记录' : '已保存轨迹'}：${recordedTrack.length} 点 · 时长 ${mins} 分钟`;
+  };
+
+  const acquireWakeLock = async () => {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      }
+    } catch {}
+  };
+  const releaseWakeLock = () => {
+    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch {}
+  };
+
+  const triggerDownload = (filename, mime, content) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+  };
+
+  const exportTrack = (fmt) => {
+    if (!recordedTrack.length) {
+      setStatus('当前没有已记录的轨迹点，请先点「⏺ 开始记录轨迹」。', 'err');
+      return;
+    }
+    persistTrack(true);
+    const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 16);
+    if (fmt === 'gpx') {
+      const trkpts = recordedTrack.map((p) => {
+        const ele = Number.isFinite(p.altM) ? `<ele>${p.altM.toFixed(1)}</ele>` : '';
+        return `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${ele}<time>${new Date(p.t).toISOString()}</time></trkpt>`;
+      }).join('\n');
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="NavDataPhaser">\n  <trk>\n    <name>NavDataPhaser Track ${stamp}</name>\n    <trkseg>\n${trkpts}\n    </trkseg>\n  </trk>\n</gpx>`;
+      triggerDownload(`track_${stamp}.gpx`, 'application/gpx+xml', gpx);
+      setStatus(`已导出 GPX（${recordedTrack.length} 点）`, 'ok');
+    } else if (fmt === 'kml') {
+      const coords = recordedTrack.map((p) => `${p.lon.toFixed(6)},${p.lat.toFixed(6)},${Number.isFinite(p.altM) ? p.altM.toFixed(1) : 0}`).join(' ');
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>NavDataPhaser Track ${stamp}</name>\n    <Placemark>\n      <name>Flight Track ${stamp}</name>\n      <Style><LineStyle><color>ffffbd38</color><width>3</width></LineStyle></Style>\n      <LineString><altitudeMode>absolute</altitudeMode><coordinates>${coords}</coordinates></LineString>\n    </Placemark>\n  </Document>\n</kml>`;
+      triggerDownload(`track_${stamp}.kml`, 'application/vnd.google-earth.kml+xml', kml);
+      setStatus(`已导出 KML（${recordedTrack.length} 点）`, 'ok');
+    } else {
+      const geo = {
+        type: 'FeatureCollection',
+        features: [{
+          type: 'Feature',
+          properties: { name: `NavDataPhaser Track ${stamp}`, points: recordedTrack.length },
+          geometry: {
+            type: 'LineString',
+            coordinates: recordedTrack.map((p) => [p.lon, p.lat, Number.isFinite(p.altM) ? p.altM : 0]),
+          },
+        }],
+      };
+      triggerDownload(`track_${stamp}.geojson`, 'application/geo+json', JSON.stringify(geo));
+      setStatus(`已导出 GeoJSON（${recordedTrack.length} 点）`, 'ok');
+    }
+  };
 
   let gpsWatchId = null;
   let pollTimer = null;
@@ -278,7 +391,7 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
     }
 
     ownTrail.push([rawLat, rawLon]);
-    if (ownTrail.length > 200) ownTrail.shift();
+    if (ownTrail.length > MAX_RECORD_POINTS) ownTrail.shift();
     const mappedTrail = ownTrail.map(([la, lo]) => mapPt(la, lo));
     if (!ownTrailLine) {
       ownTrailLine = L.polyline(mappedTrail, {
@@ -286,6 +399,28 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
       }).addTo(trailLayer);
     } else {
       ownTrailLine.setLatLngs(mappedTrail);
+    }
+
+    if (isRecording && label !== 'DEMO') {
+      const prevRec = recordedTrack[recordedTrack.length - 1];
+      const movedM = prevRec
+        ? Math.hypot((rawLat - prevRec.lat) * 111320, (rawLon - prevRec.lon) * 111320 * Math.cos((rawLat * PI) / 180))
+        : Infinity;
+      const dtMs = prevRec ? Date.now() - prevRec.t : Infinity;
+      if (movedM >= 20 || dtMs >= 3000) {
+        recordedTrack.push({
+          t: Date.now(),
+          lat: Number(rawLat.toFixed(6)),
+          lon: Number(rawLon.toFixed(6)),
+          altM: Number.isFinite(altM) ? Number(altM.toFixed(1)) : null,
+          gsKt: Number.isFinite(gsKt) ? Number(gsKt.toFixed(1)) : null,
+          hdg: Number.isFinite(hdg) ? Math.round(hdg) : null,
+          accM: Number.isFinite(accM) ? Math.round(accM) : null,
+        });
+        if (recordedTrack.length > MAX_RECORD_POINTS) recordedTrack.shift();
+        persistTrack(false);
+        updateRecInfo();
+      }
     }
 
     if (cfg.follow) {
@@ -363,13 +498,17 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
   }
 
   function clearTrails() {
+    if (recordedTrack.length > 0 && !confirm(`确定要清除已保存的 ${recordedTrack.length} 个轨迹点吗？`)) return;
     ownTrail = [];
+    recordedTrack = [];
+    try { localStorage.removeItem(LS_TRACK_KEY); } catch {}
     lastOwnPos = null;
     if (ownTrailLine) { trailLayer.removeLayer(ownTrailLine); ownTrailLine = null; }
     if (ownAccCircle) { trailLayer.removeLayer(ownAccCircle); ownAccCircle = null; }
     if (ownMarker) { liveLayer.removeLayer(ownMarker); ownMarker = null; }
     trafficLayer.clearLayers();
     trafficMap.clear();
+    updateRecInfo();
     updateHud('');
   }
 
@@ -499,6 +638,32 @@ export function initLiveTracker(map, triggerBtnId = 'btnLiveTrack') {
   elDemo.addEventListener('click', startDemo);
   elStop.addEventListener('click', stopAll);
   elClear.addEventListener('click', clearTrails);
+  elRec.addEventListener('click', () => {
+    isRecording = !isRecording;
+    elRec.classList.toggle('danger', isRecording);
+    elRec.textContent = isRecording ? '⏹ 停止记录轨迹' : '⏺ 开始记录轨迹';
+    if (isRecording) {
+      acquireWakeLock();
+      if (mode === 'idle') startGps();
+      setStatus('已开启轨迹记录，自动本地保存（保持 App 在前台防断录）。', 'ok');
+    } else {
+      releaseWakeLock();
+      persistTrack(true);
+      setStatus(`已暂停记录，共保存 ${recordedTrack.length} 个点。`, 'ok');
+    }
+    updateRecInfo();
+  });
+  elExpGpx.addEventListener('click', () => exportTrack('gpx'));
+  elExpKml.addEventListener('click', () => exportTrack('kml'));
+  elExpGeo.addEventListener('click', () => exportTrack('geojson'));
+
+  // Draw restored saved trail immediately if present
+  if (ownTrail.length >= 2) {
+    ownTrailLine = L.polyline(ownTrail.map(([la, lo]) => mapPt(la, lo)), {
+      color: '#38bdf8', weight: 2.5, opacity: 0.85, dashArray: '5 4',
+    }).addTo(trailLayer);
+  }
+  updateRecInfo();
   elFollow.addEventListener('change', () => {
     cfg.follow = elFollow.checked;
     saveCfg();
