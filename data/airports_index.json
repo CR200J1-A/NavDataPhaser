@@ -16,12 +16,12 @@
     "airportName": "兴义万峰林",
     "label": "ZUYI 兴义万峰林",
     "url": "./data/airports/ZUYI.json",
-    "totalWaypoints": 23,
-    "totalProcedures": 23,
+    "totalWaypoints": 25,
+    "totalProcedures": 21,
     "totalRunways": 0,
     "totalStands": 13,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUXJ",
@@ -40,24 +40,24 @@
     "airportName": "天水/麦积山",
     "label": "ZLTS 天水/麦积山",
     "url": "./data/airports/ZLTS.json",
-    "totalWaypoints": 26,
-    "totalProcedures": 22,
+    "totalWaypoints": 28,
+    "totalProcedures": 20,
     "totalRunways": 0,
     "totalStands": 2,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGZJ",
     "airportName": "湛江吴川",
     "label": "ZGZJ 湛江吴川",
     "url": "./data/airports/ZGZJ.json",
-    "totalWaypoints": 53,
-    "totalProcedures": 47,
+    "totalWaypoints": 68,
+    "totalProcedures": 60,
     "totalRunways": 0,
     "totalStands": 33,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGYJ",
@@ -77,11 +77,11 @@
     "label": "ZGUH 珠海九洲",
     "url": "./data/airports/ZGUH.json",
     "totalWaypoints": 19,
-    "totalProcedures": 12,
+    "totalProcedures": 15,
     "totalRunways": 0,
     "totalStands": 5,
     "totalCharts": 16,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGLD",
@@ -136,324 +136,324 @@
     "airportName": "拉萨贡嘎",
     "label": "ZULS 拉萨贡嘎",
     "url": "./data/airports/ZULS.json",
-    "totalWaypoints": 171,
-    "totalProcedures": 40,
+    "totalWaypoints": 245,
+    "totalProcedures": 85,
     "totalRunways": 2,
     "totalStands": 36,
     "totalCharts": 45,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBAA",
     "airportName": "北京/首都",
     "label": "ZBAA 北京/首都",
     "url": "./data/airports/ZBAA.json",
-    "totalWaypoints": 212,
-    "totalProcedures": 113,
+    "totalWaypoints": 244,
+    "totalProcedures": 183,
     "totalRunways": 3,
     "totalStands": 354,
     "totalCharts": 112,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBAD",
     "airportName": "北京/大兴",
     "label": "ZBAD 北京/大兴",
     "url": "./data/airports/ZBAD.json",
-    "totalWaypoints": 142,
-    "totalProcedures": 68,
+    "totalWaypoints": 159,
+    "totalProcedures": 146,
     "totalRunways": 4,
     "totalStands": 252,
     "totalCharts": 85,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBAL",
     "airportName": "阿拉善左旗/巴彦浩特",
     "label": "ZBAL 阿拉善左旗/巴彦浩特",
     "url": "./data/airports/ZBAL.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 18,
+    "totalWaypoints": 35,
+    "totalProcedures": 14,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 15,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBCD",
     "airportName": "承德普宁",
     "label": "ZBCD 承德普宁",
     "url": "./data/airports/ZBCD.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 20,
+    "totalWaypoints": 33,
+    "totalProcedures": 18,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBCF",
     "airportName": "赤峰玉龙",
     "label": "ZBCF 赤峰玉龙",
     "url": "./data/airports/ZBCF.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 24,
+    "totalWaypoints": 29,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 17,
     "totalCharts": 19,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBCZ",
     "airportName": "长治/王村",
     "label": "ZBCZ 长治/王村",
     "url": "./data/airports/ZBCZ.json",
-    "totalWaypoints": 35,
-    "totalProcedures": 36,
+    "totalWaypoints": 37,
+    "totalProcedures": 34,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 32,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBDH",
     "airportName": "秦皇岛北戴河",
     "label": "ZBDH 秦皇岛北戴河",
     "url": "./data/airports/ZBDH.json",
-    "totalWaypoints": 28,
-    "totalProcedures": 27,
+    "totalWaypoints": 30,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBDS",
     "airportName": "鄂尔多斯伊金霍洛",
     "label": "ZBDS 鄂尔多斯伊金霍洛",
     "url": "./data/airports/ZBDS.json",
-    "totalWaypoints": 92,
-    "totalProcedures": 79,
+    "totalWaypoints": 100,
+    "totalProcedures": 121,
     "totalRunways": 1,
     "totalStands": 28,
     "totalCharts": 39,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBDT",
     "airportName": "大同/云冈",
     "label": "ZBDT 大同/云冈",
     "url": "./data/airports/ZBDT.json",
-    "totalWaypoints": 66,
-    "totalProcedures": 39,
+    "totalWaypoints": 72,
+    "totalProcedures": 70,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBER",
     "airportName": "二连浩特/赛乌素",
     "label": "ZBER 二连浩特/赛乌素",
     "url": "./data/airports/ZBER.json",
-    "totalWaypoints": 36,
-    "totalProcedures": 25,
+    "totalWaypoints": 50,
+    "totalProcedures": 52,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBES",
     "airportName": "阿尔山伊尔施",
     "label": "ZBES 阿尔山伊尔施",
     "url": "./data/airports/ZBES.json",
-    "totalWaypoints": 26,
-    "totalProcedures": 17,
+    "totalWaypoints": 28,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBHD",
     "airportName": "邯郸",
     "label": "ZBHD 邯郸",
     "url": "./data/airports/ZBHD.json",
-    "totalWaypoints": 35,
-    "totalProcedures": 30,
+    "totalWaypoints": 37,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 19,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBHH",
     "airportName": "呼和浩特白塔",
     "label": "ZBHH 呼和浩特白塔",
     "url": "./data/airports/ZBHH.json",
-    "totalWaypoints": 73,
-    "totalProcedures": 44,
+    "totalWaypoints": 91,
+    "totalProcedures": 89,
     "totalRunways": 1,
     "totalStands": 61,
     "totalCharts": 50,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBHZ",
     "airportName": "霍林郭勒霍林河",
     "label": "ZBHZ 霍林郭勒霍林河",
     "url": "./data/airports/ZBHZ.json",
-    "totalWaypoints": 25,
-    "totalProcedures": 18,
+    "totalWaypoints": 27,
+    "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBLA",
     "airportName": "呼伦贝尔海拉尔",
     "label": "ZBLA 呼伦贝尔海拉尔",
     "url": "./data/airports/ZBLA.json",
-    "totalWaypoints": 52,
-    "totalProcedures": 31,
+    "totalWaypoints": 54,
+    "totalProcedures": 57,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBLF",
     "airportName": "临汾/尧都",
     "label": "ZBLF 临汾/尧都",
     "url": "./data/airports/ZBLF.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 20,
+    "totalWaypoints": 34,
+    "totalProcedures": 18,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBLL",
     "airportName": "吕梁/大武",
     "label": "ZBLL 吕梁/大武",
     "url": "./data/airports/ZBLL.json",
-    "totalWaypoints": 42,
-    "totalProcedures": 28,
+    "totalWaypoints": 44,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBMZ",
     "airportName": "满洲里西郊",
     "label": "ZBMZ 满洲里西郊",
     "url": "./data/airports/ZBMZ.json",
-    "totalWaypoints": 30,
-    "totalProcedures": 27,
+    "totalWaypoints": 43,
+    "totalProcedures": 48,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBOW",
     "airportName": "包头/东河",
     "label": "ZBOW 包头/东河",
     "url": "./data/airports/ZBOW.json",
-    "totalWaypoints": 53,
-    "totalProcedures": 28,
+    "totalWaypoints": 68,
+    "totalProcedures": 64,
     "totalRunways": 1,
     "totalStands": 15,
     "totalCharts": 49,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBSG",
     "airportName": "朔州滋润",
     "label": "ZBSG 朔州滋润",
     "url": "./data/airports/ZBSG.json",
-    "totalWaypoints": 24,
+    "totalWaypoints": 26,
     "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBSJ",
     "airportName": "石家庄/正定",
     "label": "ZBSJ 石家庄/正定",
     "url": "./data/airports/ZBSJ.json",
-    "totalWaypoints": 53,
-    "totalProcedures": 33,
+    "totalWaypoints": 79,
+    "totalProcedures": 92,
     "totalRunways": 1,
     "totalStands": 87,
     "totalCharts": 44,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBSN",
     "airportName": "唐山三女河",
     "label": "ZBSN 唐山三女河",
     "url": "./data/airports/ZBSN.json",
-    "totalWaypoints": 22,
+    "totalWaypoints": 23,
     "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBTJ",
     "airportName": "天津滨海",
     "label": "ZBTJ 天津滨海",
     "url": "./data/airports/ZBTJ.json",
-    "totalWaypoints": 103,
-    "totalProcedures": 65,
+    "totalWaypoints": 120,
+    "totalProcedures": 187,
     "totalRunways": 2,
     "totalStands": 183,
     "totalCharts": 57,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBTL",
     "airportName": "通辽",
     "label": "ZBTL 通辽",
     "url": "./data/airports/ZBTL.json",
-    "totalWaypoints": 41,
-    "totalProcedures": 27,
+    "totalWaypoints": 43,
+    "totalProcedures": 46,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBUC",
     "airportName": "乌兰察布集宁",
     "label": "ZBUC 乌兰察布集宁",
     "url": "./data/airports/ZBUC.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 21,
+    "totalWaypoints": 26,
+    "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBUH",
     "airportName": "乌海",
     "label": "ZBUH 乌海",
     "url": "./data/airports/ZBUH.json",
-    "totalWaypoints": 35,
-    "totalProcedures": 36,
+    "totalWaypoints": 37,
+    "totalProcedures": 34,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBUL",
@@ -465,91 +465,91 @@
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBXH",
     "airportName": "锡林浩特",
     "label": "ZBXH 锡林浩特",
     "url": "./data/airports/ZBXH.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 27,
+    "totalWaypoints": 26,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBXT",
     "airportName": "邢台褡裢",
     "label": "ZBXT 邢台褡裢",
     "url": "./data/airports/ZBXT.json",
-    "totalWaypoints": 28,
+    "totalWaypoints": 30,
     "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBXZ",
     "airportName": "忻州/五台山",
     "label": "ZBXZ 忻州/五台山",
     "url": "./data/airports/ZBXZ.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 21,
+    "totalWaypoints": 29,
+    "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBYC",
     "airportName": "运城盐湖",
     "label": "ZBYC 运城盐湖",
     "url": "./data/airports/ZBYC.json",
-    "totalWaypoints": 55,
-    "totalProcedures": 29,
+    "totalWaypoints": 69,
+    "totalProcedures": 49,
     "totalRunways": 1,
     "totalStands": 35,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBYN",
     "airportName": "太原/武宿",
     "label": "ZBYN 太原/武宿",
     "url": "./data/airports/ZBYN.json",
-    "totalWaypoints": 161,
-    "totalProcedures": 128,
+    "totalWaypoints": 171,
+    "totalProcedures": 210,
     "totalRunways": 2,
     "totalStands": 66,
     "totalCharts": 81,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBYZ",
     "airportName": "巴彦淖尔/天吉泰",
     "label": "ZBYZ 巴彦淖尔/天吉泰",
     "url": "./data/airports/ZBYZ.json",
-    "totalWaypoints": 26,
-    "totalProcedures": 20,
+    "totalWaypoints": 28,
+    "totalProcedures": 18,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBZJ",
     "airportName": "张家口宁远",
     "label": "ZBZJ 张家口宁远",
     "url": "./data/airports/ZBZJ.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 12,
+    "totalWaypoints": 26,
+    "totalProcedures": 10,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZBZL",
@@ -557,35 +557,35 @@
     "label": "ZBZL 扎兰屯/成吉思汗",
     "url": "./data/airports/ZBZL.json",
     "totalWaypoints": 36,
-    "totalProcedures": 27,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 32,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGBH",
     "airportName": "北海/福成",
     "label": "ZGBH 北海/福成",
     "url": "./data/airports/ZGBH.json",
-    "totalWaypoints": 40,
-    "totalProcedures": 40,
+    "totalWaypoints": 42,
+    "totalProcedures": 34,
     "totalRunways": 1,
     "totalStands": 23,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGBS",
     "airportName": "百色/巴马",
     "label": "ZGBS 百色/巴马",
     "url": "./data/airports/ZGBS.json",
-    "totalWaypoints": 27,
+    "totalWaypoints": 29,
     "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGCD",
@@ -593,71 +593,71 @@
     "label": "ZGCD 常德桃花源",
     "url": "./data/airports/ZGCD.json",
     "totalWaypoints": 33,
-    "totalProcedures": 33,
+    "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGCJ",
     "airportName": "怀化/芷江",
     "label": "ZGCJ 怀化/芷江",
     "url": "./data/airports/ZGCJ.json",
-    "totalWaypoints": 43,
-    "totalProcedures": 37,
+    "totalWaypoints": 45,
+    "totalProcedures": 35,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGCZ",
     "airportName": "郴州北湖",
     "label": "ZGCZ 郴州北湖",
     "url": "./data/airports/ZGCZ.json",
-    "totalWaypoints": 34,
-    "totalProcedures": 29,
+    "totalWaypoints": 36,
+    "totalProcedures": 27,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGDY",
     "airportName": "张家界/荷花",
     "label": "ZGDY 张家界/荷花",
     "url": "./data/airports/ZGDY.json",
-    "totalWaypoints": 224,
-    "totalProcedures": 77,
+    "totalWaypoints": 235,
+    "totalProcedures": 117,
     "totalRunways": 1,
     "totalStands": 27,
     "totalCharts": 56,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGGG",
     "airportName": "广州/白云",
     "label": "ZGGG 广州/白云",
     "url": "./data/airports/ZGGG.json",
-    "totalWaypoints": 256,
-    "totalProcedures": 107,
+    "totalWaypoints": 330,
+    "totalProcedures": 469,
     "totalRunways": 5,
     "totalStands": 500,
     "totalCharts": 166,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGHA",
     "airportName": "长沙黄花",
     "label": "ZGHA 长沙黄花",
     "url": "./data/airports/ZGHA.json",
-    "totalWaypoints": 110,
-    "totalProcedures": 49,
+    "totalWaypoints": 155,
+    "totalProcedures": 126,
     "totalRunways": 2,
     "totalStands": 122,
     "totalCharts": 47,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGHC",
@@ -665,11 +665,11 @@
     "label": "ZGHC 河池金城江",
     "url": "./data/airports/ZGHC.json",
     "totalWaypoints": 32,
-    "totalProcedures": 29,
+    "totalProcedures": 27,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGHY",
@@ -677,11 +677,11 @@
     "label": "ZGHY 衡阳南岳",
     "url": "./data/airports/ZGHY.json",
     "totalWaypoints": 39,
-    "totalProcedures": 37,
+    "totalProcedures": 35,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGHZ",
@@ -689,35 +689,35 @@
     "label": "ZGHZ 惠州平潭",
     "url": "./data/airports/ZGHZ.json",
     "totalWaypoints": 35,
-    "totalProcedures": 34,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGKL",
     "airportName": "桂林两江",
     "label": "ZGKL 桂林两江",
     "url": "./data/airports/ZGKL.json",
-    "totalWaypoints": 61,
-    "totalProcedures": 49,
+    "totalWaypoints": 83,
+    "totalProcedures": 94,
     "totalRunways": 1,
     "totalStands": 53,
     "totalCharts": 33,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGLG",
     "airportName": "永州零陵",
     "label": "ZGLG 永州零陵",
     "url": "./data/airports/ZGLG.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 26,
+    "totalWaypoints": 33,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGMX",
@@ -725,59 +725,59 @@
     "label": "ZGMX 梅州梅县",
     "url": "./data/airports/ZGMX.json",
     "totalWaypoints": 39,
-    "totalProcedures": 24,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGNN",
     "airportName": "南宁/吴圩",
     "label": "ZGNN 南宁/吴圩",
     "url": "./data/airports/ZGNN.json",
-    "totalWaypoints": 156,
-    "totalProcedures": 90,
+    "totalWaypoints": 232,
+    "totalProcedures": 237,
     "totalRunways": 2,
     "totalStands": 82,
     "totalCharts": 118,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGOW",
     "airportName": "揭阳潮汕",
     "label": "ZGOW 揭阳潮汕",
     "url": "./data/airports/ZGOW.json",
-    "totalWaypoints": 46,
-    "totalProcedures": 35,
+    "totalWaypoints": 58,
+    "totalProcedures": 78,
     "totalRunways": 1,
     "totalStands": 59,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGSD",
     "airportName": "珠海/金湾",
     "label": "ZGSD 珠海/金湾",
     "url": "./data/airports/ZGSD.json",
-    "totalWaypoints": 50,
-    "totalProcedures": 22,
+    "totalWaypoints": 52,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 40,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGSG",
     "airportName": "韶关丹霞",
     "label": "ZGSG 韶关丹霞",
     "url": "./data/airports/ZGSG.json",
-    "totalWaypoints": 30,
+    "totalWaypoints": 32,
     "totalProcedures": 18,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGSY",
@@ -785,23 +785,23 @@
     "label": "ZGSY 邵阳武冈",
     "url": "./data/airports/ZGSY.json",
     "totalWaypoints": 22,
-    "totalProcedures": 20,
+    "totalProcedures": 18,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGSZ",
     "airportName": "深圳/宝安",
     "label": "ZGSZ 深圳/宝安",
     "url": "./data/airports/ZGSZ.json",
-    "totalWaypoints": 141,
-    "totalProcedures": 57,
+    "totalWaypoints": 172,
+    "totalProcedures": 238,
     "totalRunways": 3,
     "totalStands": 359,
     "totalCharts": 87,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGWZ",
@@ -809,35 +809,35 @@
     "label": "ZGWZ 梧州/西江",
     "url": "./data/airports/ZGWZ.json",
     "totalWaypoints": 28,
-    "totalProcedures": 24,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGXX",
     "airportName": "湘西边城",
     "label": "ZGXX 湘西边城",
     "url": "./data/airports/ZGXX.json",
-    "totalWaypoints": 29,
+    "totalWaypoints": 31,
     "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGYL",
     "airportName": "玉林/福绵",
     "label": "ZGYL 玉林/福绵",
     "url": "./data/airports/ZGYL.json",
-    "totalWaypoints": 44,
-    "totalProcedures": 36,
+    "totalWaypoints": 46,
+    "totalProcedures": 34,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGYY",
@@ -849,7 +849,7 @@
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZGZH",
@@ -861,79 +861,79 @@
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHCC",
     "airportName": "郑州新郑",
     "label": "ZHCC 郑州新郑",
     "url": "./data/airports/ZHCC.json",
-    "totalWaypoints": 183,
-    "totalProcedures": 97,
+    "totalWaypoints": 238,
+    "totalProcedures": 230,
     "totalRunways": 2,
     "totalStands": 157,
     "totalCharts": 55,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHEC",
     "airportName": "鄂州/花湖",
     "label": "ZHEC 鄂州/花湖",
     "url": "./data/airports/ZHEC.json",
-    "totalWaypoints": 100,
-    "totalProcedures": 61,
+    "totalWaypoints": 135,
+    "totalProcedures": 150,
     "totalRunways": 2,
     "totalStands": 156,
     "totalCharts": 99,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHES",
     "airportName": "恩施/许家坪",
     "label": "ZHES 恩施/许家坪",
     "url": "./data/airports/ZHES.json",
-    "totalWaypoints": 60,
-    "totalProcedures": 34,
+    "totalWaypoints": 72,
+    "totalProcedures": 65,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHHH",
     "airportName": "武汉/天河",
     "label": "ZHHH 武汉/天河",
     "url": "./data/airports/ZHHH.json",
-    "totalWaypoints": 158,
-    "totalProcedures": 94,
+    "totalWaypoints": 214,
+    "totalProcedures": 274,
     "totalRunways": 3,
     "totalStands": 164,
     "totalCharts": 93,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHJZ",
     "airportName": "荆州沙市",
     "label": "ZHJZ 荆州沙市",
     "url": "./data/airports/ZHJZ.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 26,
+    "totalWaypoints": 33,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHLY",
     "airportName": "洛阳",
     "label": "ZHLY 洛阳",
     "url": "./data/airports/ZHLY.json",
-    "totalWaypoints": 34,
-    "totalProcedures": 26,
+    "totalWaypoints": 36,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHNY",
@@ -941,23 +941,23 @@
     "label": "ZHNY 南阳姜营",
     "url": "./data/airports/ZHNY.json",
     "totalWaypoints": 31,
-    "totalProcedures": 30,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 1,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHQQ",
     "airportName": "安阳红旗渠",
     "label": "ZHQQ 安阳红旗渠",
     "url": "./data/airports/ZHQQ.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 34,
+    "totalWaypoints": 31,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHSN",
@@ -965,11 +965,11 @@
     "label": "ZHSN 神农架红坪",
     "url": "./data/airports/ZHSN.json",
     "totalWaypoints": 31,
-    "totalProcedures": 22,
+    "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHSY",
@@ -977,83 +977,83 @@
     "label": "ZHSY 十堰武当山",
     "url": "./data/airports/ZHSY.json",
     "totalWaypoints": 40,
-    "totalProcedures": 31,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 19,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHXF",
     "airportName": "襄阳刘集",
     "label": "ZHXF 襄阳刘集",
     "url": "./data/airports/ZHXF.json",
-    "totalWaypoints": 41,
-    "totalProcedures": 32,
+    "totalWaypoints": 43,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHXY",
     "airportName": "信阳明港",
     "label": "ZHXY 信阳明港",
     "url": "./data/airports/ZHXY.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 28,
+    "totalWaypoints": 32,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZHYC",
     "airportName": "宜昌/三峡",
     "label": "ZHYC 宜昌/三峡",
     "url": "./data/airports/ZHYC.json",
-    "totalWaypoints": 84,
-    "totalProcedures": 62,
+    "totalWaypoints": 92,
+    "totalProcedures": 117,
     "totalRunways": 1,
     "totalStands": 21,
     "totalCharts": 48,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZJHK",
     "airportName": "海口美兰",
     "label": "ZJHK 海口美兰",
     "url": "./data/airports/ZJHK.json",
-    "totalWaypoints": 103,
-    "totalProcedures": 92,
+    "totalWaypoints": 169,
+    "totalProcedures": 265,
     "totalRunways": 2,
     "totalStands": 134,
     "totalCharts": 68,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZJQH",
     "airportName": "琼海博鳌",
     "label": "ZJQH 琼海博鳌",
     "url": "./data/airports/ZJQH.json",
-    "totalWaypoints": 55,
-    "totalProcedures": 39,
+    "totalWaypoints": 59,
+    "totalProcedures": 64,
     "totalRunways": 1,
     "totalStands": 63,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZJSY",
     "airportName": "三亚/凤凰",
     "label": "ZJSY 三亚/凤凰",
     "url": "./data/airports/ZJSY.json",
-    "totalWaypoints": 70,
-    "totalProcedures": 55,
+    "totalWaypoints": 90,
+    "totalProcedures": 99,
     "totalRunways": 1,
     "totalStands": 114,
     "totalCharts": 47,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZJYX",
@@ -1061,47 +1061,47 @@
     "label": "ZJYX 三沙永兴",
     "url": "./data/airports/ZJYX.json",
     "totalWaypoints": 15,
-    "totalProcedures": 14,
+    "totalProcedures": 12,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 17,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLAK",
     "airportName": "安康/富强",
     "label": "ZLAK 安康/富强",
     "url": "./data/airports/ZLAK.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 22,
+    "totalWaypoints": 34,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLDH",
     "airportName": "敦煌/莫高",
     "label": "ZLDH 敦煌/莫高",
     "url": "./data/airports/ZLDH.json",
-    "totalWaypoints": 55,
-    "totalProcedures": 38,
+    "totalWaypoints": 62,
+    "totalProcedures": 78,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLDL",
     "airportName": "海西德令哈",
     "label": "ZLDL 海西德令哈",
     "url": "./data/airports/ZLDL.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 27,
+    "totalWaypoints": 26,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLGL",
@@ -1109,23 +1109,23 @@
     "label": "ZLGL 果洛玛沁",
     "url": "./data/airports/ZLGL.json",
     "totalWaypoints": 101,
-    "totalProcedures": 23,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLGM",
     "airportName": "格尔木",
     "label": "ZLGM 格尔木",
     "url": "./data/airports/ZLGM.json",
-    "totalWaypoints": 43,
+    "totalWaypoints": 45,
     "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 12,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLGY",
@@ -1137,115 +1137,115 @@
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLHB",
     "airportName": "海北祁连",
     "label": "ZLHB 海北祁连",
     "url": "./data/airports/ZLHB.json",
-    "totalWaypoints": 35,
+    "totalWaypoints": 37,
     "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLHX",
     "airportName": "海西茫崖",
     "label": "ZLHX 海西茫崖",
     "url": "./data/airports/ZLHX.json",
-    "totalWaypoints": 18,
+    "totalWaypoints": 20,
     "totalProcedures": 12,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLHZ",
     "airportName": "汉中/城固",
     "label": "ZLHZ 汉中/城固",
     "url": "./data/airports/ZLHZ.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 17,
+    "totalWaypoints": 26,
+    "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLIC",
     "airportName": "银川/河东",
     "label": "ZLIC 银川/河东",
     "url": "./data/airports/ZLIC.json",
-    "totalWaypoints": 53,
-    "totalProcedures": 39,
+    "totalWaypoints": 77,
+    "totalProcedures": 74,
     "totalRunways": 1,
     "totalStands": 45,
     "totalCharts": 56,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLJC",
     "airportName": "编号",
     "label": "ZLJC 编号",
     "url": "./data/airports/ZLJC.json",
-    "totalWaypoints": 35,
-    "totalProcedures": 27,
+    "totalWaypoints": 37,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLJQ",
     "airportName": "嘉峪关/酒泉",
     "label": "ZLJQ 嘉峪关/酒泉",
     "url": "./data/airports/ZLJQ.json",
-    "totalWaypoints": 26,
-    "totalProcedures": 21,
+    "totalWaypoints": 28,
+    "totalProcedures": 17,
     "totalRunways": 1,
     "totalStands": 22,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLLL",
     "airportName": "兰州/中川",
     "label": "ZLLL 兰州/中川",
     "url": "./data/airports/ZLLL.json",
-    "totalWaypoints": 133,
-    "totalProcedures": 75,
+    "totalWaypoints": 177,
+    "totalProcedures": 123,
     "totalRunways": 2,
     "totalStands": 125,
     "totalCharts": 64,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLLN",
     "airportName": "陇南/成县",
     "label": "ZLLN 陇南/成县",
     "url": "./data/airports/ZLLN.json",
-    "totalWaypoints": 25,
+    "totalWaypoints": 27,
     "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLQY",
     "airportName": "庆阳/西峰",
     "label": "ZLQY 庆阳/西峰",
     "url": "./data/airports/ZLQY.json",
-    "totalWaypoints": 37,
-    "totalProcedures": 36,
+    "totalWaypoints": 39,
+    "totalProcedures": 35,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLXH",
@@ -1253,107 +1253,107 @@
     "label": "ZLXH 甘南夏河",
     "url": "./data/airports/ZLXH.json",
     "totalWaypoints": 106,
-    "totalProcedures": 17,
+    "totalProcedures": 27,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLXN",
     "airportName": "西宁曹家堡",
     "label": "ZLXN 西宁曹家堡",
     "url": "./data/airports/ZLXN.json",
-    "totalWaypoints": 53,
-    "totalProcedures": 41,
+    "totalWaypoints": 64,
+    "totalProcedures": 59,
     "totalRunways": 1,
     "totalStands": 58,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLXY",
     "airportName": "西安/咸阳",
     "label": "ZLXY 西安/咸阳",
     "url": "./data/airports/ZLXY.json",
-    "totalWaypoints": 131,
-    "totalProcedures": 110,
+    "totalWaypoints": 199,
+    "totalProcedures": 327,
     "totalRunways": 3,
     "totalStands": 284,
     "totalCharts": 112,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLYA",
     "airportName": "延安/南泥湾",
     "label": "ZLYA 延安/南泥湾",
     "url": "./data/airports/ZLYA.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 30,
+    "totalWaypoints": 34,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLYL",
     "airportName": "榆林/榆阳",
     "label": "ZLYL 榆林/榆阳",
     "url": "./data/airports/ZLYL.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 37,
+    "totalWaypoints": 34,
+    "totalProcedures": 35,
     "totalRunways": 1,
     "totalStands": 38,
     "totalCharts": 38,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLYS",
     "airportName": "玉树巴塘",
     "label": "ZLYS 玉树巴塘",
     "url": "./data/airports/ZLYS.json",
-    "totalWaypoints": 120,
+    "totalWaypoints": 122,
     "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLZW",
     "airportName": "中卫/沙坡头",
     "label": "ZLZW 中卫/沙坡头",
     "url": "./data/airports/ZLZW.json",
-    "totalWaypoints": 26,
-    "totalProcedures": 22,
+    "totalWaypoints": 28,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZLZY",
     "airportName": "张掖甘州",
     "label": "ZLZY 张掖甘州",
     "url": "./data/airports/ZLZY.json",
-    "totalWaypoints": 42,
-    "totalProcedures": 24,
+    "totalWaypoints": 44,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPBS",
     "airportName": "保山/云瑞",
     "label": "ZPBS 保山/云瑞",
     "url": "./data/airports/ZPBS.json",
-    "totalWaypoints": 45,
-    "totalProcedures": 18,
+    "totalWaypoints": 46,
+    "totalProcedures": 17,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPCW",
@@ -1361,11 +1361,11 @@
     "label": "ZPCW 沧源/佤山",
     "url": "./data/airports/ZPCW.json",
     "totalWaypoints": 59,
-    "totalProcedures": 28,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPDL",
@@ -1377,43 +1377,43 @@
     "totalRunways": 1,
     "totalStands": 21,
     "totalCharts": 41,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPDQ",
     "airportName": "迪庆香格里拉",
     "label": "ZPDQ 迪庆香格里拉",
     "url": "./data/airports/ZPDQ.json",
-    "totalWaypoints": 101,
-    "totalProcedures": 7,
+    "totalWaypoints": 156,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPJH",
     "airportName": "西双版纳/嘎洒",
     "label": "ZPJH 西双版纳/嘎洒",
     "url": "./data/airports/ZPJH.json",
-    "totalWaypoints": 65,
-    "totalProcedures": 39,
+    "totalWaypoints": 66,
+    "totalProcedures": 57,
     "totalRunways": 1,
     "totalStands": 18,
     "totalCharts": 34,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPJM",
     "airportName": "澜沧/景迈",
     "label": "ZPJM 澜沧/景迈",
     "url": "./data/airports/ZPJM.json",
-    "totalWaypoints": 30,
-    "totalProcedures": 22,
+    "totalWaypoints": 32,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPLC",
@@ -1421,71 +1421,71 @@
     "label": "ZPLC 临沧/博尚",
     "url": "./data/airports/ZPLC.json",
     "totalWaypoints": 115,
-    "totalProcedures": 33,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPLJ",
     "airportName": "丽江三义",
     "label": "ZPLJ 丽江三义",
     "url": "./data/airports/ZPLJ.json",
-    "totalWaypoints": 135,
-    "totalProcedures": 52,
+    "totalWaypoints": 150,
+    "totalProcedures": 71,
     "totalRunways": 1,
     "totalStands": 32,
     "totalCharts": 42,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPMS",
     "airportName": "德宏/芒市",
     "label": "ZPMS 德宏/芒市",
     "url": "./data/airports/ZPMS.json",
-    "totalWaypoints": 154,
-    "totalProcedures": 50,
+    "totalWaypoints": 166,
+    "totalProcedures": 58,
     "totalRunways": 1,
     "totalStands": 25,
     "totalCharts": 45,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPNL",
     "airportName": "宁蒗泸沽湖",
     "label": "ZPNL 宁蒗泸沽湖",
     "url": "./data/airports/ZPNL.json",
-    "totalWaypoints": 29,
+    "totalWaypoints": 31,
     "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPPP",
     "airportName": "昆明/长水",
     "label": "ZPPP 昆明/长水",
     "url": "./data/airports/ZPPP.json",
-    "totalWaypoints": 319,
-    "totalProcedures": 186,
+    "totalWaypoints": 357,
+    "totalProcedures": 549,
     "totalRunways": 3,
     "totalStands": 251,
     "totalCharts": 173,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPSM",
     "airportName": "普洱/思茅",
     "label": "ZPSM 普洱/思茅",
     "url": "./data/airports/ZPSM.json",
-    "totalWaypoints": 22,
+    "totalWaypoints": 23,
     "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 19,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPTC",
@@ -1493,23 +1493,23 @@
     "label": "ZPTC 腾冲驼峰",
     "url": "./data/airports/ZPTC.json",
     "totalWaypoints": 24,
-    "totalProcedures": 23,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 12,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPWS",
     "airportName": "文山砚山",
     "label": "ZPWS 文山砚山",
     "url": "./data/airports/ZPWS.json",
-    "totalWaypoints": 22,
+    "totalWaypoints": 24,
     "totalProcedures": 23,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZPZT",
@@ -1521,487 +1521,487 @@
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSAM",
     "airportName": "厦门高崎",
     "label": "ZSAM 厦门高崎",
     "url": "./data/airports/ZSAM.json",
-    "totalWaypoints": 67,
-    "totalProcedures": 38,
+    "totalWaypoints": 93,
+    "totalProcedures": 81,
     "totalRunways": 1,
     "totalStands": 97,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSAQ",
     "airportName": "安庆",
     "label": "ZSAQ 安庆",
     "url": "./data/airports/ZSAQ.json",
-    "totalWaypoints": 45,
-    "totalProcedures": 30,
+    "totalWaypoints": 47,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSBA",
     "airportName": "蚌埠/滕湖",
     "label": "ZSBA 蚌埠/滕湖",
     "url": "./data/airports/ZSBA.json",
-    "totalWaypoints": 37,
-    "totalProcedures": 32,
+    "totalWaypoints": 39,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSBO",
     "airportName": "亳州",
     "label": "ZSBO 亳州",
     "url": "./data/airports/ZSBO.json",
-    "totalWaypoints": 25,
-    "totalProcedures": 23,
+    "totalWaypoints": 27,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSCG",
     "airportName": "常州奔牛",
     "label": "ZSCG 常州奔牛",
     "url": "./data/airports/ZSCG.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 27,
+    "totalWaypoints": 57,
+    "totalProcedures": 68,
     "totalRunways": 1,
     "totalStands": 22,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSCN",
     "airportName": "南昌昌北",
     "label": "ZSCN 南昌昌北",
     "url": "./data/airports/ZSCN.json",
-    "totalWaypoints": 55,
-    "totalProcedures": 39,
+    "totalWaypoints": 75,
+    "totalProcedures": 65,
     "totalRunways": 1,
     "totalStands": 63,
     "totalCharts": 37,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSDY",
     "airportName": "东营胜利",
     "label": "ZSDY 东营胜利",
     "url": "./data/airports/ZSDY.json",
-    "totalWaypoints": 27,
+    "totalWaypoints": 29,
     "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSFY",
     "airportName": "阜阳",
     "label": "ZSFY 阜阳",
     "url": "./data/airports/ZSFY.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 29,
+    "totalWaypoints": 34,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSFZ",
     "airportName": "福州/长乐",
     "label": "ZSFZ 福州/长乐",
     "url": "./data/airports/ZSFZ.json",
-    "totalWaypoints": 79,
-    "totalProcedures": 57,
+    "totalWaypoints": 107,
+    "totalProcedures": 112,
     "totalRunways": 2,
     "totalStands": 123,
     "totalCharts": 50,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSGS",
     "airportName": "井冈山",
     "label": "ZSGS 井冈山",
     "url": "./data/airports/ZSGS.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 33,
+    "totalWaypoints": 34,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSGZ",
     "airportName": "赣州黄金",
     "label": "ZSGZ 赣州黄金",
     "url": "./data/airports/ZSGZ.json",
-    "totalWaypoints": 42,
+    "totalWaypoints": 44,
     "totalProcedures": 33,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSHC",
     "airportName": "杭州/萧山",
     "label": "ZSHC 杭州/萧山",
     "url": "./data/airports/ZSHC.json",
-    "totalWaypoints": 105,
-    "totalProcedures": 83,
+    "totalWaypoints": 144,
+    "totalProcedures": 179,
     "totalRunways": 2,
     "totalStands": 207,
     "totalCharts": 67,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSHZ",
     "airportName": "菏泽/牡丹",
     "label": "ZSHZ 菏泽/牡丹",
     "url": "./data/airports/ZSHZ.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 29,
+    "totalWaypoints": 35,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJD",
     "airportName": "景德镇罗家",
     "label": "ZSJD 景德镇罗家",
     "url": "./data/airports/ZSJD.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 33,
+    "totalWaypoints": 35,
+    "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJG",
     "airportName": "济宁大安",
     "label": "ZSJG 济宁大安",
     "url": "./data/airports/ZSJG.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 35,
+    "totalWaypoints": 29,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 19,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJH",
     "airportName": "池州/九华山",
     "label": "ZSJH 池州/九华山",
     "url": "./data/airports/ZSJH.json",
-    "totalWaypoints": 42,
-    "totalProcedures": 34,
+    "totalWaypoints": 44,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 34,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJJ",
     "airportName": "九江庐山",
     "label": "ZSJJ 九江庐山",
     "url": "./data/airports/ZSJJ.json",
-    "totalWaypoints": 35,
+    "totalWaypoints": 37,
     "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 19,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJN",
     "airportName": "济南/遥墙",
     "label": "ZSJN 济南/遥墙",
     "url": "./data/airports/ZSJN.json",
-    "totalWaypoints": 49,
-    "totalProcedures": 44,
+    "totalWaypoints": 66,
+    "totalProcedures": 84,
     "totalRunways": 1,
     "totalStands": 74,
     "totalCharts": 38,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJU",
     "airportName": "衢州",
     "label": "ZSJU 衢州",
     "url": "./data/airports/ZSJU.json",
-    "totalWaypoints": 43,
-    "totalProcedures": 24,
+    "totalWaypoints": 45,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSJX",
     "airportName": "嘉兴/南湖",
     "label": "ZSJX 嘉兴/南湖",
     "url": "./data/airports/ZSJX.json",
-    "totalWaypoints": 30,
-    "totalProcedures": 26,
+    "totalWaypoints": 47,
+    "totalProcedures": 55,
     "totalRunways": 1,
     "totalStands": 56,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSLG",
     "airportName": "连云港花果山",
     "label": "ZSLG 连云港花果山",
     "url": "./data/airports/ZSLG.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 24,
+    "totalWaypoints": 42,
+    "totalProcedures": 53,
     "totalRunways": 1,
     "totalStands": 16,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSLI",
     "airportName": "丽水",
     "label": "ZSLI 丽水",
     "url": "./data/airports/ZSLI.json",
-    "totalWaypoints": 34,
-    "totalProcedures": 31,
+    "totalWaypoints": 36,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSLO",
     "airportName": "连城/冠豸山",
     "label": "ZSLO 连城/冠豸山",
     "url": "./data/airports/ZSLO.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 24,
+    "totalWaypoints": 29,
+    "totalProcedures": 23,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSLQ",
     "airportName": "台州/路桥",
     "label": "ZSLQ 台州/路桥",
     "url": "./data/airports/ZSLQ.json",
-    "totalWaypoints": 40,
-    "totalProcedures": 32,
+    "totalWaypoints": 42,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 16,
     "totalCharts": 33,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSLY",
     "airportName": "临沂启阳",
     "label": "ZSLY 临沂启阳",
     "url": "./data/airports/ZSLY.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 27,
+    "totalWaypoints": 43,
+    "totalProcedures": 46,
     "totalRunways": 1,
     "totalStands": 27,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSNB",
     "airportName": "宁波栎社",
     "label": "ZSNB 宁波栎社",
     "url": "./data/airports/ZSNB.json",
-    "totalWaypoints": 46,
-    "totalProcedures": 25,
+    "totalWaypoints": 70,
+    "totalProcedures": 72,
     "totalRunways": 1,
     "totalStands": 60,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSNJ",
     "airportName": "南京禄口",
     "label": "ZSNJ 南京禄口",
     "url": "./data/airports/ZSNJ.json",
-    "totalWaypoints": 87,
-    "totalProcedures": 24,
+    "totalWaypoints": 120,
+    "totalProcedures": 151,
     "totalRunways": 2,
     "totalStands": 157,
     "totalCharts": 51,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSNT",
     "airportName": "南通/兴东",
     "label": "ZSNT 南通/兴东",
     "url": "./data/airports/ZSNT.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 30,
+    "totalWaypoints": 48,
+    "totalProcedures": 55,
     "totalRunways": 1,
     "totalStands": 41,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSOF",
     "airportName": "合肥新桥",
     "label": "ZSOF 合肥新桥",
     "url": "./data/airports/ZSOF.json",
-    "totalWaypoints": 63,
-    "totalProcedures": 20,
+    "totalWaypoints": 88,
+    "totalProcedures": 96,
     "totalRunways": 1,
     "totalStands": 53,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSPD",
     "airportName": "上海/浦东",
     "label": "ZSPD 上海/浦东",
     "url": "./data/airports/ZSPD.json",
-    "totalWaypoints": 193,
-    "totalProcedures": 94,
+    "totalWaypoints": 259,
+    "totalProcedures": 454,
     "totalRunways": 4,
     "totalStands": 364,
     "totalCharts": 133,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSQD",
     "airportName": "青岛胶东",
     "label": "ZSQD 青岛胶东",
     "url": "./data/airports/ZSQD.json",
-    "totalWaypoints": 85,
-    "totalProcedures": 64,
+    "totalWaypoints": 117,
+    "totalProcedures": 148,
     "totalRunways": 2,
     "totalStands": 173,
     "totalCharts": 47,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSQZ",
     "airportName": "泉州晋江",
     "label": "ZSQZ 泉州晋江",
     "url": "./data/airports/ZSQZ.json",
-    "totalWaypoints": 61,
-    "totalProcedures": 33,
+    "totalWaypoints": 76,
+    "totalProcedures": 74,
     "totalRunways": 1,
     "totalStands": 35,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSRJ",
     "airportName": "赣州/瑞金",
     "label": "ZSRJ 赣州/瑞金",
     "url": "./data/airports/ZSRJ.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 21,
+    "totalWaypoints": 34,
+    "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSRZ",
     "airportName": "日照山字河",
     "label": "ZSRZ 日照山字河",
     "url": "./data/airports/ZSRZ.json",
-    "totalWaypoints": 32,
+    "totalWaypoints": 34,
     "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSSH",
     "airportName": "淮安涟水",
     "label": "ZSSH 淮安涟水",
     "url": "./data/airports/ZSSH.json",
-    "totalWaypoints": 28,
-    "totalProcedures": 25,
+    "totalWaypoints": 45,
+    "totalProcedures": 54,
     "totalRunways": 1,
     "totalStands": 19,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSSM",
     "airportName": "三明沙县",
     "label": "ZSSM 三明沙县",
     "url": "./data/airports/ZSSM.json",
-    "totalWaypoints": 42,
-    "totalProcedures": 34,
+    "totalWaypoints": 44,
+    "totalProcedures": 33,
     "totalRunways": 1,
     "totalStands": 15,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSSR",
     "airportName": "上饶三清山",
     "label": "ZSSR 上饶三清山",
     "url": "./data/airports/ZSSR.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 26,
+    "totalWaypoints": 31,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSSS",
     "airportName": "上海/虹桥",
     "label": "ZSSS 上海/虹桥",
     "url": "./data/airports/ZSSS.json",
-    "totalWaypoints": 109,
-    "totalProcedures": 53,
+    "totalWaypoints": 147,
+    "totalProcedures": 192,
     "totalRunways": 2,
     "totalStands": 161,
     "totalCharts": 72,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSTX",
     "airportName": "黄山屯溪",
     "label": "ZSTX 黄山屯溪",
     "url": "./data/airports/ZSTX.json",
-    "totalWaypoints": 74,
-    "totalProcedures": 43,
+    "totalWaypoints": 86,
+    "totalProcedures": 54,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWA",
     "airportName": "芜湖宣州",
     "label": "ZSWA 芜湖宣州",
     "url": "./data/airports/ZSWA.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 31,
+    "totalWaypoints": 44,
+    "totalProcedures": 47,
     "totalRunways": 1,
     "totalStands": 12,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWF",
@@ -2013,139 +2013,139 @@
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWH",
     "airportName": "威海大水泊",
     "label": "ZSWH 威海大水泊",
     "url": "./data/airports/ZSWH.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 24,
+    "totalWaypoints": 47,
+    "totalProcedures": 50,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWX",
     "airportName": "无锡硕放",
     "label": "ZSWX 无锡硕放",
     "url": "./data/airports/ZSWX.json",
-    "totalWaypoints": 48,
-    "totalProcedures": 29,
+    "totalWaypoints": 72,
+    "totalProcedures": 77,
     "totalRunways": 1,
     "totalStands": 44,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWY",
     "airportName": "武夷山",
     "label": "ZSWY 武夷山",
     "url": "./data/airports/ZSWY.json",
-    "totalWaypoints": 109,
-    "totalProcedures": 64,
+    "totalWaypoints": 111,
+    "totalProcedures": 63,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSWZ",
     "airportName": "温州/龙湾",
     "label": "ZSWZ 温州/龙湾",
     "url": "./data/airports/ZSWZ.json",
-    "totalWaypoints": 73,
-    "totalProcedures": 36,
+    "totalWaypoints": 93,
+    "totalProcedures": 68,
     "totalRunways": 1,
     "totalStands": 72,
     "totalCharts": 35,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSXZ",
     "airportName": "徐州观音",
     "label": "ZSXZ 徐州观音",
     "url": "./data/airports/ZSXZ.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 29,
+    "totalWaypoints": 49,
+    "totalProcedures": 71,
     "totalRunways": 1,
     "totalStands": 23,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSYA",
     "airportName": "扬州泰州",
     "label": "ZSYA 扬州泰州",
     "url": "./data/airports/ZSYA.json",
-    "totalWaypoints": 28,
-    "totalProcedures": 22,
+    "totalWaypoints": 46,
+    "totalProcedures": 69,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSYC",
     "airportName": "宜春明月山",
     "label": "ZSYC 宜春明月山",
     "url": "./data/airports/ZSYC.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 26,
+    "totalWaypoints": 34,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSYN",
     "airportName": "盐城南洋",
     "label": "ZSYN 盐城南洋",
     "url": "./data/airports/ZSYN.json",
-    "totalWaypoints": 46,
-    "totalProcedures": 39,
+    "totalWaypoints": 79,
+    "totalProcedures": 75,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSYT",
     "airportName": "烟台蓬莱",
     "label": "ZSYT 烟台蓬莱",
     "url": "./data/airports/ZSYT.json",
-    "totalWaypoints": 41,
-    "totalProcedures": 31,
+    "totalWaypoints": 57,
+    "totalProcedures": 56,
     "totalRunways": 1,
     "totalStands": 84,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSYW",
     "airportName": "义乌",
     "label": "ZSYW 义乌",
     "url": "./data/airports/ZSYW.json",
-    "totalWaypoints": 42,
-    "totalProcedures": 26,
+    "totalWaypoints": 61,
+    "totalProcedures": 51,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZSZS",
     "airportName": "舟山/普陀山",
     "label": "ZSZS 舟山/普陀山",
     "url": "./data/airports/ZSZS.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 25,
+    "totalWaypoints": 51,
+    "totalProcedures": 67,
     "totalRunways": 1,
     "totalStands": 18,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUAL",
@@ -2153,23 +2153,23 @@
     "label": "ZUAL 阿里昆莎",
     "url": "./data/airports/ZUAL.json",
     "totalWaypoints": 88,
-    "totalProcedures": 33,
+    "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUAS",
     "airportName": "安顺黄果树",
     "label": "ZUAS 安顺黄果树",
     "url": "./data/airports/ZUAS.json",
-    "totalWaypoints": 35,
+    "totalWaypoints": 37,
     "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUBD",
@@ -2177,83 +2177,83 @@
     "label": "ZUBD 昌都邦达",
     "url": "./data/airports/ZUBD.json",
     "totalWaypoints": 134,
-    "totalProcedures": 10,
+    "totalProcedures": 33,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUBJ",
     "airportName": "毕节飞雄",
     "label": "ZUBJ 毕节飞雄",
     "url": "./data/airports/ZUBJ.json",
-    "totalWaypoints": 25,
-    "totalProcedures": 22,
+    "totalWaypoints": 27,
+    "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUBZ",
     "airportName": "巴中/恩阳",
     "label": "ZUBZ 巴中/恩阳",
     "url": "./data/airports/ZUBZ.json",
-    "totalWaypoints": 35,
+    "totalWaypoints": 37,
     "totalProcedures": 30,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUCK",
     "airportName": "重庆/江北",
     "label": "ZUCK 重庆/江北",
     "url": "./data/airports/ZUCK.json",
-    "totalWaypoints": 242,
-    "totalProcedures": 134,
+    "totalWaypoints": 310,
+    "totalProcedures": 446,
     "totalRunways": 4,
     "totalStands": 348,
     "totalCharts": 130,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUDA",
     "airportName": "达州/金垭",
     "label": "ZUDA 达州/金垭",
     "url": "./data/airports/ZUDA.json",
-    "totalWaypoints": 40,
-    "totalProcedures": 44,
+    "totalWaypoints": 42,
+    "totalProcedures": 43,
     "totalRunways": 1,
     "totalStands": 16,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUDC",
     "airportName": "稻城亚丁",
     "label": "ZUDC 稻城亚丁",
     "url": "./data/airports/ZUDC.json",
-    "totalWaypoints": 46,
-    "totalProcedures": 29,
+    "totalWaypoints": 48,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUDJ",
     "airportName": "铜仁/德江",
     "label": "ZUDJ 铜仁/德江",
     "url": "./data/airports/ZUDJ.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 27,
+    "totalWaypoints": 34,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUDR",
@@ -2261,35 +2261,35 @@
     "label": "ZUDR 日喀则定日",
     "url": "./data/airports/ZUDR.json",
     "totalWaypoints": 109,
-    "totalProcedures": 21,
+    "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUGU",
     "airportName": "广元盘龙",
     "label": "ZUGU 广元盘龙",
     "url": "./data/airports/ZUGU.json",
-    "totalWaypoints": 37,
-    "totalProcedures": 23,
+    "totalWaypoints": 39,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUGY",
     "airportName": "贵阳/龙洞堡",
     "label": "ZUGY 贵阳/龙洞堡",
     "url": "./data/airports/ZUGY.json",
-    "totalWaypoints": 137,
-    "totalProcedures": 75,
+    "totalWaypoints": 145,
+    "totalProcedures": 186,
     "totalRunways": 2,
     "totalStands": 124,
     "totalCharts": 58,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUGZ",
@@ -2301,7 +2301,7 @@
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUHY",
@@ -2313,7 +2313,7 @@
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 19,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUJZ",
@@ -2321,59 +2321,59 @@
     "label": "ZUJZ 九寨黄龙",
     "url": "./data/airports/ZUJZ.json",
     "totalWaypoints": 132,
-    "totalProcedures": 27,
+    "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUKD",
     "airportName": "康定",
     "label": "ZUKD 康定",
     "url": "./data/airports/ZUKD.json",
-    "totalWaypoints": 93,
-    "totalProcedures": 20,
+    "totalWaypoints": 95,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUKJ",
     "airportName": "凯里/黄平",
     "label": "ZUKJ 凯里/黄平",
     "url": "./data/airports/ZUKJ.json",
-    "totalWaypoints": 37,
-    "totalProcedures": 30,
+    "totalWaypoints": 39,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZULA",
     "airportName": "阆中古城",
     "label": "ZULA 阆中古城",
     "url": "./data/airports/ZULA.json",
-    "totalWaypoints": 31,
+    "totalWaypoints": 33,
     "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZULB",
     "airportName": "黔南/荔波",
     "label": "ZULB 黔南/荔波",
     "url": "./data/airports/ZULB.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 30,
+    "totalWaypoints": 33,
+    "totalProcedures": 28,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZULZ",
@@ -2381,59 +2381,59 @@
     "label": "ZULZ 泸州/云龙",
     "url": "./data/airports/ZULZ.json",
     "totalWaypoints": 34,
-    "totalProcedures": 33,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 14,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUMT",
     "airportName": "遵义/茅台",
     "label": "ZUMT 遵义/茅台",
     "url": "./data/airports/ZUMT.json",
-    "totalWaypoints": 23,
-    "totalProcedures": 21,
+    "totalWaypoints": 25,
+    "totalProcedures": 20,
     "totalRunways": 1,
     "totalStands": 9,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUMY",
     "airportName": "绵阳/南郊",
     "label": "ZUMY 绵阳/南郊",
     "url": "./data/airports/ZUMY.json",
-    "totalWaypoints": 45,
-    "totalProcedures": 32,
+    "totalWaypoints": 47,
+    "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 20,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUNC",
     "airportName": "南充/高坪",
     "label": "ZUNC 南充/高坪",
     "url": "./data/airports/ZUNC.json",
-    "totalWaypoints": 36,
+    "totalWaypoints": 38,
     "totalProcedures": 35,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUNP",
     "airportName": "黔东南黎平",
     "label": "ZUNP 黔东南黎平",
     "url": "./data/airports/ZUNP.json",
-    "totalWaypoints": 96,
-    "totalProcedures": 24,
+    "totalWaypoints": 98,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUNZ",
@@ -2445,7 +2445,7 @@
     "totalRunways": 1,
     "totalStands": 15,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUPL",
@@ -2453,23 +2453,23 @@
     "label": "ZUPL 阿里普兰",
     "url": "./data/airports/ZUPL.json",
     "totalWaypoints": 75,
-    "totalProcedures": 15,
+    "totalProcedures": 17,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUPS",
     "airportName": "六盘水月照",
     "label": "ZUPS 六盘水月照",
     "url": "./data/airports/ZUPS.json",
-    "totalWaypoints": 25,
+    "totalWaypoints": 27,
     "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUQJ",
@@ -2481,7 +2481,7 @@
     "totalRunways": 1,
     "totalStands": 11,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZURK",
@@ -2489,11 +2489,11 @@
     "label": "ZURK 日喀则和平",
     "url": "./data/airports/ZURK.json",
     "totalWaypoints": 175,
-    "totalProcedures": 36,
+    "totalProcedures": 34,
     "totalRunways": 1,
     "totalStands": 0,
     "totalCharts": 37,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUSH",
@@ -2501,59 +2501,59 @@
     "label": "ZUSH 山南隆子",
     "url": "./data/airports/ZUSH.json",
     "totalWaypoints": 62,
-    "totalProcedures": 13,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 18,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUTF",
     "airportName": "成都/天府",
     "label": "ZUTF 成都/天府",
     "url": "./data/airports/ZUTF.json",
-    "totalWaypoints": 166,
-    "totalProcedures": 98,
+    "totalWaypoints": 207,
+    "totalProcedures": 235,
     "totalRunways": 2,
     "totalStands": 268,
     "totalCharts": 106,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUTR",
     "airportName": "铜仁/凤凰",
     "label": "ZUTR 铜仁/凤凰",
     "url": "./data/airports/ZUTR.json",
-    "totalWaypoints": 39,
-    "totalProcedures": 36,
+    "totalWaypoints": 41,
+    "totalProcedures": 33,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUUU",
     "airportName": "成都/双流",
     "label": "ZUUU 成都/双流",
     "url": "./data/airports/ZUUU.json",
-    "totalWaypoints": 140,
-    "totalProcedures": 74,
+    "totalWaypoints": 188,
+    "totalProcedures": 210,
     "totalRunways": 2,
     "totalStands": 231,
     "totalCharts": 83,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUWL",
     "airportName": "重庆/仙女山",
     "label": "ZUWL 重庆/仙女山",
     "url": "./data/airports/ZUWL.json",
-    "totalWaypoints": 31,
+    "totalWaypoints": 33,
     "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUWS",
@@ -2561,35 +2561,35 @@
     "label": "ZUWS 重庆/巫山",
     "url": "./data/airports/ZUWS.json",
     "totalWaypoints": 32,
-    "totalProcedures": 33,
+    "totalProcedures": 31,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUWX",
     "airportName": "万州/五桥",
     "label": "ZUWX 万州/五桥",
     "url": "./data/airports/ZUWX.json",
-    "totalWaypoints": 33,
+    "totalWaypoints": 35,
     "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 16,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUXC",
     "airportName": "西昌青山",
     "label": "ZUXC 西昌青山",
     "url": "./data/airports/ZUXC.json",
-    "totalWaypoints": 230,
-    "totalProcedures": 54,
+    "totalWaypoints": 250,
+    "totalProcedures": 76,
     "totalRunways": 1,
     "totalStands": 23,
     "totalCharts": 53,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUYB",
@@ -2601,139 +2601,139 @@
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUZH",
     "airportName": "攀枝花保安营",
     "label": "ZUZH 攀枝花保安营",
     "url": "./data/airports/ZUZH.json",
-    "totalWaypoints": 31,
+    "totalWaypoints": 33,
     "totalProcedures": 23,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZUZY",
     "airportName": "遵义/新舟",
     "label": "ZUZY 遵义/新舟",
     "url": "./data/airports/ZUZY.json",
-    "totalWaypoints": 25,
+    "totalWaypoints": 27,
     "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWAK",
     "airportName": "阿克苏/红旗坡",
     "label": "ZWAK 阿克苏/红旗坡",
     "url": "./data/airports/ZWAK.json",
-    "totalWaypoints": 48,
-    "totalProcedures": 39,
+    "totalWaypoints": 50,
+    "totalProcedures": 37,
     "totalRunways": 1,
     "totalStands": 15,
     "totalCharts": 39,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWAL",
     "airportName": "阿拉尔/塔里木",
     "label": "ZWAL 阿拉尔/塔里木",
     "url": "./data/airports/ZWAL.json",
-    "totalWaypoints": 19,
-    "totalProcedures": 17,
+    "totalWaypoints": 21,
+    "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 12,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWAT",
     "airportName": "阿勒泰雪都",
     "label": "ZWAT 阿勒泰雪都",
     "url": "./data/airports/ZWAT.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 28,
+    "totalWaypoints": 31,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWBL",
     "airportName": "博乐/阿拉山口",
     "label": "ZWBL 博乐/阿拉山口",
     "url": "./data/airports/ZWBL.json",
-    "totalWaypoints": 38,
-    "totalProcedures": 38,
+    "totalWaypoints": 40,
+    "totalProcedures": 37,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWCM",
     "airportName": "且末/玉都",
     "label": "ZWCM 且末/玉都",
     "url": "./data/airports/ZWCM.json",
-    "totalWaypoints": 22,
-    "totalProcedures": 24,
+    "totalWaypoints": 24,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWFY",
     "airportName": "富蕴/可可托海",
     "label": "ZWFY 富蕴/可可托海",
     "url": "./data/airports/ZWFY.json",
-    "totalWaypoints": 23,
+    "totalWaypoints": 25,
     "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWHJ",
     "airportName": "和静巴音布鲁克",
     "label": "ZWHJ 和静巴音布鲁克",
     "url": "./data/airports/ZWHJ.json",
-    "totalWaypoints": 67,
-    "totalProcedures": 51,
+    "totalWaypoints": 69,
+    "totalProcedures": 47,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 34,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWHM",
     "airportName": "哈密/伊州",
     "label": "ZWHM 哈密/伊州",
     "url": "./data/airports/ZWHM.json",
-    "totalWaypoints": 27,
+    "totalWaypoints": 29,
     "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWHZ",
     "airportName": "石河子/花园",
     "label": "ZWHZ 石河子/花园",
     "url": "./data/airports/ZWHZ.json",
-    "totalWaypoints": 29,
+    "totalWaypoints": 31,
     "totalProcedures": 24,
     "totalRunways": 1,
     "totalStands": 47,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWKC",
@@ -2741,11 +2741,11 @@
     "label": "ZWKC 库车/龟兹",
     "url": "./data/airports/ZWKC.json",
     "totalWaypoints": 36,
-    "totalProcedures": 36,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 16,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWKL",
@@ -2753,23 +2753,23 @@
     "label": "ZWKL 库尔勒/梨城",
     "url": "./data/airports/ZWKL.json",
     "totalWaypoints": 33,
-    "totalProcedures": 30,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWKM",
     "airportName": "克拉玛依/古海",
     "label": "ZWKM 克拉玛依/古海",
     "url": "./data/airports/ZWKM.json",
-    "totalWaypoints": 29,
-    "totalProcedures": 31,
+    "totalWaypoints": 30,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 26,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWKN",
@@ -2777,119 +2777,119 @@
     "label": "ZWKN 布尔津喀纳斯",
     "url": "./data/airports/ZWKN.json",
     "totalWaypoints": 52,
-    "totalProcedures": 25,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWLK",
     "airportName": "巴里坤/大河",
     "label": "ZWLK 巴里坤/大河",
     "url": "./data/airports/ZWLK.json",
-    "totalWaypoints": 38,
-    "totalProcedures": 22,
+    "totalWaypoints": 40,
+    "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWLT",
     "airportName": "巴音郭楞/轮台",
     "label": "ZWLT 巴音郭楞/轮台",
     "url": "./data/airports/ZWLT.json",
-    "totalWaypoints": 25,
-    "totalProcedures": 26,
+    "totalWaypoints": 27,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWNL",
     "airportName": "新源那拉提",
     "label": "ZWNL 新源那拉提",
     "url": "./data/airports/ZWNL.json",
-    "totalWaypoints": 58,
-    "totalProcedures": 25,
+    "totalWaypoints": 60,
+    "totalProcedures": 29,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWQT",
     "airportName": "奇台江布拉克",
     "label": "ZWQT 奇台江布拉克",
     "url": "./data/airports/ZWQT.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 23,
+    "totalWaypoints": 29,
+    "totalProcedures": 21,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWRQ",
     "airportName": "若羌/楼兰",
     "label": "ZWRQ 若羌/楼兰",
     "url": "./data/airports/ZWRQ.json",
-    "totalWaypoints": 21,
-    "totalProcedures": 21,
+    "totalWaypoints": 23,
+    "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWSC",
     "airportName": "莎车/叶尔羌",
     "label": "ZWSC 莎车/叶尔羌",
     "url": "./data/airports/ZWSC.json",
-    "totalWaypoints": 16,
-    "totalProcedures": 12,
+    "totalWaypoints": 18,
+    "totalProcedures": 10,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 23,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWSH",
     "airportName": "喀什/徕宁",
     "label": "ZWSH 喀什/徕宁",
     "url": "./data/airports/ZWSH.json",
-    "totalWaypoints": 44,
-    "totalProcedures": 29,
+    "totalWaypoints": 60,
+    "totalProcedures": 64,
     "totalRunways": 1,
     "totalStands": 29,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWTC",
     "airportName": "塔城千泉",
     "label": "ZWTC 塔城千泉",
     "url": "./data/airports/ZWTC.json",
-    "totalWaypoints": 26,
+    "totalWaypoints": 28,
     "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWTK",
     "airportName": "塔什库尔干/红其拉甫",
     "label": "ZWTK 塔什库尔干/红其拉甫",
     "url": "./data/airports/ZWTK.json",
-    "totalWaypoints": 52,
-    "totalProcedures": 13,
+    "totalWaypoints": 54,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWTL",
@@ -2897,406 +2897,406 @@
     "label": "ZWTL 吐鲁番交河",
     "url": "./data/airports/ZWTL.json",
     "totalWaypoints": 51,
-    "totalProcedures": 7,
+    "totalProcedures": 32,
     "totalRunways": 1,
     "totalStands": 35,
     "totalCharts": 38,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWTN",
     "airportName": "和田/昆冈",
     "label": "ZWTN 和田/昆冈",
     "url": "./data/airports/ZWTN.json",
-    "totalWaypoints": 51,
-    "totalProcedures": 52,
+    "totalWaypoints": 65,
+    "totalProcedures": 75,
     "totalRunways": 2,
     "totalStands": 7,
     "totalCharts": 64,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWTS",
     "airportName": "图木舒克/唐王城",
     "label": "ZWTS 图木舒克/唐王城",
     "url": "./data/airports/ZWTS.json",
-    "totalWaypoints": 28,
-    "totalProcedures": 28,
+    "totalWaypoints": 30,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWWW",
     "airportName": "乌鲁木齐/天山",
     "label": "ZWWW 乌鲁木齐/天山",
     "url": "./data/airports/ZWWW.json",
-    "totalWaypoints": 111,
-    "totalProcedures": 77,
+    "totalWaypoints": 134,
+    "totalProcedures": 162,
     "totalRunways": 3,
     "totalStands": 206,
     "totalCharts": 72,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWYN",
     "airportName": "伊犁/伊宁",
     "label": "ZWYN 伊犁/伊宁",
     "url": "./data/airports/ZWYN.json",
-    "totalWaypoints": 44,
-    "totalProcedures": 33,
+    "totalWaypoints": 54,
+    "totalProcedures": 44,
     "totalRunways": 1,
     "totalStands": 13,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWYT",
     "airportName": "于田/万方",
     "label": "ZWYT 于田/万方",
     "url": "./data/airports/ZWYT.json",
-    "totalWaypoints": 21,
-    "totalProcedures": 17,
+    "totalWaypoints": 23,
+    "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZWZS",
     "airportName": "昭苏/天马",
     "label": "ZWZS 昭苏/天马",
     "url": "./data/airports/ZWZS.json",
-    "totalWaypoints": 24,
+    "totalWaypoints": 26,
     "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYAS",
     "airportName": "鞍山腾鳌",
     "label": "ZYAS 鞍山腾鳌",
     "url": "./data/airports/ZYAS.json",
-    "totalWaypoints": 22,
+    "totalWaypoints": 24,
     "totalProcedures": 12,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYBA",
     "airportName": "白城长安",
     "label": "ZYBA 白城长安",
     "url": "./data/airports/ZYBA.json",
-    "totalWaypoints": 22,
-    "totalProcedures": 17,
+    "totalWaypoints": 24,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYBS",
     "airportName": "白山长白山",
     "label": "ZYBS 白山长白山",
     "url": "./data/airports/ZYBS.json",
-    "totalWaypoints": 27,
-    "totalProcedures": 25,
+    "totalWaypoints": 29,
+    "totalProcedures": 23,
     "totalRunways": 1,
     "totalStands": 17,
     "totalCharts": 25,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYCC",
     "airportName": "长春/龙嘉",
     "label": "ZYCC 长春/龙嘉",
     "url": "./data/airports/ZYCC.json",
-    "totalWaypoints": 89,
-    "totalProcedures": 41,
+    "totalWaypoints": 104,
+    "totalProcedures": 71,
     "totalRunways": 1,
     "totalStands": 58,
     "totalCharts": 46,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYCY",
     "airportName": "朝阳",
     "label": "ZYCY 朝阳",
     "url": "./data/airports/ZYCY.json",
-    "totalWaypoints": 42,
+    "totalWaypoints": 44,
     "totalProcedures": 39,
     "totalRunways": 1,
     "totalStands": 3,
     "totalCharts": 30,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYDD",
     "airportName": "丹东/浪头",
     "label": "ZYDD 丹东/浪头",
     "url": "./data/airports/ZYDD.json",
-    "totalWaypoints": 32,
-    "totalProcedures": 20,
+    "totalWaypoints": 34,
+    "totalProcedures": 17,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYDQ",
     "airportName": "大庆萨尔图",
     "label": "ZYDQ 大庆萨尔图",
     "url": "./data/airports/ZYDQ.json",
-    "totalWaypoints": 27,
+    "totalWaypoints": 29,
     "totalProcedures": 27,
     "totalRunways": 1,
     "totalStands": 7,
     "totalCharts": 27,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYDU",
     "airportName": "五大连池德都",
     "label": "ZYDU 五大连池德都",
     "url": "./data/airports/ZYDU.json",
-    "totalWaypoints": 23,
+    "totalWaypoints": 25,
     "totalProcedures": 16,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYFY",
     "airportName": "抚远东极",
     "label": "ZYFY 抚远东极",
     "url": "./data/airports/ZYFY.json",
-    "totalWaypoints": 13,
-    "totalProcedures": 9,
+    "totalWaypoints": 14,
+    "totalProcedures": 8,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 17,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYHB",
     "airportName": "哈尔滨太平",
     "label": "ZYHB 哈尔滨太平",
     "url": "./data/airports/ZYHB.json",
-    "totalWaypoints": 110,
-    "totalProcedures": 87,
+    "totalWaypoints": 134,
+    "totalProcedures": 201,
     "totalRunways": 2,
     "totalStands": 168,
     "totalCharts": 73,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYHE",
     "airportName": "黑河瑷珲",
     "label": "ZYHE 黑河瑷珲",
     "url": "./data/airports/ZYHE.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 21,
+    "totalWaypoints": 33,
+    "totalProcedures": 19,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYJD",
     "airportName": "大兴安岭鄂伦春",
     "label": "ZYJD 大兴安岭鄂伦春",
     "url": "./data/airports/ZYJD.json",
-    "totalWaypoints": 31,
+    "totalWaypoints": 33,
     "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 2,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYJM",
     "airportName": "佳木斯松江",
     "label": "ZYJM 佳木斯松江",
     "url": "./data/airports/ZYJM.json",
-    "totalWaypoints": 33,
-    "totalProcedures": 24,
+    "totalWaypoints": 53,
+    "totalProcedures": 66,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYJS",
     "airportName": "建三江湿地",
     "label": "ZYJS 建三江湿地",
     "url": "./data/airports/ZYJS.json",
-    "totalWaypoints": 21,
-    "totalProcedures": 17,
+    "totalWaypoints": 23,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 20,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYJX",
     "airportName": "鸡西兴凯湖",
     "label": "ZYJX 鸡西兴凯湖",
     "url": "./data/airports/ZYJX.json",
-    "totalWaypoints": 30,
-    "totalProcedures": 24,
+    "totalWaypoints": 32,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 21,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYJZ",
     "airportName": "锦州锦州湾",
     "label": "ZYJZ 锦州锦州湾",
     "url": "./data/airports/ZYJZ.json",
-    "totalWaypoints": 50,
-    "totalProcedures": 55,
+    "totalWaypoints": 52,
+    "totalProcedures": 50,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 31,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYLD",
     "airportName": "伊春林都",
     "label": "ZYLD 伊春林都",
     "url": "./data/airports/ZYLD.json",
-    "totalWaypoints": 39,
-    "totalProcedures": 27,
+    "totalWaypoints": 41,
+    "totalProcedures": 25,
     "totalRunways": 1,
     "totalStands": 8,
     "totalCharts": 32,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYMD",
     "airportName": "牡丹江海浪",
     "label": "ZYMD 牡丹江海浪",
     "url": "./data/airports/ZYMD.json",
-    "totalWaypoints": 38,
-    "totalProcedures": 24,
+    "totalWaypoints": 51,
+    "totalProcedures": 64,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYMH",
     "airportName": "漠河古莲",
     "label": "ZYMH 漠河古莲",
     "url": "./data/airports/ZYMH.json",
-    "totalWaypoints": 38,
-    "totalProcedures": 28,
+    "totalWaypoints": 40,
+    "totalProcedures": 26,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYQQ",
     "airportName": "齐齐哈尔/三家子",
     "label": "ZYQQ 齐齐哈尔/三家子",
     "url": "./data/airports/ZYQQ.json",
-    "totalWaypoints": 36,
-    "totalProcedures": 34,
+    "totalWaypoints": 50,
+    "totalProcedures": 63,
     "totalRunways": 1,
     "totalStands": 10,
     "totalCharts": 29,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYSD",
     "airportName": "绥芬河东宁",
     "label": "ZYSD 绥芬河东宁",
     "url": "./data/airports/ZYSD.json",
-    "totalWaypoints": 24,
-    "totalProcedures": 18,
+    "totalWaypoints": 26,
+    "totalProcedures": 15,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYSQ",
     "airportName": "松原/查干湖",
     "label": "ZYSQ 松原/查干湖",
     "url": "./data/airports/ZYSQ.json",
-    "totalWaypoints": 26,
+    "totalWaypoints": 28,
     "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 5,
     "totalCharts": 24,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYTL",
     "airportName": "大连周水子",
     "label": "ZYTL 大连周水子",
     "url": "./data/airports/ZYTL.json",
-    "totalWaypoints": 127,
-    "totalProcedures": 73,
+    "totalWaypoints": 144,
+    "totalProcedures": 119,
     "totalRunways": 1,
     "totalStands": 88,
     "totalCharts": 46,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYTN",
     "airportName": "通化三源浦",
     "label": "ZYTN 通化三源浦",
     "url": "./data/airports/ZYTN.json",
-    "totalWaypoints": 31,
-    "totalProcedures": 25,
+    "totalWaypoints": 33,
+    "totalProcedures": 22,
     "totalRunways": 1,
     "totalStands": 4,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYTX",
     "airportName": "沈阳桃仙",
     "label": "ZYTX 沈阳桃仙",
     "url": "./data/airports/ZYTX.json",
-    "totalWaypoints": 95,
-    "totalProcedures": 56,
+    "totalWaypoints": 132,
+    "totalProcedures": 103,
     "totalRunways": 1,
     "totalStands": 91,
     "totalCharts": 40,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYYJ",
     "airportName": "延吉朝阳川",
     "label": "ZYYJ 延吉朝阳川",
     "url": "./data/airports/ZYYJ.json",
-    "totalWaypoints": 59,
-    "totalProcedures": 41,
+    "totalWaypoints": 77,
+    "totalProcedures": 81,
     "totalRunways": 1,
     "totalStands": 12,
     "totalCharts": 28,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   },
   {
     "icao": "ZYYK",
     "airportName": "营口兰旗",
     "label": "ZYYK 营口兰旗",
     "url": "./data/airports/ZYYK.json",
-    "totalWaypoints": 36,
-    "totalProcedures": 29,
+    "totalWaypoints": 38,
+    "totalProcedures": 27,
     "totalRunways": 1,
     "totalStands": 6,
     "totalCharts": 22,
-    "naipCalibrated": "NAIP 2026-06.V1 (Fenix2606 ref)"
+    "naipCalibrated": "NAIP 2026-06.V1 (per-runway split)"
   }
 ]
