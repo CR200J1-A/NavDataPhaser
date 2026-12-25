@@ -85,7 +85,8 @@ export async function parseStandsFromPdfDoc(pdfDoc, fileName = '0P.pdf') {
       if (mChart) chartNo = mChart.str.toUpperCase();
     }
 
-    // Also detect inline stand coordinate lines on old-format Airport Charts (e.g. ZSYW-2.pdf: "1.N29°20'40.6\"E120°01'45.6\"")
+    // Also detect inline stand coordinate lines on Airport / Parking Charts
+    // (e.g. "1.N43¡ã25'32.8\"E112¡ã05'51." or "1.N29°20'40.6\"E120°01'45.6\"") anywhere on the page!
     const rowBuckets = [];
     for (const it of [...items].sort((a, b) => b.y - a.y || a.x - b.x)) {
       const last = rowBuckets[rowBuckets.length - 1];
@@ -96,21 +97,36 @@ export async function parseStandsFromPdfDoc(pdfDoc, fileName = '0P.pdf') {
       }
     }
     for (const rb of rowBuckets) {
-      const lineStr = rb.items.filter((i) => i.x > 25 && i.x < 185).map((i) => i.str).join('').trim();
-      const inlineMatch = lineStr.match(/^(\d{1,3}[A-Z]?)\.([NS].+)$/i);
-      if (inlineMatch) {
-        const cleanedCoord = inlineMatch[2].replace(/\.$/, '.0"');
-        const parsed = parseCoordPair(cleanedCoord);
-        if (parsed) {
-          stands.push({
-            id: inlineMatch[1].toUpperCase(),
-            lat: parsed.lat,
-            lon: parsed.lon,
-            coordCompact: parsed.coordCompact,
-            sourceFile: fileName,
-            chartNo: chartNo || '2',
-            airport: icao,
-          });
+      // Split into contiguous x-clusters so adjacent columns on the same y don't merge
+      rb.items.sort((a, b) => a.x - b.x);
+      const clusters = [];
+      for (const it of rb.items) {
+        const lastC = clusters[clusters.length - 1];
+        if (!lastC || it.x - lastC.maxX > 28) {
+          clusters.push({ items: [it], maxX: it.x + Math.max(8, it.str.length * 4) });
+        } else {
+          lastC.items.push(it);
+          lastC.maxX = Math.max(lastC.maxX, it.x + Math.max(8, it.str.length * 4));
+        }
+      }
+      for (const cl of clusters) {
+        const lineStr = cl.items.map((i) => i.str).join('').trim();
+        const inlineMatch = lineStr.match(/^(\d{1,3}[A-Z]?)\.([NS].+)$/i);
+        if (inlineMatch) {
+          let cleanedCoord = inlineMatch[2].replace(/\.\s*$/, '.0"');
+          if (!cleanedCoord.endsWith('"') && /\d$/.test(cleanedCoord)) cleanedCoord += '"';
+          const parsed = parseCoordPair(cleanedCoord);
+          if (parsed) {
+            stands.push({
+              id: inlineMatch[1].toUpperCase(),
+              lat: parsed.lat,
+              lon: parsed.lon,
+              coordCompact: parsed.coordCompact,
+              sourceFile: fileName,
+              chartNo: chartNo || '2',
+              airport: icao,
+            });
+          }
         }
       }
     }
@@ -368,10 +384,17 @@ export async function parseProceduresFrom0CPdfDoc(pdfDoc, fileName = '0C.pdf') {
 
     if (pageNum === 1) {
       const joined = rawItems.map((i) => i.str).join(' ');
-      const mIcao = joined.match(/\b([A-Z]{4})(?:\/[A-Z]{3}|-\d+[A-Z]?)\b/);
+      const mIcao = joined.match(/\b([A-Z]{4})(?:\/[A-Z]{3}|-\d+[A-Z0-9]*)\b/);
       if (mIcao) icao = mIcao[1];
-      const mChart = rawItems.find((i) => /^(0C-\d+|[A-Z]{4}-\d+[A-Z]?)$/i.test(i.str));
+      const mChart = rawItems.find((i) => /^(0C-\d+|[A-Z]{4}-\d+[A-Z0-9]*)$/i.test(i.str));
       if (mChart) chartNo = mChart.str.replace(/^[A-Z]{4}-/i, '').toUpperCase();
+      if (!icao || !chartNo) {
+        const mf = String(fileName || '').match(/^([A-Z]{4})-([A-Z0-9-]+)\.pdf$/i);
+        if (mf) {
+          if (!icao) icao = mf[1].toUpperCase();
+          if (!chartNo) chartNo = mf[2].toUpperCase();
+        }
+      }
     }
 
     // Dynamically detect header row & column boundaries (supports A4 0C, old A5 4F..4J, and 8-col RNP AR 4G01..08!)
@@ -450,8 +473,9 @@ export async function parseProceduresFrom0CPdfDoc(pdfDoc, fileName = '0C.pdf') {
       row.items.sort((a, b) => a.x - b.x);
       const rowText = row.items.map((i) => i.str).join(' ').trim();
 
-      // Ignore sub-section banners inside multi-runway SID/STAR tables (e.g. "RWY06L跑道过渡", "公共段")
-      if (/跑道过渡|公共段|航路过渡/.test(rowText)) {
+      // Ignore sub-section banners inside multi-runway SID/STAR tables (e.g. "RWY16L跑道过渡", "公共段"),
+      // EXCEPT explicit 4Z-style headers that carry "离场跑道过渡" / "进场跑道过渡" when no proc is open yet.
+      if (/^(?:公共段|航路过渡|跑道过渡)/.test(rowText) || (/跑道过渡|公共段|航路过渡/.test(rowText) && !/^RWY\s*\d{2}[LRC/]*\s*(?:离场|进场)跑道过渡/i.test(rowText))) {
         continue;
       }
 
