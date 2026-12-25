@@ -13,6 +13,7 @@ import {
 import { calcTakeoffPerformance, calcLandingPerformance } from './perf_calc.js';
 import { parseAdsbTrackText, fitAdsbToNaipRoute } from './adsb_fitter.js';
 import { fetchChartPdfBytes, buildZipBlob, triggerBlobDownload } from './chart_loader.js';
+import { initLiveTracker } from './live_tracker.js';
 
 // Map Initialization
 const WhiteGridLayer = L.GridLayer.extend({
@@ -2684,4 +2685,5 @@ async function boot() {
   }
 }
 
+initLiveTracker(map, 'btnLiveTrack');
 boot();

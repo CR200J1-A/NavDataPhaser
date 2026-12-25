@@ -13,6 +13,7 @@ import {
   initialBearing,
 } from './airport_parsers.js';
 import { renderGeoreferencedPdfOverlay } from './chart_overlay.js';
+import { initLiveTracker } from './live_tracker.js';
 import {
   isAndroidNativeApp,
   getLocalChartsFolderStatus,
@@ -2972,4 +2973,5 @@ initPdfEnhancements();
 initAirportQuickJump();
 initChartDownloadCenterUi();
 initAndroidLocalChartsUi();
+initLiveTracker(map, 'btnLiveTrack');
 initAirports();
