@@ -263,8 +263,16 @@
             <button class="pill" data-group="进场/数据 (STAR)">进场/表 <span class="pill-count" data-dcount="进场/数据 (STAR)">0</span></button>
             <button class="pill" data-group="进近图 (IAP)">进近 <span class="pill-count" data-dcount="进近图 (IAP)">0</span></button>
           </div>
+          <div id="chartCycleBar" class="hf-dir-dl-bar" style="margin-bottom:6px;align-items:center;justify-content:space-between;">
+            <span style="font-size:11.5px;color:var(--text-secondary);">📅 航图周期：</span>
+            <div style="display:flex;gap:5px;flex:1;justify-content:flex-end;">
+              <button type="button" id="btnCycle2613" class="btn btn-primary btn-xs">2613 期 (最新)</button>
+              <button type="button" id="btnCycle2606" class="btn btn-secondary btn-xs">2606 期</button>
+            </div>
+          </div>
           <div id="hfDirDownloadBar" class="hf-dir-dl-bar">
             <button type="button" id="btnHfCurrentAirport" class="btn btn-secondary btn-xs">⬇ 下载本场 ZIP</button>
+            <button type="button" id="btnImportCloudCharts" class="btn btn-secondary btn-xs" title="从当前周期航图自动拉取 0W/0P/0C/2A/2P/AD2 并解析导入地图">⚡ 导入本场解析</button>
             <button type="button" id="btnOpenDownloadCenter" class="btn btn-primary btn-xs">📦 区域 / 完整下载</button>
           </div>
           <div id="androidChartDirBox" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.35);display:flex;flex-direction:column;gap:6px;">
@@ -478,6 +486,13 @@
         <button id="btnCloseDownloadModal" class="modal-close" aria-label="关闭">×</button>
       </div>
       <div class="modal-body dl-modal-body">
+        <div class="dl-section" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;">
+          <span style="font-size:11.5px;color:var(--text-secondary);">📅 航图周期：</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btnModalCycle2613" class="btn btn-primary btn-xs">2613 期 (最新 · 9,291 张)</button>
+            <button type="button" id="btnModalCycle2606" class="btn btn-secondary btn-xs">2606 期 (8,955 张)</button>
+          </div>
+        </div>
         <div class="dl-section" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;">
           <span style="font-size:11.5px;color:var(--text-secondary);">🌐 下载/预览线路：</span>
           <div style="display:flex;gap:6px;">

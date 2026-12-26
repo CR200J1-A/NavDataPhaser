@@ -7,6 +7,33 @@
 
 const HF_DATASET_REPO = 'jyi0814/china-naip-charts';
 const HF_MIRROR_STORAGE_KEY = 'navdataphaser_hf_mirror';
+const CHART_CYCLE_STORAGE_KEY = 'navdataphaser_chart_cycle';
+
+export const CHART_CYCLES = [
+  { id: '2613', label: '2613 期 (最新)', badge: '9,291 张' },
+  { id: '2606', label: '2606 期', badge: '8,955 张' },
+];
+
+export function getChartCycle() {
+  try {
+    const saved = localStorage.getItem(CHART_CYCLE_STORAGE_KEY);
+    return saved === '2606' || saved === '2613' ? saved : '2613';
+  } catch {
+    return '2613';
+  }
+}
+
+export function setChartCycle(cycle) {
+  const c = cycle === '2606' ? '2606' : '2613';
+  try {
+    localStorage.setItem(CHART_CYCLE_STORAGE_KEY, c);
+  } catch {}
+  return c;
+}
+
+export function getCyclePathPrefix(cycle = getChartCycle()) {
+  return cycle === '2613' ? '2613/' : '';
+}
 
 export function getHfMirrorMode() {
   try {
@@ -46,28 +73,36 @@ export const HF_REGIONS = [
   { code: 'ZY', name: '东北 (沈阳/大连/长春/哈尔滨)' },
 ];
 
-export function getHfSingleChartUrl(icao, file, download = true) {
+export function getHfSingleChartUrl(icao, file, download = true, cycle = getChartCycle()) {
   const cleanIcao = String(icao || '').trim().toUpperCase();
   const region = cleanIcao.slice(0, 2);
   const cleanFile = String(file || '').replace(/^.*[\\/]/, '');
   if (!cleanIcao || !cleanFile) return HF_DATASET_TREE_URL;
-  return `${HF_DATASET_WEB_BASE}/resolve/main/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}${download ? '?download=true' : ''}`;
+  const prefix = getCyclePathPrefix(cycle);
+  return `${getHfBaseUrl()}/resolve/main/${prefix}${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}${download ? '?download=true' : ''}`;
 }
 
-export function getHfAirportUrl(icao) {
+export function getHfAirportUrl(icao, cycle = getChartCycle()) {
   const cleanIcao = String(icao || '').trim().toUpperCase();
   if (!cleanIcao || cleanIcao.length < 4) return HF_DATASET_TREE_URL;
   const region = cleanIcao.slice(0, 2);
-  return `${HF_DATASET_WEB_BASE}/tree/main/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}`;
+  const prefix = getCyclePathPrefix(cycle);
+  return `${HF_DATASET_WEB_BASE}/tree/main/${prefix}${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}`;
 }
 
-export function getHfRegionUrl(region, mode = getHfMirrorMode()) {
+export function getHfRegionUrl(region, mode = getHfMirrorMode(), cycle = getChartCycle()) {
   const cleanReg = String(region || '').trim().toUpperCase();
   if (!cleanReg) return HF_DATASET_TREE_URL;
+  if (cycle === '2613') {
+    return `${getHfBaseUrl(mode)}/tree/main/2613/${encodeURIComponent(cleanReg)}`;
+  }
   return `${getHfBaseUrl(mode)}/resolve/main/packages/${encodeURIComponent(cleanReg)}.zip?download=true`;
 }
 
-export function getHfFullZipUrl(mode = getHfMirrorMode()) {
+export function getHfFullZipUrl(mode = getHfMirrorMode(), cycle = getChartCycle()) {
+  if (cycle === '2613') {
+    return `${getHfBaseUrl(mode)}/tree/main/2613`;
+  }
   return `${getHfBaseUrl(mode)}/resolve/main/packages/CHINA_NAIP_ALL.zip?download=true`;
 }
 
@@ -211,7 +246,7 @@ export async function downloadAirportZipDirect(icao, fileNames, onProgress) {
     throw new Error('航图下载失败，请稍后重试');
   }
   const blob = buildZipBlob(results);
-  triggerBlobDownload(blob, `${cleanIcao}_NAIP_Charts.zip`);
+  triggerBlobDownload(blob, `${cleanIcao}_NAIP_${getChartCycle()}_Charts.zip`);
   return { total: uniqueFiles.length, ok: results.length, failed };
 }
 
@@ -280,6 +315,7 @@ export async function fetchChartPdfBytes(urlOrMeta) {
   let icao = '';
   let file = '';
   let url = '';
+  let cycle = getChartCycle();
 
   if (typeof urlOrMeta === 'string') {
     url = urlOrMeta;
@@ -287,13 +323,16 @@ export async function fetchChartPdfBytes(urlOrMeta) {
       const parsed = new URL(url, window.location.href);
       icao = parsed.searchParams.get('icao') || '';
       file = parsed.searchParams.get('file') || '';
+      const qCycle = parsed.searchParams.get('cycle');
+      if (qCycle === '2606' || qCycle === '2613') cycle = qCycle;
     } catch {
       // ignore
     }
   } else if (urlOrMeta && typeof urlOrMeta === 'object') {
     icao = urlOrMeta.icao || '';
     file = urlOrMeta.file || '';
-    url = urlOrMeta.url || `/api/chart?icao=${encodeURIComponent(icao)}&file=${encodeURIComponent(file)}`;
+    if (urlOrMeta.cycle === '2606' || urlOrMeta.cycle === '2613') cycle = urlOrMeta.cycle;
+    url = urlOrMeta.url || `/api/chart?icao=${encodeURIComponent(icao)}&file=${encodeURIComponent(file)}&cycle=${encodeURIComponent(cycle)}`;
   }
 
   // 1. On Android Capacitor App, try user's local storage folder first; if not configured or missing, fall back to Hugging Face cloud!
@@ -311,17 +350,21 @@ export async function fetchChartPdfBytes(urlOrMeta) {
 
   // 2. On PC Local Node Server, fetch from /api/chart
   if (isLocalNodeServer()) {
-    const resp = await fetch(url);
+    const localUrl = icao && file
+      ? `/api/chart?icao=${encodeURIComponent(icao)}&file=${encodeURIComponent(file)}&cycle=${encodeURIComponent(cycle)}`
+      : url;
+    const resp = await fetch(localUrl);
     if (resp.ok) {
       return new Uint8Array(await resp.arrayBuffer());
     }
   }
 
-  // 3. Cloud fetch from Hugging Face Dataset (respects mirror preference: hf-mirror <-> huggingface.co)
+  // 3. Cloud fetch from Hugging Face Dataset (respects mirror preference & AIRAC cycle)
   if (icao && file) {
     const cleanIcao = icao.trim().toUpperCase();
     const region = cleanIcao.slice(0, 2);
     const cleanFile = file.replace(/^.*[\\/]/, '');
+    const prefix = getCyclePathPrefix(cycle);
     const pref = getHfMirrorMode();
     const orderedBases = pref === 'official'
       ? [
@@ -334,7 +377,7 @@ export async function fetchChartPdfBytes(urlOrMeta) {
         ];
     let lastStatus = 0;
     for (const base of orderedBases) {
-      const remoteUrl = `${base}/${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}`;
+      const remoteUrl = `${base}/${prefix}${encodeURIComponent(region)}/${encodeURIComponent(cleanIcao)}/${encodeURIComponent(cleanFile)}`;
       try {
         const resp = await fetch(remoteUrl, { mode: 'cors' });
         if (resp.ok) {
@@ -345,7 +388,7 @@ export async function fetchChartPdfBytes(urlOrMeta) {
         // Try next mirror
       }
     }
-    throw new Error(`云端航图加载失败 (${cleanIcao}/${cleanFile}, HTTP ${lastStatus || 'network'})`);
+    throw new Error(`云端航图加载失败 (${cycle} ${cleanIcao}/${cleanFile}, HTTP ${lastStatus || 'network'})`);
   }
 
   // Final fallback

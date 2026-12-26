@@ -23,6 +23,8 @@ import {
   HF_FULL_ZIP_URL,
   getHfMirrorMode,
   setHfMirrorMode,
+  getChartCycle,
+  setChartCycle,
   getHfFullZipUrl,
   getHfSingleChartUrl,
   getHfRegionUrl,
@@ -1744,6 +1746,49 @@ map.on('popupopen', (e) => {
 
 // ======================= LOAD MULTI-AIRPORT DATASETS =======================
 let airportsIndex = [];
+let charts2613Index = null;
+let charts2613IndexPromise = null;
+
+async function ensureCharts2613Index() {
+  if (charts2613Index) return charts2613Index;
+  if (!charts2613IndexPromise) {
+    charts2613IndexPromise = fetch('./data/charts_2613_index.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        charts2613Index = j;
+        return j;
+      })
+      .catch(() => null);
+  }
+  return charts2613IndexPromise;
+}
+
+async function applyActiveChartCycleDirectory(shouldRender = true) {
+  const cycle = getChartCycle();
+  const icao = (state.currentIcao || getCurrentAirportIcao() || '').toUpperCase();
+  if (cycle === '2613' && icao) {
+    const idx = await ensureCharts2613Index();
+    const entry = idx?.airports?.[icao];
+    if (entry && Array.isArray(entry.charts) && entry.charts.length > 0) {
+      state.chartDirectory = entry.charts.map((c) => ({
+        name: c.name,
+        pageNo: c.pageNo,
+        chartType: c.chartType || '',
+        group: c.group || '其他航图',
+        isModify: false,
+        fileName: c.fileName,
+        url: `/api/chart?icao=${encodeURIComponent(icao)}&file=${encodeURIComponent(c.fileName)}&cycle=2613`,
+      }));
+    } else {
+      state.chartDirectory = state.baseChartDirectory || [];
+    }
+  } else {
+    state.chartDirectory = state.baseChartDirectory || [];
+  }
+  if (shouldRender) {
+    renderChartDirectory();
+  }
+}
 
 async function loadAirportDataset(url, label = '') {
   try {
@@ -1756,7 +1801,10 @@ async function loadAirportDataset(url, label = '') {
     state.runways = data.runways || [];
     state.procedures = data.procedures || [];
     state.overlayCharts = data.overlayCharts || [];
-    state.chartDirectory = data.chartDirectory || [];
+    state.baseChartDirectory = data.chartDirectory || [];
+    state.currentIcao = (data.icao || '').toUpperCase();
+    state.chartDirectory = state.baseChartDirectory;
+    await applyActiveChartCycleDirectory(false);
     closePdfPreview();
     state.selectedProcIds.clear();
     state.activeOverlayId = 'none';
@@ -2537,26 +2585,117 @@ function initChartDownloadCenterUi() {
   const fullLink = document.getElementById('dlFullDatasetLink');
   const btnMirror = document.getElementById('btnHfModeMirror');
   const btnOfficial = document.getElementById('btnHfModeOfficial');
+  const btnCycle2613 = document.getElementById('btnCycle2613');
+  const btnCycle2606 = document.getElementById('btnCycle2606');
+  const btnModalCycle2613 = document.getElementById('btnModalCycle2613');
+  const btnModalCycle2606 = document.getElementById('btnModalCycle2606');
+  const btnImportCloud = document.getElementById('btnImportCloudCharts');
   if (!modal) return;
+
+  const refreshCycleButtons = () => {
+    const cycle = getChartCycle();
+    const is2613 = cycle === '2613';
+    if (btnCycle2613) btnCycle2613.className = is2613 ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    if (btnCycle2606) btnCycle2606.className = !is2613 ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    if (btnModalCycle2613) btnModalCycle2613.className = is2613 ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+    if (btnModalCycle2606) btnModalCycle2606.className = !is2613 ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+  };
 
   const refreshDownloadUrls = () => {
     const mode = getHfMirrorMode();
+    const cycle = getChartCycle();
+    refreshCycleButtons();
     if (btnMirror) {
       btnMirror.className = mode === 'mirror' ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
     }
     if (btnOfficial) {
       btnOfficial.className = mode === 'official' ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
     }
-    if (fullLink) fullLink.href = getHfFullZipUrl(mode);
+    if (fullLink) {
+      fullLink.href = getHfFullZipUrl(mode, cycle);
+      if (cycle === '2613') {
+        fullLink.removeAttribute('download');
+        fullLink.target = '_blank';
+        fullLink.textContent = '📂 打开 2613 期完整云端航图库 (Hugging Face / 镜像)';
+      } else {
+        fullLink.setAttribute('download', 'CHINA_NAIP_ALL.zip');
+        fullLink.removeAttribute('target');
+        fullLink.textContent = '⬇ 一键下载完整全国航图 (CHINA_NAIP_ALL.zip)';
+      }
+    }
     if (regionsGrid) {
       regionsGrid.innerHTML = HF_REGIONS.map(
-        (r) => `<a class="dl-region-link" href="${getHfRegionUrl(r.code, mode)}" download="${r.code}_NAIP_Charts.zip">
+        (r) => `<a class="dl-region-link" href="${getHfRegionUrl(r.code, mode, cycle)}" ${cycle === '2613' ? 'target="_blank" rel="noopener"' : `download="${r.code}_NAIP_Charts.zip"`}>
           <span class="dl-region-code">${r.code}</span>
           <span>${r.name}</span>
         </a>`
       ).join('');
     }
   };
+
+  const switchCycle = async (targetCycle) => {
+    setChartCycle(targetCycle);
+    refreshDownloadUrls();
+    await applyActiveChartCycleDirectory(true);
+    const curIcao = getCurrentAirportIcao();
+    const count = (state.chartDirectory || []).length;
+    if (curLabel) {
+      curLabel.textContent = curIcao ? `当前机场：${curIcao} · ${targetCycle} 期（共 ${count} 张原版 PDF）` : '当前未选择机场';
+    }
+    showStatus(`已切换至 NAIP ${targetCycle} 期航图（当前机场 ${count} 张）`);
+  };
+
+  if (btnCycle2613) btnCycle2613.addEventListener('click', () => switchCycle('2613'));
+  if (btnCycle2606) btnCycle2606.addEventListener('click', () => switchCycle('2606'));
+  if (btnModalCycle2613) btnModalCycle2613.addEventListener('click', () => switchCycle('2613'));
+  if (btnModalCycle2606) btnModalCycle2606.addEventListener('click', () => switchCycle('2606'));
+
+  if (btnImportCloud) {
+    btnImportCloud.addEventListener('click', async () => {
+      if (btnImportCloud.disabled) return;
+      const curIcao = getCurrentAirportIcao();
+      const cycle = getChartCycle();
+      const dir = state.chartDirectory || [];
+      if (!curIcao || !dir.length) {
+        showStatus('当前机场暂无可导入的航图', true);
+        return;
+      }
+      // Select key parseable charts: 0W, 0P, 0C, 2A, 2P, AD 2
+      const targets = dir.filter((c) => {
+        const fn = c.fileName || '';
+        return c.pageNo === 'AD 2' || /[-_](0W|0P|0C|2A|2P)/i.test(fn);
+      });
+      if (!targets.length) {
+        showStatus(`未在 ${curIcao} (${cycle}期) 找到可解析的 0W/0P/0C/2A/2P/AD2 航图`, true);
+        return;
+      }
+      btnImportCloud.disabled = true;
+      const orig = btnImportCloud.textContent;
+      try {
+        const files = [];
+        for (let i = 0; i < targets.length; i++) {
+          const item = targets[i];
+          btnImportCloud.textContent = `拉取 ${i + 1}/${targets.length}...`;
+          showStatus(`正在从 ${cycle} 期拉取 ${item.fileName} (${i + 1}/${targets.length})...`);
+          try {
+            const bytes = await fetchChartPdfBytes({ icao: curIcao, file: item.fileName, cycle });
+            files.push(new File([bytes], item.fileName, { type: 'application/pdf' }));
+          } catch (e) {
+            console.warn('Skip chart:', item.fileName, e);
+          }
+        }
+        if (!files.length) throw new Error('未能成功拉取任何航图 PDF');
+        btnImportCloud.textContent = '解析中...';
+        await handlePdfFiles(files);
+        showStatus(`✅ 已从 ${cycle} 期导入并解析 ${curIcao} 的 ${files.length} 份核心航图！`);
+      } catch (err) {
+        showStatus(`❌ 导入失败: ${err.message || err}`, true);
+      } finally {
+        btnImportCloud.textContent = orig;
+        btnImportCloud.disabled = false;
+      }
+    });
+  }
   if (btnMirror) {
     btnMirror.addEventListener('click', () => {
       setHfMirrorMode('mirror');
@@ -2626,12 +2765,14 @@ function initChartDownloadCenterUi() {
 
   const openModal = () => {
     const curIcao = getCurrentAirportIcao();
+    const cycle = getChartCycle();
     const count = (state.chartDirectory || []).length;
+    refreshDownloadUrls();
     if (curLabel) {
-      curLabel.textContent = curIcao ? `当前机场：${curIcao}（共 ${count} 张原版 PDF）` : '当前未选择机场';
+      curLabel.textContent = curIcao ? `当前机场：${curIcao} · ${cycle} 期（共 ${count} 张原版 PDF）` : '当前未选择机场';
     }
     if (curBtn && !airportDownloading) {
-      curBtn.textContent = curIcao ? `⬇ 一键下载 ${curIcao} 全部航图 (ZIP)` : '请先选择机场';
+      curBtn.textContent = curIcao ? `⬇ 一键下载 ${curIcao} (${cycle}期) ZIP` : '请先选择机场';
       curBtn.disabled = !curIcao || !count;
     }
     modal.classList.remove('hidden');
